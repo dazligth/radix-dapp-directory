@@ -1,0 +1,2069 @@
+[
+ {
+  "name": "CaviarNine",
+  "address": "account_rdx12yrjl8m5a4cn9aap2ez2lmvw6g64zgyqnlj4gvugzstye4gnj6assc",
+  "category": "highlighted",
+  "dAppCategory": "DeFi",
+  "tags": [
+   "DeFi",
+   "DEX",
+   "Token",
+   "Trade"
+  ],
+  "md_name": "CaviarNine",
+  "md_description": "Leading DEX and trade aggregator on radix.",
+  "account_type": "dapp definition",
+  "icon_url": "https://assets.caviarnine.com/icons/caviarnine_logo_light_400.png",
+  "info_url": null,
+  "claimed_websites": [
+   "https://www.caviarnine.com",
+   "https://ilovetradingat.caviarnine.com",
+   "https://turbo.caviarnine.com",
+   "https://www.caviarnine.io"
+  ],
+  "claimed_entities_n": 21,
+  "sites": [
+   {
+    "origin": "https://www.caviarnine.com",
+    "status": 200,
+    "final_url": "https://www.caviarnine.com",
+    "well_known_status": 404,
+    "well_known_lists_dapp": false
+   },
+   {
+    "origin": "https://ilovetradingat.caviarnine.com",
+    "status": null,
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "final_url": "https://ilovetradingat.caviarnine.com",
+    "well_known_status": null,
+    "well_known_lists_dapp": false
+   },
+   {
+    "origin": "https://turbo.caviarnine.com",
+    "status": null,
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "final_url": "https://turbo.caviarnine.com",
+    "well_known_status": null,
+    "well_known_lists_dapp": false
+   },
+   {
+    "origin": "https://www.caviarnine.io",
+    "status": 200,
+    "final_url": "https://www.caviarnine.io",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   }
+  ],
+  "icon_status": null,
+  "def_last_tx": "2026-05-26T07:35:50.911Z",
+  "def_tx_2026": 1,
+  "def_tx_2026_capped": false,
+  "components_checked": 19,
+  "components_total": 19,
+  "comp_errors": [],
+  "comp_last_tx": "2026-12-11T07:08:45.58Z",
+  "comp_tx_2026": 4399,
+  "comp_tx_2026_capped": true,
+  "comp_active_2026": 14,
+  "comp_sum_approx": true,
+  "owner_last_tx": "2026-05-26T07:35:50.911Z",
+  "owner_tx_2026": 1,
+  "owner_tx_2026_capped": false
+ },
+ {
+  "name": "Root Finance",
+  "address": "account_rdx12ykkpf2v0f3hdqtez9yjhyt04u5ct455aqkq5scd5hlecwf20hcvd2",
+  "category": "highlighted",
+  "dAppCategory": "DeFi",
+  "tags": [
+   "Lending"
+  ],
+  "md_name": "Root Finance",
+  "md_description": "Root is a decentralized Lending &  Borrowing protocol operating on the Radix DLT, where lenders and borrowers interact within an overcollateralized market environment. \nIt's a non-custodial liquidity protocol enabling users to participate either as depositors or borrowers. \n\nDepositors can earn passive income by providing liquidity to the market, whereas borrowers can obtain funds in an overcollateralized manner.",
+  "account_type": "dapp definition",
+  "icon_url": "https://app.rootfinance.xyz/favicon.ico",
+  "info_url": null,
+  "claimed_websites": [
+   "https://app.rootfinance.xyz",
+   "https://points.rootfinance.xyz"
+  ],
+  "claimed_entities_n": 3,
+  "sites": [
+   {
+    "origin": "https://app.rootfinance.xyz",
+    "status": null,
+    "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1000)>",
+    "final_url": "https://app.rootfinance.xyz",
+    "well_known_status": null,
+    "well_known_lists_dapp": false
+   },
+   {
+    "origin": "https://points.rootfinance.xyz",
+    "status": 200,
+    "final_url": "https://points.rootfinance.xyz",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   }
+  ],
+  "icon_status": null,
+  "def_last_tx": "2026-04-21T17:14:43.002Z",
+  "def_tx_2026": 29,
+  "def_tx_2026_capped": false,
+  "components_checked": 2,
+  "components_total": 2,
+  "comp_errors": [],
+  "comp_last_tx": "2026-11-14T20:48:00.086Z",
+  "comp_tx_2026": 1000,
+  "comp_tx_2026_capped": true,
+  "comp_active_2026": 2,
+  "owner_last_tx": "2026-04-21T17:14:43.002Z",
+  "owner_tx_2026": 29,
+  "owner_tx_2026_capped": false
+ },
+ {
+  "name": "Surge",
+  "address": "account_rdx12yn43ckkkre9un54424nvck48vf70cgyq8np4ajsrwkc9q3m20ndmd",
+  "category": "highlighted",
+  "dAppCategory": "DeFi",
+  "tags": [
+   "DeFi",
+   "DEX"
+  ],
+  "md_name": "Surge",
+  "md_description": "Perpetual DEX - trade all top assets with up to 100x leverage.",
+  "account_type": "dapp definition",
+  "icon_url": "https://surge.trade/images/icon_dapp.png",
+  "info_url": null,
+  "claimed_websites": [
+   "https://www.surge.trade",
+   "https://power.surge.trade",
+   "https://ilovetesting.surge.trade"
+  ],
+  "claimed_entities_n": 30,
+  "sites": [
+   {
+    "origin": "https://www.surge.trade",
+    "status": 200,
+    "final_url": "https://www.surge.trade",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   },
+   {
+    "origin": "https://power.surge.trade",
+    "status": null,
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "final_url": "https://power.surge.trade",
+    "well_known_status": null,
+    "well_known_lists_dapp": false
+   },
+   {
+    "origin": "https://ilovetesting.surge.trade",
+    "status": null,
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "final_url": "https://ilovetesting.surge.trade",
+    "well_known_status": null,
+    "well_known_lists_dapp": false
+   }
+  ],
+  "icon_status": 200,
+  "def_last_tx": "2025-11-05T09:30:25.341Z",
+  "def_tx_2026": 0,
+  "def_tx_2026_capped": false,
+  "components_checked": 11,
+  "components_total": 11,
+  "comp_errors": [],
+  "comp_last_tx": "2026-11-27T11:27:23.957Z",
+  "comp_tx_2026": 1525,
+  "comp_tx_2026_capped": true,
+  "comp_active_2026": 5,
+  "owner_last_tx": "2025-11-05T09:30:25.341Z",
+  "owner_tx_2026": 0,
+  "owner_tx_2026_capped": false
+ },
+ {
+  "name": "Astrolescent",
+  "address": "account_rdx128y905cfjwhah5nm8mpx5jnlkshmlamfdd92qnqpy6pgk428qlqxcf",
+  "category": "highlighted",
+  "dAppCategory": "DeFi",
+  "tags": [
+   "DeFi",
+   "DEX",
+   "Token"
+  ],
+  "md_name": "Astrolescent",
+  "md_description": "Cross-chain bridge to Radix, swap assets from Ethereum, Bitcoin, Solana, SUI, and more.",
+  "account_type": "dapp definition",
+  "icon_url": "https://astrolescent.com/assets/img/logo-square.png?v2",
+  "info_url": null,
+  "claimed_websites": [
+   "https://astrolescent.com",
+   "https://astrl.trade",
+   "https://hyperscale-nft.astrl.trade",
+   "https://consultations.astrolescent.com"
+  ],
+  "claimed_entities_n": 12,
+  "sites": [
+   {
+    "origin": "https://astrolescent.com",
+    "status": 200,
+    "final_url": "https://astrolescent.com",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   },
+   {
+    "origin": "https://astrl.trade",
+    "status": 200,
+    "final_url": "https://astrl.trade",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   },
+   {
+    "origin": "https://hyperscale-nft.astrl.trade",
+    "status": 200,
+    "final_url": "https://hyperscale-nft.astrl.trade",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   },
+   {
+    "origin": "https://consultations.astrolescent.com",
+    "status": null,
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "final_url": "https://consultations.astrolescent.com",
+    "well_known_status": null,
+    "well_known_lists_dapp": false
+   }
+  ],
+  "icon_status": 200,
+  "def_last_tx": "2026-12-06T11:12:02.818Z",
+  "def_tx_2026": 207,
+  "def_tx_2026_capped": false,
+  "components_checked": 9,
+  "components_total": 9,
+  "comp_errors": [],
+  "comp_last_tx": "2026-12-11T14:40:14.225Z",
+  "comp_tx_2026": 1543,
+  "comp_tx_2026_capped": true,
+  "comp_active_2026": 6,
+  "owner_last_tx": "2026-12-06T11:12:02.818Z",
+  "owner_tx_2026": 100,
+  "owner_tx_2026_capped": true
+ },
+ {
+  "name": "RadXplorer",
+  "address": "account_rdx12840cvuphs90sfzapuuxsu45qx5nalv9p5m43u6nsu4nwwtlvk7r9t",
+  "category": "highlighted",
+  "dAppCategory": "Utility",
+  "tags": [
+   "Dashboard",
+   "Tools"
+  ],
+  "md_name": "RadXplorer",
+  "md_description": "Advanced Explorer for the Radix network.",
+  "account_type": "dapp definition",
+  "icon_url": "https://pbs.twimg.com/profile_images/1849173647967055872/lfOSW877_400x400.jpg",
+  "info_url": null,
+  "claimed_websites": [
+   "https://www.radxplorer.com"
+  ],
+  "claimed_entities_n": 0,
+  "sites": [
+   {
+    "origin": "https://www.radxplorer.com",
+    "status": 200,
+    "final_url": "https://www.radxplorer.com",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   }
+  ],
+  "icon_status": 200,
+  "def_last_tx": "2025-03-22T19:58:02.23Z",
+  "def_tx_2026": 0,
+  "def_tx_2026_capped": false,
+  "components_checked": 0,
+  "components_total": 0,
+  "comp_errors": [],
+  "comp_last_tx": null,
+  "comp_tx_2026": 0,
+  "comp_tx_2026_capped": false,
+  "comp_active_2026": 0,
+  "owner_last_tx": "2025-03-22T19:58:02.23Z",
+  "owner_tx_2026": 0,
+  "owner_tx_2026_capped": false
+ },
+ {
+  "name": "Weft",
+  "address": "account_rdx168r05zkmtvruvqfm4rfmgnpvhw8a47h6ln7vl3rgmyrlzmfvdlfgcg",
+  "category": "highlighted",
+  "dAppCategory": "DeFi",
+  "tags": [
+   "DeFi",
+   "Lending"
+  ],
+  "md_name": "Weft",
+  "md_description": "Lending and Borrowing on the Radix network",
+  "account_type": "dapp definition",
+  "icon_url": "https://res.cloudinary.com/daisvxhyu/image/upload/v1694901908/weft/weft-icon-square.png",
+  "info_url": "https://docs.weft.finance",
+  "claimed_websites": [
+   "https://app.weft.finance",
+   "https://token.weft.finance",
+   "https://app.v1.weft.finance",
+   "https://app.v2.weft.finance"
+  ],
+  "claimed_entities_n": 31,
+  "sites": [
+   {
+    "origin": "https://app.weft.finance",
+    "status": 200,
+    "final_url": "https://app.weft.finance/market",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   },
+   {
+    "origin": "https://token.weft.finance",
+    "status": 200,
+    "final_url": "https://token.weft.finance",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   },
+   {
+    "origin": "https://app.v1.weft.finance",
+    "status": 200,
+    "final_url": "https://app.v1.weft.finance",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   },
+   {
+    "origin": "https://app.v2.weft.finance",
+    "status": null,
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "final_url": "https://app.v2.weft.finance",
+    "well_known_status": null,
+    "well_known_lists_dapp": false
+   }
+  ],
+  "info_url_check": {
+   "status": 200,
+   "final_url": "https://docs.weft.finance"
+  },
+  "icon_status": 200,
+  "def_last_tx": "2026-09-24T11:02:19.302Z",
+  "def_tx_2026": 81,
+  "def_tx_2026_capped": false,
+  "components_checked": 12,
+  "components_total": 12,
+  "comp_errors": [],
+  "comp_last_tx": "2026-12-05T10:39:20.406Z",
+  "comp_tx_2026": 1817,
+  "comp_tx_2026_capped": true,
+  "comp_active_2026": 9,
+  "comp_sum_approx": true,
+  "owner_last_tx": "2026-09-24T11:02:19.302Z",
+  "owner_tx_2026": 69,
+  "owner_tx_2026_capped": false
+ },
+ {
+  "name": "Radix Dashboard",
+  "address": "account_rdx12x0xfz2yumu2qsh6yt0v8xjfc7et04vpsz775kc3yd3xvle4w5d5k5",
+  "category": "highlighted",
+  "dAppCategory": "Utility",
+  "tags": [
+   "Dashboard"
+  ],
+  "md_name": "Radix Dashboard",
+  "md_description": "An explorer for Radix entity addresses and a network staking interface",
+  "account_type": "dapp definition",
+  "icon_url": "https://stokenet-dashboard.radixdlt.com/dashboard_icon.png",
+  "info_url": null,
+  "claimed_websites": [
+   "https://dashboard.radixdlt.com"
+  ],
+  "claimed_entities_n": 0,
+  "sites": [
+   {
+    "origin": "https://dashboard.radixdlt.com",
+    "status": 200,
+    "final_url": "https://dashboard.radixscan.io/",
+    "well_known_status": 200,
+    "well_known_lists_dapp": false
+   }
+  ],
+  "icon_status": 404,
+  "def_last_tx": "2024-11-28T00:56:03.215Z",
+  "def_tx_2026": 0,
+  "def_tx_2026_capped": false,
+  "components_checked": 0,
+  "components_total": 0,
+  "comp_errors": [],
+  "comp_last_tx": null,
+  "comp_tx_2026": 0,
+  "comp_tx_2026_capped": false,
+  "comp_active_2026": 0,
+  "owner_last_tx": "2023-09-28T07:37:07.635Z",
+  "owner_tx_2026": 0,
+  "owner_tx_2026_capped": false
+ },
+ {
+  "name": "Ociswap",
+  "address": "account_rdx12x2ecj3kp4mhq9u34xrdh7njzyz0ewcz4szv0jw5jksxxssnjh7z6z",
+  "category": "highlighted",
+  "dAppCategory": "DeFi",
+  "tags": [
+   "DeFi",
+   "DEX"
+  ],
+  "md_name": "Ociswap",
+  "md_description": "Ociswap is the Front Page of Radix",
+  "account_type": "dapp definition",
+  "icon_url": "https://ociswap.com/icons/oci.png",
+  "info_url": "https://ociswap.com",
+  "claimed_websites": [
+   "https://ociswap.com"
+  ],
+  "claimed_entities_n": 100,
+  "sites": [
+   {
+    "origin": "https://ociswap.com",
+    "status": 200,
+    "final_url": "https://ociswap.com",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   }
+  ],
+  "icon_status": 200,
+  "def_last_tx": "2026-01-14T08:18:17.977Z",
+  "def_tx_2026": 2,
+  "def_tx_2026_capped": false,
+  "components_checked": 25,
+  "components_total": 99,
+  "comp_errors": [],
+  "comp_last_tx": "2026-12-10T14:08:49.972Z",
+  "comp_tx_2026": 1967,
+  "comp_tx_2026_capped": true,
+  "comp_active_2026": 5,
+  "comp_sum_approx": true,
+  "owner_last_tx": "2026-01-14T08:18:17.977Z",
+  "owner_tx_2026": 1,
+  "owner_tx_2026_capped": false
+ },
+ {
+  "name": "Incentives",
+  "address": "account_rdx129zzrj4mwjwec8e6rmsvcz0hx4lp7uj3kf73w8rd2fek4cryaemewh",
+  "category": "highlighted",
+  "dAppCategory": "DeFi",
+  "tags": [
+   "DeFi"
+  ],
+  "md_name": "Incentives",
+  "md_description": "Incentives",
+  "account_type": "dapp definition",
+  "icon_url": "https://assets.radixdlt.com/icons/scrypto-logo.png",
+  "info_url": null,
+  "claimed_websites": [
+   "https://incentives.radixdlt.com"
+  ],
+  "claimed_entities_n": 3,
+  "sites": [
+   {
+    "origin": "https://incentives.radixdlt.com",
+    "status": 200,
+    "final_url": "https://incentives.radixdlt.com",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   }
+  ],
+  "icon_status": 200,
+  "def_last_tx": "2026-01-27T15:13:41.372Z",
+  "def_tx_2026": 2,
+  "def_tx_2026_capped": false,
+  "components_checked": 1,
+  "components_total": 1,
+  "comp_errors": [],
+  "comp_last_tx": "2026-03-25T09:42:40.522Z",
+  "comp_tx_2026": 500,
+  "comp_tx_2026_capped": true,
+  "comp_active_2026": 1,
+  "owner_last_tx": "2026-01-27T15:13:41.372Z",
+  "owner_tx_2026": 2,
+  "owner_tx_2026_capped": false
+ },
+ {
+  "name": "Atomix",
+  "address": "account_rdx16yfhd6hf6ffcutzxmrxvqzh4ag9fs2j0x00skz5wtkpv6mkmt4f68n",
+  "category": "highlighted",
+  "dAppCategory": "DeFi",
+  "tags": [
+   "DeFi",
+   "Trade"
+  ],
+  "md_name": "Atomix",
+  "md_description": "Trade Any Asset, With Anyone, At Anytime",
+  "account_type": "dapp definition",
+  "icon_url": "https://atomix.trade/logo/atomix-wallet-logo.png",
+  "info_url": null,
+  "claimed_websites": [
+   "https://atomix.trade"
+  ],
+  "claimed_entities_n": 2,
+  "sites": [
+   {
+    "origin": "https://atomix.trade",
+    "status": 200,
+    "final_url": "https://atomix.trade",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   }
+  ],
+  "icon_status": 200,
+  "def_tx_2026": 6,
+  "def_tx_2026_capped": false,
+  "components_checked": 1,
+  "components_total": 1,
+  "comp_errors": [],
+  "comp_last_tx": "2026-08-21T15:54:14.783Z",
+  "comp_tx_2026": 6,
+  "comp_tx_2026_capped": false,
+  "comp_active_2026": 1,
+  "def_last_tx": "2026-08-21T15:54:14.783Z",
+  "owner_last_tx": "2026-08-21T15:54:14.783Z",
+  "owner_tx_2026": 6,
+  "owner_tx_2026_capped": false
+ },
+ {
+  "name": "Bullring",
+  "address": "account_rdx16xd7w0akufpgac3ypaqt8cmera577ycvs0p25puzkm2vh5zjzf99af",
+  "category": "highlighted",
+  "dAppCategory": "DeFi",
+  "tags": [
+   "DeFi",
+   "Trade"
+  ],
+  "md_name": "Bullring",
+  "md_description": "Bullring - Enter the ultimate Web3 auction arena on Radix",
+  "account_type": "dapp definition",
+  "icon_url": "https://bullring.auction/icons/bullring-logo.png",
+  "info_url": null,
+  "claimed_websites": [
+   "https://bullring.auction"
+  ],
+  "claimed_entities_n": 2,
+  "sites": [
+   {
+    "origin": "https://bullring.auction",
+    "status": 200,
+    "final_url": "https://bullring.auction",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   }
+  ],
+  "icon_status": 200,
+  "def_last_tx": "2026-03-12T13:54:18.529Z",
+  "def_tx_2026": 9,
+  "def_tx_2026_capped": false,
+  "components_checked": 2,
+  "components_total": 2,
+  "comp_errors": [],
+  "comp_last_tx": "2026-11-26T19:35:41.854Z",
+  "comp_tx_2026": 60,
+  "comp_tx_2026_capped": false,
+  "comp_active_2026": 2,
+  "owner_last_tx": "2026-02-27T09:25:48.673Z",
+  "owner_tx_2026": 3,
+  "owner_tx_2026_capped": false
+ },
+ {
+  "name": "WOWO",
+  "address": "account_rdx12xkthp8p9k4v3ew0hg8d7v3afr3w3a5wllx29u98nsgz3jwt08u2y6",
+  "category": "others",
+  "dAppCategory": "Meme",
+  "tags": [
+   "Token"
+  ],
+  "md_name": "WOWO",
+  "md_description": "In the crypto realms where tokens collide, Amongst the guardians of the Radix tide, There stands a figure, both bold and grand, WOWO, with the community's heart in her hand.",
+  "account_type": "dapp definition",
+  "icon_url": "https://wowoproject.com/wonderwoman.jpg",
+  "info_url": null,
+  "claimed_websites": [
+   "https://wowoproject.com"
+  ],
+  "claimed_entities_n": 0,
+  "sites": [
+   {
+    "origin": "https://wowoproject.com",
+    "status": null,
+    "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1000)>",
+    "final_url": "https://wowoproject.com",
+    "well_known_status": null,
+    "well_known_lists_dapp": false
+   }
+  ],
+  "icon_status": null,
+  "def_last_tx": "2024-06-14T13:49:42.304Z",
+  "def_tx_2026": 0,
+  "def_tx_2026_capped": false,
+  "components_checked": 0,
+  "components_total": 0,
+  "comp_errors": [],
+  "comp_last_tx": null,
+  "comp_tx_2026": 0,
+  "comp_tx_2026_capped": false,
+  "comp_active_2026": 0,
+  "owner_last_tx": "2024-06-14T13:49:42.304Z",
+  "owner_tx_2026": 0,
+  "owner_tx_2026_capped": false
+ },
+ {
+  "name": "Defiplaza",
+  "address": "account_rdx12x2a5dft0gszufcce98ersqvsd8qr5kzku968jd50n8w4qyl9awecr",
+  "category": "others",
+  "dAppCategory": "DeFi",
+  "tags": [
+   "DeFi",
+   "DEX"
+  ],
+  "md_name": "DefiPlaza",
+  "md_description": "A DEX specifically designed to reduce the risk of Impermanent Loss and help make providing liquidity sustainably profitable.",
+  "account_type": "dapp definition",
+  "icon_url": "https://radix.defiplaza.net/assets/img/babylon/defiplaza-icon.png",
+  "info_url": null,
+  "claimed_websites": [
+   "https://radix.defiplaza.net",
+   "https://admin.defiplaza.net",
+   "https://defiplaza.net"
+  ],
+  "claimed_entities_n": 13,
+  "sites": [
+   {
+    "origin": "https://radix.defiplaza.net",
+    "status": 200,
+    "final_url": "https://defiplaza.net/liquidity/add",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   },
+   {
+    "origin": "https://admin.defiplaza.net",
+    "status": 200,
+    "final_url": "https://defiplaza.cloudflareaccess.com/cdn-cgi/access/login/admin.defiplaza.net?kid=b77eef71b235742907c6fe6ffc71f14bd5609c6cc2cc829d37a8a5a23f2bb299&meta=eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6ImQ0NjE0NDUyYmQ3ZTdmZDc1MmMyNGUyOWY2MzA5MTZjNWM3YjdmYzVlMTMwYzIzY2QwYWU2ZTMxZWVhZTdhZTgifQ.eyJ0eXBlIjoibWV0YSIsImF1ZCI6ImI3N2VlZjcxYjIzNTc0MjkwN2M2ZmU2ZmZjNzFmMTRiZDU2MDljNmNjMmNjODI5ZDM3YThhNWEyM2YyYmIyOTkiLCJob3N0bmFtZSI6ImFkbWluLmRlZmlwbGF6YS5uZXQiLCJyZWRpcmVjdF91cmwiOiIvIiwic2VydmljZV90b2tlbl9zdGF0dXMiOmZhbHNlLCJpc193YXJwIjpmYWxzZSwiaXNfZ2F0ZXdheSI6ZmFsc2UsImV4cCI6MTc5NzAzMzczMiwibmJmIjoxNzk3MDMzNDMyLCJpYXQiOjE3OTcwMzM0MzIsImF1dGhfc3RhdHVzIjoiTk9ORSIsIm10bHNfYXV0aCI6eyJjZXJ0X2lzc3Vlcl9kbiI6IiIsImNlcnRfc2VyaWFsIjoiIiwiY2VydF9pc3N1ZXJfc2tpIjoiIiwiY2VydF9wcmVzZW50ZWQiOmZhbHNlLCJjb21tb25fbmFtZSI6IiIsImF1dGhfc3RhdHVzIjoiTk9ORSJ9LCJyZWFsX2NvdW50cnkiOiJERSIsImFwcF9zZXNzaW9uX2hhc2giOiI3MTc2NGExOWRhNWU2N2ZjMjY5YjM5OTY0NzQzOGI3MGZiYmY5OTEyOGM0ZDIxOGE5YWRkZGZjODFiNmUzNTU1In0.BlYByHPx7V_NHCXhOSEyhkLzLNt78Cy0gcSO9AWTaDyb0ZS4mJCZzoG13BFzywCa9pqJnPjpIPw3C9vYmM4H0brqxUdgFJymbBB2whUWSehEwC94ysM33GP14fosG_BrfcxMpZIK92eIyDwQexwswafLxzBCwBn9aOZBHCYBfHAJrhZALUiqvqmnxuFm1V2xO-Iq0f2rdS5L2ytj_3U_2qAi8zZZsb8cnNNnzQHc1lHQ8AHdIuoEOvoCJwb0rbumInpnZFsNTooFbhRRujUORsJQVhJM6XXwnBIDmeSQkUj1I6jBWxdjS38cmNoT-LWUq3q7ae0wqCP6_8lE8qcQ3g&redirect_url=%2F",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   },
+   {
+    "origin": "https://defiplaza.net",
+    "status": 200,
+    "final_url": "https://defiplaza.net/liquidity/add",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   }
+  ],
+  "icon_status": 200,
+  "def_last_tx": "2026-12-06T11:17:34.341Z",
+  "def_tx_2026": 398,
+  "def_tx_2026_capped": false,
+  "components_checked": 10,
+  "components_total": 10,
+  "comp_errors": [],
+  "comp_last_tx": "2026-12-09T14:53:35.958Z",
+  "comp_tx_2026": 467,
+  "comp_tx_2026_capped": false,
+  "comp_active_2026": 4,
+  "owner_last_tx": "2026-12-06T11:17:34.341Z",
+  "owner_tx_2026": 100,
+  "owner_tx_2026_capped": true
+ },
+ {
+  "name": "Hookah",
+  "address": "account_rdx12xgr6cx4w85nc7655p6mcgtu8h03qukyz8gymlhe8vg9zddf52y5qp",
+  "category": "others",
+  "dAppCategory": "Utility",
+  "tags": [
+   "Tools"
+  ],
+  "md_name": "Hookah",
+  "md_description": "Hookah is a webhook service for Radix DLT that allows you to monitor and react to on-chain events",
+  "account_type": "dapp definition",
+  "icon_url": "https://app.hookah.ing/favicon.png",
+  "info_url": null,
+  "claimed_websites": [
+   "https://app.hookah.ing"
+  ],
+  "claimed_entities_n": 0,
+  "sites": [
+   {
+    "origin": "https://app.hookah.ing",
+    "status": null,
+    "error": "URLError: <urlopen error [Errno 11002] getaddrinfo failed>",
+    "final_url": "https://app.hookah.ing",
+    "well_known_status": null,
+    "well_known_lists_dapp": false
+   }
+  ],
+  "icon_status": null,
+  "def_last_tx": "2026-07-05T20:50:13.451Z",
+  "def_tx_2026": 4,
+  "def_tx_2026_capped": false,
+  "components_checked": 0,
+  "components_total": 0,
+  "comp_errors": [],
+  "comp_last_tx": null,
+  "comp_tx_2026": 0,
+  "comp_tx_2026_capped": false,
+  "comp_active_2026": 0,
+  "owner_last_tx": "2025-04-21T10:52:27.896Z",
+  "owner_tx_2026": 0,
+  "owner_tx_2026_capped": false
+ },
+ {
+  "name": "Dexter",
+  "address": "account_rdx168qrzyngejus9nazhp7rw9z3qn2r7uk3ny89m5lwvl299ayv87vpn5",
+  "category": "others",
+  "dAppCategory": "DeFi",
+  "tags": [
+   "DeFi",
+   "DEX"
+  ],
+  "md_name": "DeXter",
+  "md_description": "The first orderbook exchange built by the Radix community",
+  "account_type": "dapp definition",
+  "icon_url": "https://ipfs.dexteronradix.com/ipns/k51qzi5uqu5digwibshrjxr0ijm0flsfr95hfxbp3wo6herxqs6ajateg8g3qo",
+  "info_url": null,
+  "claimed_websites": [
+   "https://dexteronradix.com"
+  ],
+  "claimed_entities_n": 1,
+  "sites": [
+   {
+    "origin": "https://dexteronradix.com",
+    "status": 200,
+    "final_url": "https://expireddomains.com/domain/dexteronradix.com?utm_source=redi",
+    "well_known_status": "200 (kein JSON)",
+    "well_known_lists_dapp": false
+   }
+  ],
+  "icon_status": null,
+  "def_last_tx": "2026-11-19T06:21:48.275Z",
+  "def_tx_2026": 87,
+  "def_tx_2026_capped": false,
+  "components_checked": 0,
+  "components_total": 0,
+  "comp_errors": [],
+  "comp_last_tx": null,
+  "comp_tx_2026": 0,
+  "comp_tx_2026_capped": false,
+  "comp_active_2026": 0,
+  "owner_last_tx": "2026-03-08T22:55:15.196Z",
+  "owner_tx_2026": 28,
+  "owner_tx_2026_capped": false
+ },
+ {
+  "name": "The Radix Billboard",
+  "address": "account_rdx129vf97vuy4lwcz23gezjhvcflsx5mvfcaqqgy8keunfmfj3kkhhk2f",
+  "category": "others",
+  "dAppCategory": "NFT",
+  "tags": [
+   "Marketplace"
+  ],
+  "md_name": "The Radix Billboard",
+  "md_description": "A modern take on the Million Dollar Homepage, running on Radix. Present yourself, your project, or your services on web3 with style!",
+  "account_type": "dapp definition",
+  "icon_url": "https://radixbillboard.com/dapp-icon.png",
+  "info_url": null,
+  "claimed_websites": [
+   "https://radixbillboard.com"
+  ],
+  "claimed_entities_n": 4,
+  "sites": [
+   {
+    "origin": "https://radixbillboard.com",
+    "status": 200,
+    "final_url": "https://radixbillboard.com",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   }
+  ],
+  "icon_status": 200,
+  "def_last_tx": "2025-09-26T13:50:07.294Z",
+  "def_tx_2026": 0,
+  "def_tx_2026_capped": false,
+  "components_checked": 1,
+  "components_total": 1,
+  "comp_errors": [],
+  "comp_last_tx": "2026-01-06T12:38:57.299Z",
+  "comp_tx_2026": 1,
+  "comp_tx_2026_capped": false,
+  "comp_active_2026": 1,
+  "owner_last_tx": "2025-05-28T15:07:13.454Z",
+  "owner_tx_2026": 0,
+  "owner_tx_2026_capped": false
+ },
+ {
+  "name": "RadixCharts",
+  "address": "account_rdx16x9mmsy3gasxrn7d2jey6cnzflk8a5w24fghjg082xqa3ncgxjqct3",
+  "category": "others",
+  "dAppCategory": "Utility",
+  "tags": [
+   "Tools"
+  ],
+  "md_name": "RadixCharts",
+  "md_description": "Analytics platform that provides statistics for the Radix network and ecosystem.",
+  "account_type": "dapp definition",
+  "icon_url": "https://radixcharts.com/images/Logo_short.png",
+  "info_url": null,
+  "claimed_websites": [
+   "https://radixcharts.com"
+  ],
+  "claimed_entities_n": 1,
+  "sites": [
+   {
+    "origin": "https://radixcharts.com",
+    "status": null,
+    "error": "URLError: <urlopen error [Errno 11002] getaddrinfo failed>",
+    "final_url": "https://radixcharts.com",
+    "well_known_status": null,
+    "well_known_lists_dapp": false
+   }
+  ],
+  "icon_status": null,
+  "def_last_tx": "2026-04-23T17:12:51.397Z",
+  "def_tx_2026": 12,
+  "def_tx_2026_capped": false,
+  "components_checked": 1,
+  "components_total": 1,
+  "comp_errors": [],
+  "comp_last_tx": "2024-01-08T23:36:30.342Z",
+  "comp_tx_2026": 0,
+  "comp_tx_2026_capped": false,
+  "comp_active_2026": 0,
+  "owner_last_tx": "2026-04-30T07:30:52.403Z",
+  "owner_tx_2026": 9,
+  "owner_tx_2026_capped": false
+ },
+ {
+  "name": "Trove",
+  "address": "account_rdx128s5u7yqc7p5rw6k7xcq2ug9vz0k2zc94zytaw9s67hxre34e2k5sk",
+  "category": "others",
+  "dAppCategory": "NFT",
+  "tags": [
+   "Marketplace",
+   "NFTs",
+   "Trade"
+  ],
+  "md_name": "Trove",
+  "md_description": "NFT trading for pros, collectors, and creators.",
+  "account_type": "dapp definition",
+  "icon_url": "https://alpha.trove.tools/favicon.png",
+  "info_url": null,
+  "claimed_websites": [
+   "https://alpha.trove.tools",
+   "https://swap.trove.tools"
+  ],
+  "claimed_entities_n": 0,
+  "sites": [
+   {
+    "origin": "https://alpha.trove.tools",
+    "status": 404,
+    "final_url": "https://alpha.trove.tools",
+    "well_known_status": 404,
+    "well_known_lists_dapp": false
+   },
+   {
+    "origin": "https://swap.trove.tools",
+    "status": 404,
+    "final_url": "https://swap.trove.tools",
+    "well_known_status": 404,
+    "well_known_lists_dapp": false
+   }
+  ],
+  "icon_status": 404,
+  "def_last_tx": "2025-05-28T17:15:42.864Z",
+  "def_tx_2026": 0,
+  "def_tx_2026_capped": false,
+  "components_checked": 0,
+  "components_total": 0,
+  "comp_errors": [],
+  "comp_last_tx": null,
+  "comp_tx_2026": 0,
+  "comp_tx_2026_capped": false,
+  "comp_active_2026": 0,
+  "owner_last_tx": "2025-05-28T17:15:42.864Z",
+  "owner_tx_2026": 0,
+  "owner_tx_2026_capped": false
+ },
+ {
+  "name": "XRD Domains",
+  "address": "account_rdx12yctqxnlfqjyn68hrtnxjxkqcvs6hcg4sa6fnst9gfkpruzfeanjke",
+  "category": "others",
+  "dAppCategory": "Utility",
+  "tags": [
+   "Marketplace",
+   "Tools"
+  ],
+  "md_name": "XRD Domains",
+  "md_description": "Your trusted portal to the Radix Name Service.",
+  "account_type": "dapp definition",
+  "icon_url": "https://xrd.domains/external/xrd-logo-lg.png",
+  "info_url": null,
+  "claimed_websites": [
+   "https://my.xrd.domains",
+   "https://xrd.domains",
+   "https://playground.xrd.domains"
+  ],
+  "claimed_entities_n": 24,
+  "sites": [
+   {
+    "origin": "https://my.xrd.domains",
+    "status": null,
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "final_url": "https://my.xrd.domains",
+    "well_known_status": null,
+    "well_known_lists_dapp": false
+   },
+   {
+    "origin": "https://xrd.domains",
+    "status": 200,
+    "final_url": "https://xrd.domains",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   },
+   {
+    "origin": "https://playground.xrd.domains",
+    "status": null,
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "final_url": "https://playground.xrd.domains",
+    "well_known_status": null,
+    "well_known_lists_dapp": false
+   }
+  ],
+  "icon_status": 200,
+  "def_last_tx": "2025-02-25T04:10:20.496Z",
+  "def_tx_2026": 0,
+  "def_tx_2026_capped": false,
+  "components_checked": 8,
+  "components_total": 8,
+  "comp_errors": [],
+  "comp_last_tx": "2026-02-06T08:54:06.844Z",
+  "comp_tx_2026": 74,
+  "comp_tx_2026_capped": false,
+  "comp_active_2026": 3,
+  "owner_last_tx": "2025-02-25T04:10:20.496Z",
+  "owner_tx_2026": 0,
+  "owner_tx_2026_capped": false
+ },
+ {
+  "name": "rlyfun",
+  "address": "account_rdx1280jw5unz0w3ktmrfpenym6fjxfs7gqedf2rsyqnsgc888ue66ktwl",
+  "category": "others",
+  "dAppCategory": "DeFi",
+  "tags": [
+   "Token"
+  ],
+  "md_name": "rlyfun",
+  "md_description": "rlyfun coin launches on Radix",
+  "account_type": "dapp definition",
+  "icon_url": "https://rly.fun/rlyfunComponent.png",
+  "info_url": null,
+  "claimed_websites": [
+   "https://stillearly.today",
+   "https://stoked.rly.fun",
+   "https://rly.fun"
+  ],
+  "claimed_entities_n": 3,
+  "sites": [
+   {
+    "origin": "https://stillearly.today",
+    "status": 200,
+    "final_url": "https://stillearly.today",
+    "well_known_status": 404,
+    "well_known_lists_dapp": false
+   },
+   {
+    "origin": "https://stoked.rly.fun",
+    "status": null,
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "final_url": "https://stoked.rly.fun",
+    "well_known_status": null,
+    "well_known_lists_dapp": false
+   },
+   {
+    "origin": "https://rly.fun",
+    "status": null,
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "final_url": "https://rly.fun",
+    "well_known_status": null,
+    "well_known_lists_dapp": false
+   }
+  ],
+  "icon_status": null,
+  "def_last_tx": "2025-04-30T23:14:13.81Z",
+  "def_tx_2026": 0,
+  "def_tx_2026_capped": false,
+  "components_checked": 2,
+  "components_total": 2,
+  "comp_errors": [],
+  "comp_last_tx": "2026-12-04T19:52:11.853Z",
+  "comp_tx_2026": 505,
+  "comp_tx_2026_capped": true,
+  "comp_active_2026": 3,
+  "comp_sum_approx": true,
+  "owner_last_tx": "2025-04-30T23:14:13.81Z",
+  "owner_tx_2026": 0,
+  "owner_tx_2026_capped": false
+ },
+ {
+  "name": "RadLock",
+  "address": "account_rdx12xtayjlrzs0d9rga27w48256d98ycgrpde6yrqpmavmyrr0e4svsqy",
+  "category": "others",
+  "dAppCategory": "DeFi",
+  "tags": [
+   "DeFi",
+   "Tools"
+  ],
+  "md_name": "RadLock",
+  "md_description": "Build projects & trust in DeFi. Safety and transparency tools for DeFi.",
+  "account_type": "dapp definition",
+  "icon_url": "https://radlock.io/assets/radlock_icon.png",
+  "info_url": null,
+  "claimed_websites": [
+   "https://radlock.io",
+   "https://alpha.radlock.io",
+   "https://app.radlock.io"
+  ],
+  "claimed_entities_n": 11,
+  "sites": [
+   {
+    "origin": "https://radlock.io",
+    "status": 200,
+    "final_url": "https://radlock.io",
+    "well_known_status": 404,
+    "well_known_lists_dapp": false
+   },
+   {
+    "origin": "https://alpha.radlock.io",
+    "status": null,
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "final_url": "https://alpha.radlock.io",
+    "well_known_status": null,
+    "well_known_lists_dapp": false
+   },
+   {
+    "origin": "https://app.radlock.io",
+    "status": 200,
+    "final_url": "https://app.radlock.io",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   }
+  ],
+  "icon_status": 200,
+  "def_last_tx": "2026-08-31T16:50:54.537Z",
+  "def_tx_2026": 1,
+  "def_tx_2026_capped": false,
+  "components_checked": 4,
+  "components_total": 4,
+  "comp_errors": [],
+  "comp_last_tx": "2026-12-08T10:32:56.421Z",
+  "comp_tx_2026": 66,
+  "comp_tx_2026_capped": false,
+  "comp_active_2026": 3,
+  "comp_sum_approx": true,
+  "owner_last_tx": "2025-11-13T17:44:17.5Z",
+  "owner_tx_2026": 0,
+  "owner_tx_2026_capped": false
+ },
+ {
+  "name": "SRWA Lending Sandbox",
+  "address": "account_rdx129f39fsvwt07jlwqhc0pyew8vnh4xxtpxdgz0t9vcyfn07j0jdulrc",
+  "category": "others",
+  "dAppCategory": "DeFi",
+  "tags": [
+   "DeFi",
+   "Lending"
+  ],
+  "md_name": "SRWA Lending Sandbox",
+  "md_description": "Sandbox mode for SRWA Decentralized Lending Markets. Read the Terms & Conditions, do your own research and use at your own risk.",
+  "account_type": "dapp definition",
+  "icon_url": "https://app.srwa.io/images/srwa.jpg",
+  "info_url": null,
+  "claimed_websites": [
+   "https://app.srwa.io"
+  ],
+  "claimed_entities_n": 2,
+  "sites": [
+   {
+    "origin": "https://app.srwa.io",
+    "status": null,
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "final_url": "https://app.srwa.io",
+    "well_known_status": null,
+    "well_known_lists_dapp": false
+   }
+  ],
+  "icon_status": null,
+  "def_last_tx": "2024-12-01T18:03:55.397Z",
+  "def_tx_2026": 0,
+  "def_tx_2026_capped": false,
+  "components_checked": 1,
+  "components_total": 1,
+  "comp_errors": [],
+  "comp_last_tx": "2024-11-30T16:18:48.528Z",
+  "comp_tx_2026": 0,
+  "comp_tx_2026_capped": false,
+  "comp_active_2026": 0,
+  "owner_last_tx": "2024-12-01T18:03:55.397Z",
+  "owner_tx_2026": 0,
+  "owner_tx_2026_capped": false
+ },
+ {
+  "name": "JewelSwap",
+  "address": "account_rdx12xx94vq4egddx308gg4tkd793yhcsruxyfwrdnxthkt0qfmt6lqhju",
+  "category": "others",
+  "dAppCategory": "DeFi",
+  "tags": [
+   "DeFi",
+   "DEX"
+  ],
+  "md_name": "JewelSwap",
+  "md_description": "JewelSwap DeFi dApp, offering Yield optimization features, including Dual-Token liquid staking.",
+  "account_type": "dapp definition",
+  "icon_url": "https://copper-desirable-gayal-466.mypinata.cloud/ipfs/QmaLedzxfntdMZNv1xLsaQxcnkrXG2i6i9bc4VNLLBP8Dg",
+  "info_url": null,
+  "claimed_websites": [
+   "https://radix.jewelswap.io",
+   "https://xrd.jewelswap.io"
+  ],
+  "claimed_entities_n": 5,
+  "sites": [
+   {
+    "origin": "https://radix.jewelswap.io",
+    "status": 200,
+    "final_url": "https://radix.jewelswap.io",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   },
+   {
+    "origin": "https://xrd.jewelswap.io",
+    "status": 200,
+    "final_url": "https://xrd.jewelswap.io",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   }
+  ],
+  "icon_status": 200,
+  "def_last_tx": "2024-08-11T15:29:51.662Z",
+  "def_tx_2026": 0,
+  "def_tx_2026_capped": false,
+  "components_checked": 1,
+  "components_total": 1,
+  "comp_errors": [],
+  "comp_last_tx": "2026-11-18T09:54:38.763Z",
+  "comp_tx_2026": 259,
+  "comp_tx_2026_capped": false,
+  "comp_active_2026": 1,
+  "owner_last_tx": "2024-08-11T15:29:51.662Z",
+  "owner_tx_2026": 0,
+  "owner_tx_2026_capped": false
+ },
+ {
+  "name": "IN:DE",
+  "address": "account_rdx12yx3x8fh577ua33hve4r8mw94k6f6chh2mkgfjypm4yht986ns0xep",
+  "category": "others",
+  "dAppCategory": "NFT",
+  "tags": [
+   "Marketplace",
+   "NFTs"
+  ],
+  "md_name": "IN:DE",
+  "md_description": "This Component is for the IN:DE Founders Pass that gives access to all future PFP Collections, Seasons, and Community Groups.",
+  "account_type": "dapp definition",
+  "icon_url": "https://bafybeiahwh5fnxx4iqutmn4tbjzmearfgjjivniolkvcftxyygxjngrmru.ipfs.w3s.link/inde.png",
+  "info_url": null,
+  "claimed_websites": [
+   "https://www.indeapp.xyz"
+  ],
+  "claimed_entities_n": 1,
+  "sites": [
+   {
+    "origin": "https://www.indeapp.xyz",
+    "status": 200,
+    "final_url": "https://www.indeapp.xyz",
+    "well_known_status": 441,
+    "well_known_lists_dapp": false
+   }
+  ],
+  "icon_status": 429,
+  "def_last_tx": "2024-07-01T22:02:02.237Z",
+  "def_tx_2026": 0,
+  "def_tx_2026_capped": false,
+  "components_checked": 1,
+  "components_total": 1,
+  "comp_errors": [],
+  "comp_last_tx": "2025-01-29T08:23:13.28Z",
+  "comp_tx_2026": 0,
+  "comp_tx_2026_capped": false,
+  "comp_active_2026": 0,
+  "owner_last_tx": "2024-07-01T22:02:02.237Z",
+  "owner_tx_2026": 0,
+  "owner_tx_2026_capped": false
+ },
+ {
+  "name": "Shardspace",
+  "address": "account_rdx16x5l69u3cpuy59g8n0g7xpv3u3dfmxcgvj8t7y2ukvkjn8pjz2v492",
+  "category": "others",
+  "dAppCategory": "Utility",
+  "tags": [
+   "Dashboard",
+   "Tools"
+  ],
+  "md_name": "ShardSpace",
+  "md_description": "ShardSpace, bringing the power of the Radix Wallet to the desktop",
+  "account_type": "dapp definition",
+  "icon_url": "https://launch.shardspace.app/img/shardspace-logo.png",
+  "info_url": null,
+  "claimed_websites": [
+   "https://launch.shardspace.app",
+   "https://test-landing.shardspace.app",
+   "https://shardspace.app"
+  ],
+  "claimed_entities_n": 14,
+  "sites": [
+   {
+    "origin": "https://launch.shardspace.app",
+    "status": 200,
+    "final_url": "https://launch.shardspace.app",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   },
+   {
+    "origin": "https://test-landing.shardspace.app",
+    "status": 502,
+    "final_url": "https://test-landing.shardspace.app",
+    "well_known_status": 502,
+    "well_known_lists_dapp": false
+   },
+   {
+    "origin": "https://shardspace.app",
+    "status": 200,
+    "final_url": "https://shardspace.app",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   }
+  ],
+  "icon_status": 200,
+  "def_last_tx": "2026-11-23T19:42:21.75Z",
+  "def_tx_2026": 105,
+  "def_tx_2026_capped": false,
+  "components_checked": 6,
+  "components_total": 6,
+  "comp_errors": [],
+  "comp_last_tx": "2025-06-07T16:27:47.374Z",
+  "comp_tx_2026": 0,
+  "comp_tx_2026_capped": false,
+  "comp_active_2026": 0,
+  "owner_last_tx": "2026-05-12T17:58:13.414Z",
+  "owner_tx_2026": 1,
+  "owner_tx_2026_capped": false
+ },
+ {
+  "name": "Delphibets",
+  "address": "account_rdx128m799c5dketq0v07kqukamuxy6zfca0vqttyjj5av6gcdhlkwpy2r",
+  "category": "others",
+  "dAppCategory": "DeFi",
+  "tags": [
+   "DeFi"
+  ],
+  "md_name": "Delphibets",
+  "md_description": "Delphibets is the first prediction market exclusively on Radix DLT. We provide an intuitive betting platform. You are able to bet on future events and compete with opposing bettors.",
+  "account_type": "dapp definition",
+  "icon_url": "https://delphibets.com/icons/dph.png",
+  "info_url": null,
+  "claimed_websites": [
+   "https://delphibets.com",
+   "https://delphibets.xrd"
+  ],
+  "claimed_entities_n": 16,
+  "sites": [
+   {
+    "origin": "https://delphibets.com",
+    "status": 200,
+    "final_url": "https://delphibets.com",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   },
+   {
+    "origin": "https://delphibets.xrd",
+    "status": null,
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "final_url": "https://delphibets.xrd",
+    "well_known_status": null,
+    "well_known_lists_dapp": false
+   }
+  ],
+  "icon_status": 200,
+  "def_last_tx": "2026-01-01T17:36:46.082Z",
+  "def_tx_2026": 1,
+  "def_tx_2026_capped": false,
+  "components_checked": 10,
+  "components_total": 10,
+  "comp_errors": [],
+  "comp_last_tx": "2026-02-05T13:45:11.076Z",
+  "comp_tx_2026": 6,
+  "comp_tx_2026_capped": false,
+  "comp_active_2026": 2,
+  "owner_last_tx": "2026-01-01T17:36:46.082Z",
+  "owner_tx_2026": 1,
+  "owner_tx_2026_capped": false
+ },
+ {
+  "name": "XRDEGEN",
+  "address": "account_rdx129jet2tlflnxh2l4dhuusdq43s2lmarznw7392rh3dud4560qg6jc2",
+  "category": "others",
+  "dAppCategory": "NFT",
+  "tags": [
+   "Dashboard",
+   "Tools"
+  ],
+  "md_name": "XRDEGEN",
+  "md_description": "NFT marketplace and launchpad that facilitates the buying and selling of NFTs.",
+  "account_type": "dapp definition",
+  "icon_url": "https://www.xrdegen.com/favicon.ico",
+  "info_url": null,
+  "claimed_websites": [
+   "https://xrdegen.com",
+   "https://www.xrdegen.com"
+  ],
+  "claimed_entities_n": 2,
+  "sites": [
+   {
+    "origin": "https://xrdegen.com",
+    "status": null,
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "final_url": "https://xrdegen.com",
+    "well_known_status": null,
+    "well_known_lists_dapp": false
+   },
+   {
+    "origin": "https://www.xrdegen.com",
+    "status": null,
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "final_url": "https://www.xrdegen.com",
+    "well_known_status": null,
+    "well_known_lists_dapp": false
+   }
+  ],
+  "icon_status": null,
+  "def_last_tx": "2025-05-29T04:51:15.279Z",
+  "def_tx_2026": 0,
+  "def_tx_2026_capped": false,
+  "components_checked": 2,
+  "components_total": 2,
+  "comp_errors": [],
+  "comp_last_tx": "2026-12-01T22:16:26.774Z",
+  "comp_tx_2026": 53,
+  "comp_tx_2026_capped": false,
+  "comp_active_2026": 2,
+  "owner_last_tx": "2025-05-29T04:51:15.279Z",
+  "owner_tx_2026": 0,
+  "owner_tx_2026_capped": false
+ },
+ {
+  "name": "GOSIG R�TTA",
+  "address": "account_rdx12xft7gaj299urlqw88hmdgt6fjsydpupeflv4cvy3hlct3mgrfc3kv",
+  "category": "others",
+  "dAppCategory": "Meme",
+  "tags": [
+   "Token"
+  ],
+  "md_name": "GOSIG RÅTTA",
+  "md_description": null,
+  "account_type": "dapp definition",
+  "icon_url": "https://rly.mypinata.cloud/ipfs/bafkreibv5wnsqw56p5hbgphr64rjavqh7f37lzjraxkalblq5no47gkwye",
+  "info_url": null,
+  "claimed_websites": [
+   "https://ratta.meme",
+   "https://www.ratta.meme"
+  ],
+  "claimed_entities_n": 1,
+  "sites": [
+   {
+    "origin": "https://ratta.meme",
+    "status": 200,
+    "final_url": "https://ratta.meme",
+    "well_known_status": 404,
+    "well_known_lists_dapp": false
+   },
+   {
+    "origin": "https://www.ratta.meme",
+    "status": 200,
+    "final_url": "https://www.ratta.meme",
+    "well_known_status": 404,
+    "well_known_lists_dapp": false
+   }
+  ],
+  "icon_status": 403,
+  "def_last_tx": "2024-12-10T20:49:22.297Z",
+  "def_tx_2026": 0,
+  "def_tx_2026_capped": false,
+  "components_checked": 0,
+  "components_total": 0,
+  "comp_errors": [],
+  "comp_last_tx": null,
+  "comp_tx_2026": 0,
+  "comp_tx_2026_capped": false,
+  "comp_active_2026": 0,
+  "owner_last_tx": "2024-12-10T20:49:22.297Z",
+  "owner_tx_2026": 0,
+  "owner_tx_2026_capped": false
+ },
+ {
+  "name": "Calamari",
+  "address": "account_rdx12xqqfu0kg6clcwf6fj672376upfan3zv3dep54hnc4y5x7ncg90guz",
+  "category": "others",
+  "dAppCategory": "DeFi",
+  "tags": [
+   "DeFi",
+   "DEX"
+  ],
+  "md_name": "Calamari",
+  "md_description": "Tentacle-powered trading!",
+  "account_type": "dapp definition",
+  "icon_url": "https://www.8arms1goal.com/favicon/web-app-manifest-512x512.png",
+  "info_url": null,
+  "claimed_websites": [
+   "https://www.8arms1goal.com"
+  ],
+  "claimed_entities_n": 1,
+  "sites": [
+   {
+    "origin": "https://www.8arms1goal.com",
+    "status": 200,
+    "final_url": "https://www.8arms1goal.com",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   }
+  ],
+  "icon_status": 200,
+  "def_last_tx": "2025-07-17T10:53:49.939Z",
+  "def_tx_2026": 0,
+  "def_tx_2026_capped": false,
+  "components_checked": 1,
+  "components_total": 1,
+  "comp_errors": [],
+  "comp_last_tx": "2025-02-13T12:30:59.151Z",
+  "comp_tx_2026": 0,
+  "comp_tx_2026_capped": false,
+  "comp_active_2026": 0,
+  "owner_last_tx": "2025-04-29T20:59:51.985Z",
+  "owner_tx_2026": 0,
+  "owner_tx_2026_capped": false
+ },
+ {
+  "name": "Lattic3",
+  "address": "account_rdx129d7kpjmaclxc476ngmmhnm7ssnjtdds3evcsmdduszyvwkm8rv5r4",
+  "category": "others",
+  "dAppCategory": "DeFi",
+  "tags": [
+   "DeFi"
+  ],
+  "md_name": "Lattic3",
+  "md_description": "Lattic3 is a hub for DeFi strategies, focused on streamlining the user experience for executing complex strategies - spanning multiple platforms - and allowing easier access to higher APYs.",
+  "account_type": "dapp definition",
+  "icon_url": "https://lattic3.xyz/l3_color.png",
+  "info_url": null,
+  "claimed_websites": [
+   "https://lattic3.xyz",
+   "https://app.lattic3.xyz"
+  ],
+  "claimed_entities_n": 22,
+  "sites": [
+   {
+    "origin": "https://lattic3.xyz",
+    "status": 200,
+    "final_url": "https://lattic3.xyz",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   },
+   {
+    "origin": "https://app.lattic3.xyz",
+    "status": null,
+    "error": "URLError: <urlopen error timed out>",
+    "final_url": "https://app.lattic3.xyz",
+    "well_known_status": null,
+    "well_known_lists_dapp": false
+   }
+  ],
+  "icon_status": 200,
+  "def_last_tx": "2025-09-25T13:57:14.477Z",
+  "def_tx_2026": 0,
+  "def_tx_2026_capped": false,
+  "components_checked": 19,
+  "components_total": 19,
+  "comp_errors": [],
+  "comp_last_tx": "2025-11-06T20:50:20.338Z",
+  "comp_tx_2026": 0,
+  "comp_tx_2026_capped": false,
+  "comp_active_2026": 0,
+  "owner_last_tx": "2025-09-25T13:57:14.477Z",
+  "owner_tx_2026": 0,
+  "owner_tx_2026_capped": false
+ },
+ {
+  "name": "ILIS DAO",
+  "address": "account_rdx1c9ucwvhtwvhnvpf48z64ypmh58wx6mf2xjpp5eptp4n9mrkfgkkv22",
+  "category": "others",
+  "dAppCategory": "Dao",
+  "tags": [
+   "DeFi",
+   "Lending"
+  ],
+  "md_name": "ILIS DAO",
+  "md_description": null,
+  "account_type": "dapp definition",
+  "icon_url": "https://ilikeitstable.com/images/ilislogo.png",
+  "info_url": "https://ilikeitstable.com",
+  "claimed_websites": [
+   "https://ilikeitstable.com",
+   "https://beta.ilikeitstable.com"
+  ],
+  "claimed_entities_n": 17,
+  "sites": [
+   {
+    "origin": "https://ilikeitstable.com",
+    "status": 200,
+    "final_url": "https://ilikeitstable.com",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   },
+   {
+    "origin": "https://beta.ilikeitstable.com",
+    "status": null,
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "final_url": "https://beta.ilikeitstable.com",
+    "well_known_status": null,
+    "well_known_lists_dapp": false
+   }
+  ],
+  "icon_status": 200,
+  "def_last_tx": "2024-10-17T04:58:22.486Z",
+  "def_tx_2026": 0,
+  "def_tx_2026_capped": false,
+  "components_checked": 6,
+  "components_total": 6,
+  "comp_errors": [],
+  "comp_last_tx": "2026-12-07T00:29:05.752Z",
+  "comp_tx_2026": 559,
+  "comp_tx_2026_capped": true,
+  "comp_active_2026": 4,
+  "owner_last_tx": "2024-10-17T04:58:22.486Z",
+  "owner_tx_2026": 0,
+  "owner_tx_2026_capped": false
+ },
+ {
+  "name": "MakeRadixGreat",
+  "address": "account_rdx129ygsk02tw83kzlplfz46kgckalg5gqt47ryk6sgf62d5qnt8k67kn",
+  "category": "others",
+  "dAppCategory": "Utility",
+  "tags": [
+   "Token",
+   "Tools"
+  ],
+  "md_name": "Great Labs",
+  "md_description": "Fueling Web3 innovation through developer tools, software solutions & dApps, powered by $GREAT token",
+  "account_type": "dapp definition",
+  "icon_url": "https://github.com/makeradixgreat/great-token-assets/blob/main/gold-badge.png?raw=true",
+  "info_url": null,
+  "claimed_websites": [
+   "https://www.makeradixgreat.com",
+   "https://www.great-labs.com"
+  ],
+  "claimed_entities_n": 0,
+  "sites": [
+   {
+    "origin": "https://www.makeradixgreat.com",
+    "status": null,
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "final_url": "https://www.makeradixgreat.com",
+    "well_known_status": null,
+    "well_known_lists_dapp": false
+   },
+   {
+    "origin": "https://www.great-labs.com",
+    "status": null,
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "final_url": "https://www.great-labs.com",
+    "well_known_status": null,
+    "well_known_lists_dapp": false
+   }
+  ],
+  "icon_status": 200,
+  "def_last_tx": "2025-05-28T16:39:40.645Z",
+  "def_tx_2026": 0,
+  "def_tx_2026_capped": false,
+  "components_checked": 0,
+  "components_total": 0,
+  "comp_errors": [],
+  "comp_last_tx": null,
+  "comp_tx_2026": 0,
+  "comp_tx_2026_capped": false,
+  "comp_active_2026": 0,
+  "owner_last_tx": "2025-05-28T16:39:40.645Z",
+  "owner_tx_2026": 0,
+  "owner_tx_2026_capped": false
+ },
+ {
+  "name": "CacaoSwap",
+  "address": "account_rdx129vh7tezwwr473q5f36nk46lcl6axlafakzfvuaa39mksh2waljx96",
+  "category": "others",
+  "dAppCategory": "DeFi",
+  "tags": [
+   "DeFi",
+   "DEX"
+  ],
+  "md_name": "Cacao Swap",
+  "md_description": "Cacao Swap is a front-end interface for decentralised swaps & more across DEFI",
+  "account_type": "dapp definition",
+  "icon_url": "https://cacaoswap.app/denoms/yum.svg",
+  "info_url": null,
+  "claimed_websites": [
+   "https://cacaoswap.app",
+   "https://test.cacaoswap.app"
+  ],
+  "claimed_entities_n": 0,
+  "sites": [
+   {
+    "origin": "https://cacaoswap.app",
+    "status": 200,
+    "final_url": "https://cacaoswap.app",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   },
+   {
+    "origin": "https://test.cacaoswap.app",
+    "status": 200,
+    "final_url": "https://test.cacaoswap.app",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   }
+  ],
+  "icon_status": 200,
+  "def_last_tx": "2024-12-29T02:37:26.055Z",
+  "def_tx_2026": 0,
+  "def_tx_2026_capped": false,
+  "components_checked": 0,
+  "components_total": 0,
+  "comp_errors": [],
+  "comp_last_tx": null,
+  "comp_tx_2026": 0,
+  "comp_tx_2026_capped": false,
+  "comp_active_2026": 0,
+  "owner_last_tx": "2024-12-29T02:37:26.055Z",
+  "owner_tx_2026": 0,
+  "owner_tx_2026_capped": false
+ },
+ {
+  "name": "Thorswap",
+  "address": "account_rdx128p8e342xff97knsu80tf95sjhr3dc2dl9jqc55wg9455srasn8rel",
+  "category": "others",
+  "dAppCategory": "DeFi",
+  "tags": [
+   "DeFi",
+   "DEX"
+  ],
+  "md_name": "THORSwap",
+  "md_description": "Decentralised Cross-Chain Exchange",
+  "account_type": "dapp definition",
+  "icon_url": "https://app.thorswap.finance/assets/logo-DD1m8vU2.png",
+  "info_url": null,
+  "claimed_websites": [
+   "https://app.thorswap.finance",
+   "https://beta.thorswap.finance",
+   "https://dev.thorswap.finance"
+  ],
+  "claimed_entities_n": 0,
+  "sites": [
+   {
+    "origin": "https://app.thorswap.finance",
+    "status": 200,
+    "final_url": "https://thorswap.finance/",
+    "well_known_status": 404,
+    "well_known_lists_dapp": false
+   },
+   {
+    "origin": "https://beta.thorswap.finance",
+    "status": 200,
+    "final_url": "https://beta.thorswap.finance",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   },
+   {
+    "origin": "https://dev.thorswap.finance",
+    "status": 404,
+    "final_url": "https://dev.thorswap.finance",
+    "well_known_status": 404,
+    "well_known_lists_dapp": false
+   }
+  ],
+  "icon_status": 200,
+  "def_last_tx": "2024-09-12T09:17:21.867Z",
+  "def_tx_2026": 0,
+  "def_tx_2026_capped": false,
+  "components_checked": 0,
+  "components_total": 0,
+  "comp_errors": [],
+  "comp_last_tx": null,
+  "comp_tx_2026": 0,
+  "comp_tx_2026_capped": false,
+  "comp_active_2026": 0,
+  "owner_last_tx": "2024-09-12T09:17:21.867Z",
+  "owner_tx_2026": 0,
+  "owner_tx_2026_capped": false
+ },
+ {
+  "name": "Flux",
+  "address": "account_rdx1c84ju64mp7l2qr6kj4l38qwvmzd43xrwz3jq27mttec5xllyr7rsht",
+  "category": "others",
+  "dAppCategory": "DeFi",
+  "tags": [
+   "DeFi"
+  ],
+  "md_name": "Flux",
+  "md_description": "Flux is a decentralized stablecoin borrowing protocol, governed by the ILIS DAO.",
+  "account_type": "dapp definition",
+  "icon_url": "https://flux.ilikeitstable.com/flux-logo.png",
+  "info_url": "https://flux.ilikeitstable.com",
+  "claimed_websites": [
+   "https://flux.ilikeitstable.com",
+   "https://ilikeitstable.com",
+   "https://dao.ilikeitstable.com",
+   "https://stab.ilikeitstable.com",
+   "https://docs.ilikeitstable.com"
+  ],
+  "claimed_entities_n": 11,
+  "sites": [
+   {
+    "origin": "https://flux.ilikeitstable.com",
+    "status": 200,
+    "final_url": "https://flux.ilikeitstable.com",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   },
+   {
+    "origin": "https://ilikeitstable.com",
+    "status": 200,
+    "final_url": "https://ilikeitstable.com",
+    "well_known_status": 200,
+    "well_known_lists_dapp": false
+   },
+   {
+    "origin": "https://dao.ilikeitstable.com",
+    "status": null,
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "final_url": "https://dao.ilikeitstable.com",
+    "well_known_status": null,
+    "well_known_lists_dapp": false
+   },
+   {
+    "origin": "https://stab.ilikeitstable.com",
+    "status": null,
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "final_url": "https://stab.ilikeitstable.com",
+    "well_known_status": null,
+    "well_known_lists_dapp": false
+   },
+   {
+    "origin": "https://docs.ilikeitstable.com",
+    "status": 200,
+    "final_url": "https://docs.ilikeitstable.com",
+    "well_known_status": 404,
+    "well_known_lists_dapp": false
+   }
+  ],
+  "icon_status": 200,
+  "def_last_tx": "2025-06-03T14:07:25.971Z",
+  "def_tx_2026": 0,
+  "def_tx_2026_capped": false,
+  "components_checked": 6,
+  "components_total": 6,
+  "comp_errors": [],
+  "comp_last_tx": "2026-11-27T14:50:07.577Z",
+  "comp_tx_2026": 87,
+  "comp_tx_2026_capped": false,
+  "comp_active_2026": 4,
+  "owner_last_tx": "2025-06-03T14:07:25.971Z",
+  "owner_tx_2026": 0,
+  "owner_tx_2026_capped": false
+ },
+ {
+  "name": "FOMO Staking",
+  "address": "account_rdx1288ae9j55j9hu3jamwd04w3hyj7tjyj9tle7jz5my8ntvsrw7jyj7k",
+  "category": "others",
+  "dAppCategory": "DeFi",
+  "tags": [
+   "DeFi"
+  ],
+  "md_name": "FOMO Staking",
+  "md_description": "FOMO Staking bring an exciting new way to reward holders. FOMO will reward its holders with FOMO initially before then turning to the public and providing a 1 click stop to airdrop FOMO stakers.",
+  "account_type": "dapp definition",
+  "icon_url": "https://bafybeihe5gthaqfkqx4ma4mht4qkzn4l6gdpznujwweng5iq6w4rplzygq.ipfs.w3s.link/Fomo%20no%20cig.jpg",
+  "info_url": null,
+  "claimed_websites": [
+   "https://www.fomostake.com",
+   "https://www.old.fomostake.com"
+  ],
+  "claimed_entities_n": 4,
+  "sites": [
+   {
+    "origin": "https://www.fomostake.com",
+    "status": 402,
+    "final_url": "https://www.fomostake.com",
+    "well_known_status": 402,
+    "well_known_lists_dapp": false
+   },
+   {
+    "origin": "https://www.old.fomostake.com",
+    "status": null,
+    "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid f",
+    "final_url": "https://www.old.fomostake.com",
+    "well_known_status": null,
+    "well_known_lists_dapp": false
+   }
+  ],
+  "icon_status": 429,
+  "def_last_tx": "2025-09-29T21:01:09.668Z",
+  "def_tx_2026": 0,
+  "def_tx_2026_capped": false,
+  "components_checked": 3,
+  "components_total": 3,
+  "comp_errors": [],
+  "comp_last_tx": "2026-12-07T13:45:22.241Z",
+  "comp_tx_2026": 67,
+  "comp_tx_2026_capped": false,
+  "comp_active_2026": 2,
+  "owner_last_tx": "2025-06-05T07:38:23.293Z",
+  "owner_tx_2026": 0,
+  "owner_tx_2026_capped": false
+ },
+ {
+  "name": "RadixAPI",
+  "address": "account_rdx16xz467phhcv969yutwqxv7acy9n2q5ml7hdngfwa5f3vtnldclz49d",
+  "category": "others",
+  "dAppCategory": "Utility",
+  "tags": [
+   "Tools"
+  ],
+  "md_name": "RadixAPI",
+  "md_description": "Data provider offering alternative API endpoints.",
+  "account_type": "dapp definition",
+  "icon_url": "https://radixapi.net/images/Icon.png",
+  "info_url": null,
+  "claimed_websites": [
+   "https://radixapi.net"
+  ],
+  "claimed_entities_n": 1,
+  "sites": [
+   {
+    "origin": "https://radixapi.net",
+    "status": null,
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "final_url": "https://radixapi.net",
+    "well_known_status": null,
+    "well_known_lists_dapp": false
+   }
+  ],
+  "icon_status": null,
+  "def_last_tx": "2026-04-29T10:55:45.117Z",
+  "def_tx_2026": 6,
+  "def_tx_2026_capped": false,
+  "components_checked": 1,
+  "components_total": 1,
+  "comp_errors": [],
+  "comp_last_tx": "2025-10-11T13:12:53.352Z",
+  "comp_tx_2026": 0,
+  "comp_tx_2026_capped": false,
+  "comp_active_2026": 0,
+  "owner_last_tx": "2026-04-29T10:55:45.117Z",
+  "owner_tx_2026": 1,
+  "owner_tx_2026_capped": false
+ },
+ {
+  "name": "RadixHub",
+  "address": "account_rdx1285yujtw5dtrpatkmsdlqn5phlzk97qpy640udm46fj66dlx28zxmg",
+  "category": "others",
+  "dAppCategory": "Utility",
+  "tags": [
+   "Tools"
+  ],
+  "md_name": "RadixHub",
+  "md_description": "An educational app designed to help you kickstart your Web3 and Radix development journey.\nUnlock the power of Radix & Scrypto — anytime, anywhere.",
+  "account_type": "dapp definition",
+  "icon_url": "https://github.com/makeradixgreat/great-token-assets/blob/main/radixhub-member-badge.png?raw=true",
+  "info_url": null,
+  "claimed_websites": [
+   "https://www.radixhub.app"
+  ],
+  "claimed_entities_n": 0,
+  "sites": [
+   {
+    "origin": "https://www.radixhub.app",
+    "status": 200,
+    "final_url": "https://www.radixhub.app",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   }
+  ],
+  "icon_status": 429,
+  "def_last_tx": "2025-06-03T18:47:55.872Z",
+  "def_tx_2026": 0,
+  "def_tx_2026_capped": false,
+  "components_checked": 0,
+  "components_total": 0,
+  "comp_errors": [],
+  "comp_last_tx": null,
+  "comp_tx_2026": 0,
+  "comp_tx_2026_capped": false,
+  "comp_active_2026": 0,
+  "owner_last_tx": "2025-06-03T18:47:55.872Z",
+  "owner_tx_2026": 0,
+  "owner_tx_2026_capped": false
+ },
+ {
+  "name": "HUG",
+  "address": "account_rdx129nv5getrdnyd6weupmlm3cszszdjz2d24gq3mvrr3mpcgvnz9qtl0",
+  "category": "others",
+  "dAppCategory": "Meme",
+  "tags": [
+   "Token"
+  ],
+  "md_name": "HUG",
+  "md_description": "Radix most huggable meme coin. Earn more HUG by participating in Proof of Hug activities",
+  "account_type": "dapp definition",
+  "icon_url": "https://tokens.defiplaza.net/cdn-cgi/imagedelivery/QTzOBjs3mHq3EhZxDosDSw/58e0fd94-7e39-4043-4307-6b8142991a00/token",
+  "info_url": null,
+  "claimed_websites": [
+   "https://hug.meme",
+   "https://receive.hug.meme",
+   "https://hug-website.pages.dev"
+  ],
+  "claimed_entities_n": 5,
+  "sites": [
+   {
+    "origin": "https://hug.meme",
+    "status": null,
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "final_url": "https://hug.meme",
+    "well_known_status": null,
+    "well_known_lists_dapp": false
+   },
+   {
+    "origin": "https://receive.hug.meme",
+    "status": null,
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "final_url": "https://receive.hug.meme",
+    "well_known_status": null,
+    "well_known_lists_dapp": false
+   },
+   {
+    "origin": "https://hug-website.pages.dev",
+    "status": 500,
+    "final_url": "https://hug-website.pages.dev",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   }
+  ],
+  "icon_status": 200,
+  "def_last_tx": "2026-11-07T13:49:15.141Z",
+  "def_tx_2026": 97,
+  "def_tx_2026_capped": false,
+  "components_checked": 3,
+  "components_total": 3,
+  "comp_errors": [],
+  "comp_last_tx": "2026-04-15T23:59:43.871Z",
+  "comp_tx_2026": 73,
+  "comp_tx_2026_capped": false,
+  "comp_active_2026": 1,
+  "owner_last_tx": "2026-11-07T13:49:15.141Z",
+  "owner_tx_2026": 94,
+  "owner_tx_2026_capped": false
+ },
+ {
+  "name": "Notix",
+  "address": "account_rdx168vngzkultc5p5vzhusss4csfc3rwmtkqh5v7fjapfg5xsak649g5x",
+  "category": "others",
+  "dAppCategory": "Utility",
+  "tags": [
+   "Tools"
+  ],
+  "md_name": "Notix",
+  "md_description": "Notifications on Radix",
+  "account_type": "dapp definition",
+  "icon_url": "https://notix.live/icons/notix-dapp.png",
+  "info_url": null,
+  "claimed_websites": [
+   "https://notix.live"
+  ],
+  "claimed_entities_n": 0,
+  "sites": [
+   {
+    "origin": "https://notix.live",
+    "status": 200,
+    "final_url": "https://notix.live",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   }
+  ],
+  "icon_status": 200,
+  "def_last_tx": "2026-01-16T13:48:02.848Z",
+  "def_tx_2026": 1,
+  "def_tx_2026_capped": false,
+  "components_checked": 0,
+  "components_total": 0,
+  "comp_errors": [],
+  "comp_last_tx": null,
+  "comp_tx_2026": 0,
+  "comp_tx_2026_capped": false,
+  "comp_active_2026": 0,
+  "owner_last_tx": "2025-07-09T16:27:18.093Z",
+  "owner_tx_2026": 0,
+  "owner_tx_2026_capped": false
+ },
+ {
+  "name": "XRD.bio",
+  "address": "account_rdx12x304093khm5uduhw8xrnkfrg3yvl2lzqlka03c829r4dysy7wqzcy",
+  "category": "others",
+  "dAppCategory": "Utility",
+  "tags": [
+   "Tools"
+  ],
+  "md_name": "XRD.bio",
+  "md_description": "Web3 socials. Done your way.",
+  "account_type": "dapp definition",
+  "icon_url": "https://xrd.bio/logo512.png",
+  "info_url": null,
+  "claimed_websites": [
+   "https://xrd.bio"
+  ],
+  "claimed_entities_n": 24,
+  "sites": [
+   {
+    "origin": "https://xrd.bio",
+    "status": null,
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "final_url": "https://xrd.bio",
+    "well_known_status": null,
+    "well_known_lists_dapp": false
+   }
+  ],
+  "icon_status": null,
+  "def_last_tx": "2025-06-05T13:23:12.248Z",
+  "def_tx_2026": 0,
+  "def_tx_2026_capped": false,
+  "components_checked": 8,
+  "components_total": 8,
+  "comp_errors": [],
+  "comp_last_tx": "2026-02-06T08:54:06.844Z",
+  "comp_tx_2026": 74,
+  "comp_tx_2026_capped": false,
+  "comp_active_2026": 3,
+  "owner_last_tx": "2025-06-05T13:23:12.248Z",
+  "owner_tx_2026": 0,
+  "owner_tx_2026_capped": false
+ }
+]

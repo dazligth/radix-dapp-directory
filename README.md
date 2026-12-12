@@ -1,0 +1,47 @@
+# Radix Wallet dApp directory review
+
+The Radix Wallet loads its dApp directory from `https://dapps-list.radixdlt.com/list`.
+This repository reviews that list and works towards a curated, openly maintained version.
+
+**Review page:** https://dazligth.github.io/radix-dapp-directory/
+
+## What was checked (12 Dec 2026)
+
+For each of the 41 entries:
+
+- **Website:** every origin in the dApp definition's `claimed_websites` was requested over HTTPS,
+  including `/.well-known/radix.json`. "Verified" means the site answers and its `radix.json`
+  lists exactly this dApp definition.
+- **Component transactions 2026:** distinct user transactions since 1 Jan 2026 touching one of the
+  claimed components (`claimed_entities`).
+- **Operator activity:** transactions with an owner method call on the dApp definition account.
+- **Definition account total:** every transaction touching the account (includes airdrops and spam).
+
+Counts are capped (500 per component, 2,000 per definition account, 100 for operator transactions);
+a "+" means "at least". All data comes from the public mainnet Gateway API.
+
+## Contents
+
+| Path | What it is |
+|---|---|
+| `index.html` | The review page: evidence and a suggestion per entry, plus the resulting `list.json` |
+| `data/list-2026-12-12.json` | Snapshot of the list served by the endpoint on 12 Dec 2026 |
+| `data/audit-2026-12-12.json` | Raw measurement results |
+| `tools/audit.py` | Metadata, website and activity checks against the Gateway API |
+| `tools/repair.py` | Re-runs failed Gateway queries and merges the results |
+| `tools/owner.py` | Adds operator activity (owner method calls) |
+
+Run with Python 3.10+, standard library only:
+
+```
+python tools/audit.py data/list-2026-12-12.json data/audit.json
+python tools/repair.py data/audit.json tools
+python tools/owner.py data/audit.json tools
+```
+
+## How the wallet reads the list
+
+- Both apps hard-code the URL (iOS `DAppsDirectoryClient+Live.swift`, Android `DAppDirectoryRepository.kt`).
+- Fields read: `name`, `address`, `tags`, `dAppCategory`. Neither wallet reads `category`.
+- iOS decodes the whole list in one go: a single broken entry takes down the entire directory.
+- `dAppCategory` knows defi, utility, dao, nft and meme; anything else becomes "other".
