@@ -1,0 +1,78 @@
+[
+ {
+  "name": "Wallet Agent AI",
+  "address": "account_rdx12x0tunkp3gw94cfer06a067sf87xzrntdnzsxtkfk4hkz6xwj0jh98",
+  "category": "new",
+  "dAppCategory": null,
+  "tags": [],
+  "md_name": "Wallet Agent AI DAPP ",
+  "md_description": "THE DAPP of Wallet Agent AI ",
+  "account_type": "dapp definition",
+  "icon_url": "https://wallet-agent-ai.github.io/dapp-icon-v2.png",
+  "info_url": null,
+  "claimed_websites": [
+   "https://wallet-agent-ai.github.io"
+  ],
+  "claimed_entities_n": 2,
+  "sites": [
+   {
+    "origin": "https://wallet-agent-ai.github.io",
+    "status": 200,
+    "final_url": "https://wallet-agent-ai.github.io",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   }
+  ],
+  "icon_status": 200,
+  "def_last_tx": "2026-06-08T23:04:18.224Z",
+  "def_tx_2026": 84,
+  "def_tx_2026_capped": false,
+  "components_checked": 0,
+  "components_total": 0,
+  "comp_errors": [],
+  "comp_last_tx": null,
+  "comp_tx_2026": 0,
+  "comp_tx_2026_capped": false,
+  "comp_active_2026": 0,
+  "owner_last_tx": "2026-06-08T23:04:18.224Z",
+  "owner_tx_2026": 100
+ },
+ {
+  "name": "Radix Community (genkipool)",
+  "address": "account_rdx1283533slsjtx5r5efdj8c9864vsrg3p3vrw9cr25qyq8f0adlvvuc7",
+  "category": "new",
+  "dAppCategory": null,
+  "tags": [],
+  "md_name": "Radix Community Genkipool",
+  "md_description": "A community driven portal for the Radix DLT ecosystem.",
+  "account_type": "dapp definition",
+  "icon_url": "https://radix-community.genkipool.com/icon.svg?icon.0t15t5fb3kn9n.svg",
+  "info_url": null,
+  "claimed_websites": [
+   "https://radix-community.genkipool.com"
+  ],
+  "claimed_entities_n": 0,
+  "sites": [
+   {
+    "origin": "https://radix-community.genkipool.com",
+    "status": 200,
+    "final_url": "https://radix-community.genkipool.com/en",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   }
+  ],
+  "icon_status": 200,
+  "def_last_tx": "2026-10-17T01:31:36.573Z",
+  "def_tx_2026": 7,
+  "def_tx_2026_capped": false,
+  "components_checked": 0,
+  "components_total": 0,
+  "comp_errors": [],
+  "comp_last_tx": null,
+  "comp_tx_2026": 0,
+  "comp_tx_2026_capped": false,
+  "comp_active_2026": 0,
+  "owner_last_tx": "2026-11-26T15:46:47.426Z",
+  "owner_tx_2026": 7
+ }
+]

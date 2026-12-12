@@ -20,6 +20,15 @@ For each of the 41 entries:
 Counts are capped (500 per component, 2,000 per definition account, 100 for operator transactions);
 a "+" means "at least". All data comes from the public mainnet Gateway API.
 
+## Proposed new entries
+
+| Name | dApp definition |
+|---|---|
+| Wallet Agent AI | `account_rdx12x0tunkp3gw94cfer06a067sf87xzrntdnzsxtkfk4hkz6xwj0jh98` |
+| Genkipool Radix Community | `account_rdx1283533slsjtx5r5efdj8c9864vsrg3p3vrw9cr25qyq8f0adlvvuc7` |
+
+Both are verified both ways (`radix.json` and `claimed_websites`).
+
 ## Contents
 
 | Path | What it is |
@@ -27,6 +36,8 @@ a "+" means "at least". All data comes from the public mainnet Gateway API.
 | `index.html` | The review page: evidence and a suggestion per entry, plus the resulting `list.json` |
 | `data/list-2026-12-12.json` | Snapshot of the list served by the endpoint on 12 Dec 2026 |
 | `data/audit-2026-12-12.json` | Raw measurement results |
+| `data/new-dapps-2026-12-12.json` | Measurement results for the two proposed new dApps |
+| `icons/` | Copies of each dApp's on-ledger `icon_url`, scaled to 128 px (12 Dec 2026) |
 | `tools/audit.py` | Metadata, website and activity checks against the Gateway API |
 | `tools/repair.py` | Re-runs failed Gateway queries and merges the results |
 | `tools/owner.py` | Adds operator activity (owner method calls) |
