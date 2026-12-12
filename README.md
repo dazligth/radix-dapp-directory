@@ -37,10 +37,10 @@ Both are verified both ways (`radix.json` and `claimed_websites`).
 | `data/list-2026-12-12.json` | Snapshot of the list served by the endpoint on 12 Dec 2026 |
 | `data/audit-2026-12-12.json` | Raw measurement results |
 | `data/new-dapps-2026-12-12.json` | Measurement results for the two proposed new dApps |
-| `icons/` | Copies of each dApp's on-ledger `icon_url`, scaled to 128 px (12 Dec 2026) |
 | `tools/audit.py` | Metadata, website and activity checks against the Gateway API |
 | `tools/repair.py` | Re-runs failed Gateway queries and merges the results |
 | `tools/owner.py` | Adds operator activity (owner method calls) |
+| `tools/icon_check.py` | Checks each `icon_url` through the wallet's image service |
 
 Run with Python 3.10+, standard library only:
 
@@ -48,6 +48,7 @@ Run with Python 3.10+, standard library only:
 python tools/audit.py data/list-2026-12-12.json data/audit.json
 python tools/repair.py data/audit.json tools
 python tools/owner.py data/audit.json tools
+python tools/icon_check.py data/audit.json data/new-dapps-2026-12-12.json
 ```
 
 ## How the wallet reads the list
@@ -56,3 +57,4 @@ python tools/owner.py data/audit.json tools
 - Fields read: `name`, `address`, `tags`, `dAppCategory`. Neither wallet reads `category`.
 - iOS decodes the whole list in one go: a single broken entry takes down the entire directory.
 - `dAppCategory` knows defi, utility, dao, nft and meme; anything else becomes "other".
+- Icons and descriptions come from the dApp definition's on-ledger metadata, not from the list. The wallet loads `icon_url` through `image-service.radixdlt.com` (SVG converted to PNG); the review page does the same, so a missing logo there means a missing logo in the wallet.
