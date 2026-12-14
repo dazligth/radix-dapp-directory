@@ -105,7 +105,7 @@ def check_site(origin, dapp_def):
             j = json.loads(wk["body"].decode("utf-8", "replace"))
             ok = any(d.get("dAppDefinitionAddress") == dapp_def for d in j.get("dApps", []))
         except Exception:
-            res["well_known_status"] = "200 (kein JSON)"
+            res["well_known_status"] = "200 (not JSON)"
     res["well_known_lists_dapp"] = ok
     return res
 

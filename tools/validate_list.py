@@ -38,6 +38,13 @@ def valid_bech32m(address):
     return _polymod(values) == BECH32M_CONST
 
 
+def canonical_sha256(doc):
+    """Hash of the list content, independent of formatting and line endings."""
+    import hashlib
+    text = json.dumps(doc, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
 def validate(doc):
     errors = []
     if not isinstance(doc, dict):

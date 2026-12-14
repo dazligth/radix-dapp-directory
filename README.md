@@ -49,7 +49,10 @@ All are verified both ways (`radix.json` and `claimed_websites`).
 | `tools/owner.py` | Adds operator activity (owner method calls) |
 | `tools/icon_check.py` | Checks each `icon_url` through the wallet's image service |
 | `tools/validate_list.py` | Rejects a `list.json` the wallets cannot decode |
-| `tools/scan.py` | Weekly check of every entry against the inclusion criteria |
+| `tools/scan.py` | Weekly check against the inclusion criteria and the last pin |
+| `tools/snapshot.py` | Records the on-ledger state, icons and website verification of every entry |
+| `tools/pin.py` | Creates a pin: snapshot, commit and tag |
+| `snapshots/<pin>/` | Snapshot taken with each pin (`manifest.json`, icons as the wallet shows them) |
 | `.github/workflows/` | Validation, weekly scan and deployment of a pin |
 | `wrangler.jsonc`, `worker/_headers` | Cloudflare Worker that serves the pinned list |
 
@@ -68,17 +71,31 @@ python tools/scan.py list.json scan.json scan-report.md
 
 1. **Changes only through this repository.** `list.json` is edited by a commit or pull request;
    `validate.yml` checks it on every push.
-2. **Weekly scan.** Every Monday `weekly-scan.yml` checks all entries against
-   [CRITERIA.md](CRITERIA.md). If an entry fails, it opens an issue labelled `scan` (or comments on
-   the open one). The maintainers review the finding, give the team notice and, after 14 days,
-   update `list.json`.
-3. **Pin.** A tag `vYYYY.MM.DD` (`.N` for a second pin on the same day) pins the current state:
-   `git tag v2026.12.14 && git push origin v2026.12.14`. `deploy.yml` validates the list and deploys
-   it to the Cloudflare Worker. Only the newest pin goes live; an older tag is refused.
-4. **Endpoint.** The Worker serves the list at `/list` (as the wallet requests it) and `/list.json`,
-   plus `/version.json` with the live pin. `dapps-list.radixdlt.com` is to be redirected there.
+2. **Pin.** `python tools/pin.py v2026.12.14` validates `list.json`, takes a snapshot into
+   `snapshots/v2026.12.14/`, commits it and sets the tag. `git push origin main v2026.12.14`
+   deploys it: `deploy.yml` refuses the pin unless its snapshot matches `list.json` and it is the
+   newest pin. Only the newest pin is live.
+3. **Endpoint.** The Worker serves the pinned list at `/list` (as the wallet requests it) and
+   `/list.json`, the snapshot at `/snapshot/manifest.json` and `/snapshot/icons/`, and the live pin at
+   `/version.json`. `dapps-list.radixdlt.com` is to be redirected there.
+4. **Weekly scan.** Every Monday `weekly-scan.yml` checks all entries against
+   [CRITERIA.md](CRITERIA.md) and compares with the last pin: changes to `list.json` since the pin,
+   and drift of on-ledger metadata, icon bytes and website verification against the pin's snapshot.
+   The report is always shown in the run summary. On a failing entry or any drift it opens an issue
+   labelled `scan` (or comments on the open one). The maintainers review it, give notice where
+   needed and set a new pin.
 
 Requests from dApp teams use the **dApp request** issue form.
+
+### What a pin controls, and what it does not
+
+The wallet reads only the addresses (plus name, tags and category) from the list. For every address
+it loads name, description and `icon_url` live from the ledger, and the icon through the image
+service `image-service.radixdlt.com`, which converts SVG to PNG. A dApp team can therefore change what
+the wallet shows at any time, without a new pin. The snapshot does not prevent that: it records the
+state at pin time so that every later change is detected by the weekly scan and can be answered by
+removing the entry. Serving names and icons from the pinned snapshot would need a change in both
+wallets (see BACKLOG.md).
 
 ## How the wallet reads the list
 

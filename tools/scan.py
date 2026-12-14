@@ -9,6 +9,11 @@ Checks the automatable parts of CRITERIA.md:
 Scope (services and platforms, no pure collections or tokens) needs a human and is
 not checked here.
 
+It also compares against the latest pin (newest tag vYYYY.MM.DD):
+  - list.json now versus list.json at the pin
+  - live on-ledger metadata, icon bytes and website verification versus the
+    pin's snapshot (snapshots/<pin>/manifest.json)
+
 Usage: python tools/scan.py list.json scan.json scan-report.md
 Writes the results as JSON and a Markdown report. Exit code is always 0 unless the
 scan itself crashes; the number of failing entries is printed on the last line.
@@ -22,6 +27,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import audit as A  # noqa: E402
 import icon_check as I  # noqa: E402
 import validate_list as V  # noqa: E402
+import pin as P  # noqa: E402
+import snapshot as SN  # noqa: E402
+import subprocess  # noqa: E402
 
 MAX_COMPONENTS = 25
 ACTIVE_DAYS = 365
@@ -87,7 +95,75 @@ def scan_entry(entry, cutoff):
     return out
 
 
-def report(results, schema_errors, when):
+def short(v, n=80):
+    t = json.dumps(v, ensure_ascii=False) if not isinstance(v, str) else v
+    return t if len(t) <= n else t[: n - 1] + "…"
+
+
+def list_diff(pinned, current):
+    """Entries added, removed or changed in list.json since the pin."""
+    def index(doc):
+        return {e["address"]: e for g in V.GROUPS for e in doc.get(g, [])}
+    old, new = index(pinned), index(current)
+    changes = []
+    for a in new.keys() - old.keys():
+        changes.append(f"added: {new[a]['name']} ({new[a]['category']}) `{a}`")
+    for a in old.keys() - new.keys():
+        changes.append(f"removed: {old[a]['name']} ({old[a]['category']}) `{a}`")
+    for a in new.keys() & old.keys():
+        for k in ("name", "category", "dAppCategory", "tags"):
+            if old[a].get(k) != new[a].get(k):
+                changes.append(f"changed {k} of {new[a]['name']}: {short(old[a].get(k))} → {short(new[a].get(k))}")
+    return sorted(changes)
+
+
+def drift(pinned, live):
+    """Differences between the pin's snapshot of one entry and its live state."""
+    out = []
+    om, nm = pinned.get("metadata", {}), live.get("metadata", {})
+    for k in sorted(om.keys() | nm.keys()):
+        if om.get(k) != nm.get(k):
+            out.append(f"metadata `{k}`: {short(om.get(k))} → {short(nm.get(k))}")
+    oi, ni = pinned.get("icon_origin", {}), live.get("icon_origin", {})
+    if oi.get("sha256") and ni.get("sha256") and oi["sha256"] != ni["sha256"]:
+        out.append("icon image changed behind icon_url")
+    ov = {s["origin"]: s.get("verified") for s in pinned.get("sites", [])}
+    for s in live.get("sites", []):
+        if s["origin"] in ov and ov[s["origin"]] != s.get("verified"):
+            out.append(f"{s['origin']}: verified {ov[s['origin']]} → {s.get('verified')}")
+    return out
+
+
+def compare_with_pin(doc):
+    pin = P.latest_pin()
+    if not pin:
+        return None
+    result = {"pin": pin, "list": [], "drift": {}, "missing_snapshot": False}
+    try:
+        pinned = json.loads(subprocess.run(["git", "show", f"{pin}:list.json"], check=True,
+                                           capture_output=True, text=True, encoding="utf-8").stdout)
+        result["list"] = list_diff(pinned, doc)
+    except Exception as ex:
+        result["list"] = [f"could not read list.json at {pin}: {ex}"]
+    path = os.path.join("snapshots", pin, "manifest.json")
+    if not os.path.exists(path):
+        result["missing_snapshot"] = True
+        return result
+    with open(path, encoding="utf-8") as f:
+        snap = {e["address"]: e for e in json.load(f)["entries"]}
+    for e in (x for g in V.GROUPS for x in doc.get(g, [])):
+        if e["address"] not in snap:
+            continue
+        try:
+            d = drift(snap[e["address"]], SN.capture(e))
+        except Exception as ex:
+            d = [f"live state could not be read: {ex}"]
+        if d:
+            result["drift"][e["name"]] = d
+    return result
+
+
+def report(results, schema_errors, when, cmp=None):
     failing = [r for r in results if r["failures"]]
     lines = [
         f"# Weekly scan {when}",
@@ -102,6 +178,21 @@ def report(results, schema_errors, when):
     ]
     if schema_errors:
         lines += ["## list.json is invalid", ""] + [f"- {e}" for e in schema_errors] + [""]
+    if cmp is None:
+        lines += ["## Changes since the last pin", "", "No pin yet.", ""]
+    else:
+        lines += [f"## Changes since pin {cmp['pin']}", "", "### list.json", ""]
+        lines += [f"- {c}" for c in cmp["list"]] or ["No changes."]
+        lines += ["", "### On-ledger metadata, icons and websites", ""]
+        if cmp["missing_snapshot"]:
+            lines.append(f"No snapshot found for {cmp['pin']}.")
+        elif cmp["drift"]:
+            lines += ["| Entry | Change |", "|---|---|"]
+            for name, items in cmp["drift"].items():
+                lines.append(f"| {name} | " + "<br>".join(i.replace("|", "\\|") for i in items) + " |")
+        else:
+            lines.append("No changes.")
+        lines.append("")
     if failing:
         lines += ["## Failing entries", "", "| Entry | Group | Address | Findings |", "|---|---|---|---|"]
         for r in failing:
@@ -122,12 +213,15 @@ def main(src, dst_json, dst_md):
         r = scan_entry(e, cutoff)
         results.append(r)
         print(("FAIL " if r["failures"] else "ok   ") + r["name"] + "".join("\n     - " + x for x in r["failures"]))
+    cmp = compare_with_pin(doc)
     with open(dst_json, "w", encoding="utf-8") as f:
         json.dump({"scanned_at": now.isoformat(timespec="seconds"), "schema_errors": schema_errors,
-                   "results": results}, f, ensure_ascii=False, indent=1)
+                   "results": results, "since_pin": cmp}, f, ensure_ascii=False, indent=1)
     with open(dst_md, "w", encoding="utf-8") as f:
-        f.write(report(results, schema_errors, now.strftime("%Y-%m-%d")))
+        f.write(report(results, schema_errors, now.strftime("%Y-%m-%d"), cmp))
     failing = sum(1 for r in results if r["failures"]) + (1 if schema_errors else 0)
+    drifted = len(cmp["drift"]) if cmp else 0
+    print(f"drift={drifted}")
     print(f"failing={failing}")
 
 

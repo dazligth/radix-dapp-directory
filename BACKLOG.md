@@ -16,8 +16,12 @@
   the 14-day notice applies.
 - [ ] **WOWO** fails the scope rule (CRITERIA.md §1) as a meme token without its own application,
   independent of the website update. Maintainer decision pending.
-- [ ] Cloudflare: access to the DAO account, API token and account ID as repository secrets
-  `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, then the first pin.
+- [ ] Cloudflare test environment: own account, API token and account ID as repository secrets
+  `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, then the first pin. Production later in the DAO
+  account: only the two secrets change.
+- [ ] Wallet change (proposal to both wallet teams): show name, description and icon of directory
+  entries from the pinned snapshot instead of loading them live, so nothing outside the pin reaches the
+  directory. Today the wallet loads them from the ledger and `image-service.radixdlt.com`.
 - [ ] After the first deploy: check that `/list` is served with `Content-Type: application/json`.
 - [ ] Redirect `dapps-list.radixdlt.com` to the Worker. The `radixdlt.com` zone is on Cloudflare; whoever
   holds it must add the redirect (or attach the hostname to the Worker if the zone is in the same
@@ -34,3 +38,4 @@
 - [x] 14 Dec 2026: CaviarNine removed; the team has started winding it down.
 - [x] 14 Dec 2026: inclusion criteria adopted ([CRITERIA.md](CRITERIA.md)).
 - [x] 14 Dec 2026: `list.json` in the repository, schema check, weekly scan and deploy workflow.
+- [x] 14 Dec 2026: pins with snapshot (`tools/pin.py`); the weekly scan shows the diff to the last pin.
