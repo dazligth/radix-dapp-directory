@@ -24,3 +24,4 @@
 - [x] 12 Dec 2026: added Wallet Agent AI and Genkipool Radix Community.
 - [x] 14 Dec 2026: Hookah moved to its new dApp definition.
 - [x] 14 Dec 2026: added Lemonex.
+- [x] 14 Dec 2026: Radix Dashboard replaced by RadixScan (dashboard.radixdlt.com redirects there).

@@ -1,0 +1,75 @@
+[
+ {
+  "name": "RadixScan",
+  "address": "account_rdx1297h89vgxt5wjvj9hf2w99rfepty2vg4fny6h7t3pxe5kencyml39p",
+  "category": "highlighted",
+  "dAppCategory": "Utility",
+  "tags": [
+   "Dashboard"
+  ],
+  "md_name": "RadixScan",
+  "md_description": "RadixScan Dashboard",
+  "account_type": "dapp definition",
+  "icon_url": "https://dashboard.radixscan.io/RadixScan_wallet_icon.png",
+  "info_url": null,
+  "claimed_websites": [
+   "https://dashboard.radixscan.io",
+   "https://console.radixscan.io",
+   "https://sandbox.radixscan.io",
+   "https://network.radixscan.io",
+   "https://sign.ai.radixscan.io"
+  ],
+  "claimed_entities_n": 0,
+  "sites": [
+   {
+    "origin": "https://dashboard.radixscan.io",
+    "status": 200,
+    "final_url": "https://dashboard.radixscan.io",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   },
+   {
+    "origin": "https://console.radixscan.io",
+    "status": 200,
+    "final_url": "https://console.radixscan.io",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   },
+   {
+    "origin": "https://sandbox.radixscan.io",
+    "status": 200,
+    "final_url": "https://sandbox.radixscan.io",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   },
+   {
+    "origin": "https://network.radixscan.io",
+    "status": 200,
+    "final_url": "https://network.radixscan.io",
+    "well_known_status": 404,
+    "well_known_lists_dapp": false
+   },
+   {
+    "origin": "https://sign.ai.radixscan.io",
+    "status": 200,
+    "final_url": "https://sign.ai.radixscan.io",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   }
+  ],
+  "icon_status": 200,
+  "def_last_tx": "2026-06-06T10:20:01.951Z",
+  "def_tx_2026": 3,
+  "def_tx_2026_capped": false,
+  "components_checked": 0,
+  "components_total": 0,
+  "comp_errors": [],
+  "comp_last_tx": null,
+  "comp_tx_2026": 0,
+  "comp_tx_2026_capped": false,
+  "comp_active_2026": 0,
+  "owner_last_tx": "2026-06-06T10:20:01.951Z",
+  "owner_tx_2026": 2,
+  "owner_tx_2026_capped": false
+ }
+]

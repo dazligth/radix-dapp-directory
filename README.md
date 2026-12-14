@@ -42,6 +42,7 @@ All are verified both ways (`radix.json` and `claimed_websites`).
 | `data/new-dapps-2026-12-12.json` | Measurement results for the two proposed new dApps |
 | `data/hookah-2026-12-14.json` | Measurement results for Hookah's new dApp definition (replaces the old address) |
 | `data/lemonex-2026-12-14.json` | Measurement results for Lemonex |
+| `data/radixscan-2026-12-14.json` | Measurement results for RadixScan, which replaces Radix Dashboard |
 | `tools/audit.py` | Metadata, website and activity checks against the Gateway API |
 | `tools/repair.py` | Re-runs failed Gateway queries and merges the results |
 | `tools/owner.py` | Adds operator activity (owner method calls) |
