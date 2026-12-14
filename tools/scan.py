@@ -18,6 +18,7 @@ Usage: python tools/scan.py list.json scan.json scan-report.md
 Writes the results as JSON and a Markdown report. Exit code is always 0 unless the
 scan itself crashes; the number of failing entries is printed on the last line.
 """
+import hashlib
 import json
 import os
 import sys
@@ -245,6 +246,24 @@ def report(results, schema_errors, when, cmp=None):
     return "\n".join(lines)
 
 
+def fingerprint(results, schema_errors, cmp):
+    """Hash of what the scan found, without timestamps or error texts that vary between runs.
+
+    The weekly workflow comments on the open scan issue only when this changes."""
+    def stable(item):
+        return "live state could not be read" if item.startswith("live state could not be read") else item
+    state = {
+        "schema_errors": sorted(schema_errors),
+        "failing": {r["address"]: sorted(set(r["rules"])) for r in results if r["failures"]},
+        "pin": cmp and cmp["pin"],
+        "list": cmp and cmp["list"],
+        "drift": cmp and {k: sorted(stable(i) for i in v) for k, v in cmp["drift"].items()},
+        "missing_snapshot": cmp and cmp["missing_snapshot"],
+    }
+    blob = json.dumps(state, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()[:16]
+
+
 def main(src, dst_json, dst_md):
     with open(src, encoding="utf-8") as f:
         doc = json.load(f)
@@ -269,8 +288,12 @@ def main(src, dst_json, dst_md):
         f.write(report(results, schema_errors, now.strftime("%Y-%m-%d"), cmp))
     failing = sum(1 for r in results if r["failures"]) + (1 if schema_errors else 0)
     drifted = len(cmp["drift"]) if cmp else 0
+    fp = fingerprint(results, schema_errors, cmp)
+    with open(dst_md, "a", encoding="utf-8") as f:
+        f.write(f"\n<!-- scan-fingerprint: {fp} -->\n")
     print(f"drift={drifted}")
     print(f"failing={failing}")
+    print(f"fingerprint={fp}")
 
 
 if __name__ == "__main__":

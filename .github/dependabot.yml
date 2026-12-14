@@ -1,0 +1,34 @@
+# Dependabot proposes updates as pull requests; nothing is merged automatically.
+# All dependencies are pinned to exact versions (README, "Pinned dependencies"), so an update is always
+# a reviewed change. After merging one that affects the deploy, create a new pin so it goes live.
+#
+# Not covered by Dependabot, bump by hand: runner image (ubuntu-24.04), python-version and
+# node-version in the workflows, compatibility_date in wrangler.jsonc.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7 # leave new releases a week before proposing them
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "deps(actions)"
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    versioning-strategy: increase # keep exact versions in package.json
+    cooldown:
+      default-days: 7
+    groups:
+      wrangler:
+        patterns: ["*"]
+    commit-message:
+      prefix: "deps(npm)"

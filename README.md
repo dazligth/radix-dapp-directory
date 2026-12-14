@@ -56,6 +56,7 @@ All are verified both ways (`radix.json` and `claimed_websites`).
 | `tools/build_public.py` | Builds the Worker assets for a pin, including `iconUrl` |
 | `snapshots/<pin>/` | Snapshot taken with each pin (`manifest.json`, icons as the wallet shows them) |
 | `.github/workflows/` | Validation, weekly scan and deployment of a pin |
+| `.github/dependabot.yml` | Weekly update proposals for the pinned Actions and npm packages |
 | `wrangler.jsonc`, `worker/_headers` | Cloudflare Worker that serves the pinned list |
 | `package.json`, `package-lock.json` | Deploy tooling: Wrangler at an exact version, locked with hashes |
 
@@ -86,8 +87,10 @@ python tools/scan.py list.json scan.json scan-report.md
    [CRITERIA.md](CRITERIA.md) and compares with the last pin: changes to `list.json` since the pin,
    and drift of on-ledger metadata, icon bytes and website verification against the pin's snapshot.
    The report is always shown in the run summary. On a failing entry or any drift it opens an issue
-   labelled `scan` (or comments on the open one). The maintainers review it, give notice where
-   needed and set a new pin.
+   labelled `scan`. There is only ever one open: later runs comment on it only when the findings
+   differ from the last report (a fingerprint of failing entries and rules, list changes and drift,
+   kept as a hidden marker in the report), and the issue is closed once everything passes again.
+   The maintainers review it, give notice where needed and set a new pin.
 
 Requests from dApp teams use the **dApp request** issue form.
 
@@ -129,7 +132,9 @@ never picks up a release nobody has looked at:
 - The Python tools use the standard library only.
 
 Updating a dependency is a deliberate change: bump the pin in a commit of its own, then create a new
-pin of the list so the deploy runs with it.
+pin of the list so the deploy runs with it. Dependabot (`.github/dependabot.yml`) proposes updates for
+the Actions and npm as weekly pull requests, at least seven days after a release; it merges nothing.
+The runner image, the Python and Node.js versions and the `compatibility_date` are bumped by hand.
 
 ## How the wallet reads the list
 
