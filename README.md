@@ -26,18 +26,22 @@ a "+" means "at least". All data comes from the public mainnet Gateway API.
 |---|---|
 | Wallet Agent AI | `account_rdx12x0tunkp3gw94cfer06a067sf87xzrntdnzsxtkfk4hkz6xwj0jh98` |
 | Genkipool Radix Community | `account_rdx1283533slsjtx5r5efdj8c9864vsrg3p3vrw9cr25qyq8f0adlvvuc7` |
+| Lemonex | `account_rdx128q5mxhe3tj8zg2d2wzkpgavnq03z50swfar3vqjss3aaw57lvjd80` |
 
-Both are verified both ways (`radix.json` and `claimed_websites`).
+All are verified both ways (`radix.json` and `claimed_websites`).
 
 ## Contents
 
 | Path | What it is |
 |---|---|
 | `index.html` | The review page: evidence and a suggestion per entry, plus the resulting `list.json` |
+| `CRITERIA.md` | Draft rules for who gets into the directory |
+| `TODO.md` | Open tasks for this project |
 | `data/list-2026-12-12.json` | Snapshot of the list served by the endpoint on 12 Dec 2026 |
 | `data/audit-2026-12-12.json` | Raw measurement results |
 | `data/new-dapps-2026-12-12.json` | Measurement results for the two proposed new dApps |
 | `data/hookah-2026-12-14.json` | Measurement results for Hookah's new dApp definition (replaces the old address) |
+| `data/lemonex-2026-12-14.json` | Measurement results for Lemonex |
 | `tools/audit.py` | Metadata, website and activity checks against the Gateway API |
 | `tools/repair.py` | Re-runs failed Gateway queries and merges the results |
 | `tools/owner.py` | Adds operator activity (owner method calls) |

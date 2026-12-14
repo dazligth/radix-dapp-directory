@@ -1,0 +1,61 @@
+# Inclusion criteria — draft
+
+Status: **draft, not yet in force.** These rules decide which dApps appear in the Radix Wallet
+directory. Until they are adopted, entries are decided case by case.
+
+## 1. What belongs in the directory
+
+The directory lists **services and platforms**: applications that people use with the Radix Wallet.
+
+In scope, for example:
+
+- DEXs, aggregators, lending, staking and other DeFi applications
+- Launchpads and NFT marketplaces
+- Games, prediction markets, auctions
+- Dashboards, explorers and tools
+- DAOs with their own governance application
+
+Out of scope:
+
+- Pure NFT collections. A collection belongs on a marketplace, not in the directory.
+- Pure tokens and meme coins without an application of their own
+- Personal pages, link lists and social media profiles
+- Testnet-only projects and announcements without a live mainnet product
+- Anything that imitates another project or misleads users
+
+## 2. Technical requirements
+
+Checked automatically with the tools in this repository:
+
+1. The address is a **dApp definition** on mainnet (`account_type` = `dapp definition`) with a
+   `name`, a `description` and an `icon_url`.
+2. At least one claimed website answers over HTTPS and is **verified both ways**: its
+   `/.well-known/radix.json` lists the dApp definition, and the dApp definition lists the website in
+   `claimed_websites`.
+3. The `icon_url` loads through the wallet's image service (`image-service.radixdlt.com`).
+   Without it the wallet shows no icon.
+4. The entry has valid `name`, `address`, `tags` and a `dAppCategory` the wallet knows:
+   defi, utility, dao, nft or meme. One malformed entry can break the directory on iOS.
+
+## 3. Signs of life
+
+- dApps with their own components: at least one component transaction in the last 12 months.
+- Tools without components (dashboards, explorers): the verified website is enough, as long as it
+  is maintained.
+
+## 4. Highlighted
+
+"Highlighted" is reserved for a small number of maintained, widely used services that meet every
+requirement above. The maintainers decide which ones.
+
+## 5. Removal and re-admission
+
+- An entry that stops meeting the requirements gets a notice and **14 days** to fix it, for
+  example by updating its on-ledger metadata or its `radix.json`.
+- If nothing changes, it is removed.
+- Removal is not permanent: a dApp can be added again as soon as it meets the criteria.
+
+## 6. How to request a change
+
+One request per dApp, made by its team, with the dApp definition address. Until the issue-based
+process is set up, requests go to the maintainers directly.

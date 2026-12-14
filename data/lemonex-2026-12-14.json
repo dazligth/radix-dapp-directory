@@ -1,0 +1,41 @@
+[
+ {
+  "name": "Lemonex",
+  "address": "account_rdx128q5mxhe3tj8zg2d2wzkpgavnq03z50swfar3vqjss3aaw57lvjd80",
+  "category": "others",
+  "dAppCategory": null,
+  "tags": [],
+  "md_name": "Lemonex",
+  "md_description": "Juicy fresh NFTs, squeezed onto the Radix ledger. Buy, sell, mint and more!",
+  "account_type": "dapp definition",
+  "icon_url": "https://raw.githubusercontent.com/harlequin-labs/lemonex-assets/main/lemonex/app-icon.png",
+  "info_url": null,
+  "claimed_websites": [
+   "https://lemonex.fun"
+  ],
+  "claimed_entities_n": 6,
+  "sites": [
+   {
+    "origin": "https://lemonex.fun",
+    "status": 200,
+    "final_url": "https://lemonex.fun",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   }
+  ],
+  "icon_status": 200,
+  "def_last_tx": "2026-11-30T19:34:33.979Z",
+  "def_tx_2026": 5,
+  "def_tx_2026_capped": false,
+  "components_checked": 3,
+  "components_total": 3,
+  "comp_errors": [],
+  "comp_last_tx": "2026-12-14T12:32:52.428Z",
+  "comp_tx_2026": 379,
+  "comp_tx_2026_capped": false,
+  "comp_active_2026": 3,
+  "owner_last_tx": "2026-11-30T19:34:33.979Z",
+  "owner_tx_2026": 4,
+  "owner_tx_2026_capped": false
+ }
+]
