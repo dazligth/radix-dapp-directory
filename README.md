@@ -53,6 +53,7 @@ All are verified both ways (`radix.json` and `claimed_websites`).
 | `tools/scan.py` | Weekly check against the inclusion criteria and the last pin |
 | `tools/snapshot.py` | Records the on-ledger state, icons and website verification of every entry |
 | `tools/pin.py` | Creates a pin: snapshot, commit and tag |
+| `tools/request_check.py` | Pre-check of a dApp request issue; prepares the proposal |
 | `tools/build_public.py` | Builds the Worker assets for a pin, including `iconUrl` |
 | `snapshots/<pin>/` | Snapshot taken with each pin (`manifest.json`, icons as the wallet shows them) |
 | `.github/workflows/` | Validation, weekly scan and deployment of a pin |
@@ -91,8 +92,12 @@ python tools/scan.py list.json scan.json scan-report.md
    differ from the last report (a fingerprint of failing entries and rules, list changes and drift,
    kept as a hidden marker in the report), and the issue is closed once everything passes again.
    The maintainers review it, give notice where needed and set a new pin.
-
-Requests from dApp teams use the **dApp request** issue form.
+5. **Requests.** dApp teams use the [**dApp request** form](https://github.com/dazligth/radix-dapp-directory/issues/new?template=dapp-request.yml)
+   (also linked from the review page). `request.yml` pre-checks every new or edited request with the weekly scan's checks and
+   comments the result. When it passes, it opens a pull request labelled `proposal` that changes
+   `list.json`: the proposal for the next pin. When it fails, the issue is labelled `needs-work` and an
+   open proposal is closed. The maintainers decide by merging or closing; the weekly scan report lists
+   the open proposals.
 
 ### Served list format
 

@@ -69,19 +69,24 @@ ul{padding-left:20px;margin:0 0 12px}li{margin-bottom:6px;max-width:70ch}
 @media(max-width:900px){.dapp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dapp .decide{grid-column:1/-1}.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.dapp{grid-template-columns:minmax(0,1fr)}.fig{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-color-scheme:dark){.big{color:#101418}}
+.apply{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:18px 0 6px}
+.cta{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:6px;background:var(--r);color:var(--bg);font-weight:700;text-decoration:none}
+.cta:hover,.cta:focus-visible{filter:brightness(1.1);text-decoration:underline}
+.apply span{color:var(--mut);font-size:15px;max-width:60ch}
 </style>
 </head>
 <body>
 <header class="band hero"><div class="wrap">
 <h1 id="h1">dApps leave the Radix Wallet directory</h1>
 <p class="lede">Review of the list served at dapps-list.radixdlt.com/list on 12 Dec 2026: metadata of each dApp definition, reachability of its claimed websites including <code>.well-known/radix.json</code>, and on-ledger activity since 1 Jan 2026 via the mainnet Gateway API. New dApps are proposed as well. The decisions below are pre-filled and can still be changed.</p>
+<p class="apply"><a class="cta" href="https://github.com/dazligth/radix-dapp-directory/issues/new?template=dapp-request.yml">Request a listing</a><span>For dApp teams: add, change or remove an entry. Each request is checked automatically against the <a href="https://github.com/dazligth/radix-dapp-directory/blob/main/CRITERIA.md">inclusion criteria</a>; one that passes becomes a proposal for the next pin, and the maintainers decide. Needs a GitHub account.</span></p>
 <div class="fig">
 <div class="big" id="big">0<small>entries removed</small></div>
 <div><div class="bar" id="bar"></div><div class="legend" id="legend"></div></div>
 </div>
 </div></header>
 <div class="navband"><nav class="nav wrap">
-<a href="#decide">Decisions</a><a href="#result">Curated list.json</a><a href="#method">Method and limits</a><a href="#wallet">How the wallet reads the list</a>
+<a href="#decide">Decisions</a><a href="#result">Curated list.json</a><a href="#method">Method and limits</a><a href="#wallet">How the wallet reads the list</a><a href="https://github.com/dazligth/radix-dapp-directory/issues/new?template=dapp-request.yml">Request a listing</a>
 </nav></div>
 
 <section class="band" id="decide"><div class="wrap">

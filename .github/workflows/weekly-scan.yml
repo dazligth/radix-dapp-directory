@@ -8,6 +8,7 @@ on:
 permissions:
   contents: read
   issues: write
+  pull-requests: read
 
 jobs:
   scan:
@@ -28,6 +29,15 @@ jobs:
           path: |
             scan.json
             scan-report.md
+      - name: List open proposals for the next pin
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            printf '\n## Open proposals for the next pin\n\n'
+            gh pr list --label proposal --state open --json number,title \
+              --jq 'if length == 0 then "None." else (.[] | "- #\(.number) \(.title)") end'
+          } >> scan-report.md
       - name: Show the report, including the diff to the last pin
         run: cat scan-report.md >> "$GITHUB_STEP_SUMMARY"
       - name: Open, update or close the scan issue

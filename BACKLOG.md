@@ -22,7 +22,7 @@
   Cloudflare secrets and `PUBLIC_BASE_URL`. Check whether the wallet's token price
   service (`token-price-service.radixdlt.com`) already runs that way.
 - [ ] Migrate this project to the RadixDAO GitHub organisation once it is set up: move the repository,
-  then update the links in `index.html`, `CRITERIA.md` and the issue form, the Pages URL and the two
+  then update the links in `index.html` (incl. the request button), `CRITERIA.md`, `README.md` and the issue form, the Pages URL and the two
   Cloudflare secrets.
 - [ ] Turn the review page into a dashboard that shows the live pin, `list.json` and the latest scan.
 
@@ -44,3 +44,7 @@
   `application/json`, matches `list.json`, and its 15 `iconUrl` icons load and match their hashes.
   Pin `v2026.12.14` was not deployed: the action's default Wrangler 3.90 cannot deploy an
   assets-only Worker, so Wrangler is now pinned to 4.173.1.
+- [x] 14 Dec 2026: request button on the review page; requests are pre-checked automatically and, when
+  they pass, become a pull request proposing the change for the next pin.
+- [x] 14 Dec 2026: weekly scan comments only when its findings change and closes its issue when all pass;
+  Dependabot for the pinned Actions and npm packages.
