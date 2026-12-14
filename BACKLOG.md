@@ -12,18 +12,14 @@
 
 ## Open
 
-- [ ] Cloudflare test environment: own account, API token and account ID as repository secrets
-  `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, the Worker address as repository variable
-  `PUBLIC_BASE_URL`, then the first pin. Production later in the DAO
-  account: only the two secrets change.
 - [ ] Wallet change, proposed to the wallet maintainers: for directory entries, show the icon from
   the served list's `iconUrl` (the pinned icon on the Worker) and fall back to the on-ledger
   `icon_url` when it is missing. The served list already carries `iconUrl`; the change is additive and
   backward compatible.
-- [ ] After the first deploy: check that `/list` is served with `Content-Type: application/json`.
 - [ ] Production: free of charge. A Worker that serves static files only costs nothing, also on the
   free plan. Run it in the account that holds the `radixdlt.com` zone, with `dapps-list.radixdlt.com`
-  attached as a custom domain, or redirect that hostname to it. Check whether the wallet's token price
+  attached as a custom domain, or redirect that hostname to it. Moving there changes the two
+  Cloudflare secrets and `PUBLIC_BASE_URL`. Check whether the wallet's token price
   service (`token-price-service.radixdlt.com`) already runs that way.
 - [ ] Migrate this project to the RadixDAO GitHub organisation once it is set up: move the repository,
   then update the links in `index.html`, `CRITERIA.md` and the issue form, the Pages URL and the two
@@ -43,3 +39,8 @@
 - [x] 14 Dec 2026: pins with snapshot (`tools/pin.py`); the weekly scan shows the diff to the last pin.
 - [x] 14 Dec 2026: exceptions (CRITERIA.md §7, `exceptions.json`); Shardspace treated as a tool.
 - [x] 14 Dec 2026: pinned icons at 256x256 served by the Worker; served list carries `iconUrl`.
+- [x] 14 Dec 2026: Cloudflare test environment live at
+  https://radix-dapp-directory.dazligth.workers.dev (first pin `v2026.12.14.1`). `/list` is served as
+  `application/json`, matches `list.json`, and its 15 `iconUrl` icons load and match their hashes.
+  Pin `v2026.12.14` was not deployed: the action's default Wrangler 3.90 cannot deploy an
+  assets-only Worker, so Wrangler is now pinned to 4.173.1.
