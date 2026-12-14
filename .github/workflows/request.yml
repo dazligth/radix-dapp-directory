@@ -13,6 +13,7 @@ permissions:
   contents: write
   pull-requests: write
   issues: write
+  actions: write # to rebuild the dashboard
 
 concurrency:
   group: request-${{ github.event.issue.number }}
@@ -73,3 +74,8 @@ jobs:
           if [ -n "$pr" ]; then
             gh pr close "$pr" --delete-branch --comment "The request no longer passes the pre-check (see #$NUMBER)."
           fi
+      - name: Rebuild the dashboard
+        if: always() && steps.check.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run dashboard.yml --ref main

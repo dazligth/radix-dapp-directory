@@ -1,0 +1,57 @@
+name: Dashboard
+
+# Builds the curation dashboard (GitHub Pages): the live pin and, marked in the same view, what would
+# change with the next pin. Rebuilt on every push to main (a merged proposal), daily, and on dispatch:
+# after each dApp request (request.yml) and when a proposal is closed without merging
+# (proposal-closed.yml). Deploys run on main only, as the github-pages environment requires.
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "30 5 * * *" # daily 05:30 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: dashboard
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0 # tags and snapshots of the live pin
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12.16"
+      - name: Scan list.json against the inclusion criteria
+        run: python tools/scan.py list.json scan.json scan-report.md
+      - name: Fetch open proposals
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh pr list --label proposal --state open --json number,title,url > proposals.json
+          for n in $(jq -r '.[].number' proposals.json); do
+            git fetch -q origin "pull/$n/head:refs/remotes/pr/$n"
+          done
+      - name: Build the dashboard
+        run: python tools/build_dashboard.py scan.json proposals.json site "${{ vars.PUBLIC_BASE_URL }}"
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

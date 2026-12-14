@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radix Wallet dApp directory</title>
+<meta name="description" content="Curation dashboard of the Radix Wallet dApp directory: the live pin and what would change with the next pin.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mut:light-dark(#56606b,#a3adb8);--line:light-dark(#e3e7eb,#2a3138);--card:light-dark(#f6f7f9,#171c21);--y:#ffd84a;--k:light-dark(#1f7a4d,#5fd39a);--p:light-dark(#9a6a00,#ffd84a);--d:light-dark(#b3261e,#ff8a80);--r:light-dark(#2457c5,#8fb2ff)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4.2vw,44px);line-height:1.08;margin:0 0 12px;font-weight:800}
+h2{font-size:clamp(22px,2.6vw,28px);line-height:1.15;margin:28px 0 14px;font-weight:800}
+h3{font-size:17px;margin:0;overflow-wrap:anywhere}
+p{margin:0 0 10px;max-width:75ch}
+a{color:inherit}
+code{font-size:13px;overflow-wrap:anywhere}
+.mut{color:var(--mut)}
+.hero{border-bottom:1px solid var(--line)}
+.facts{display:flex;flex-wrap:wrap;gap:6px 22px;color:var(--mut);font-size:15px;margin:8px 0 18px}
+.facts b{color:var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0 6px}
+.tile{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--card)}
+.tile b{display:block;font-size:30px;line-height:1.1;font-weight:800}
+.tile span{font-size:14px;color:var(--mut)}
+.tile.k{border-left:6px solid var(--k)}.tile.d{border-left:6px solid var(--d)}.tile.p{border-left:6px solid var(--p)}.tile.r{border-left:6px solid var(--r)}
+.apply{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:14px 0 0}
+.cta{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:6px;background:var(--r);color:var(--bg);font-weight:700;text-decoration:none}
+.cta:hover,.cta:focus-visible{text-decoration:underline}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 8px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:8px 14px;border:0;background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+label.chk{display:inline-flex;gap:8px;align-items:center;min-height:44px;font-size:15px}
+input[type=search]{font:inherit;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);flex:1 1 220px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:12px}
+.dapp{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:14px;display:flex;flex-direction:column;gap:8px}
+.dapp.out{opacity:.72}.dapp.out h3{text-decoration:line-through}
+.dapp.m-removed,.dapp.m-fails{border-left:6px solid var(--d)}
+.dapp.m-added{border-left:6px solid var(--k)}
+.dapp.m-changed,.dapp.m-drift{border-left:6px solid var(--p)}
+.dapp.m-proposed{border-left:6px solid var(--r)}
+.top{display:flex;gap:12px;align-items:center}
+.logo{width:48px;height:48px;border-radius:10px;flex:none;object-fit:cover;background:var(--bg);border:1px solid var(--line)}
+.ph{display:grid;place-items:center;font-weight:800;color:var(--mut)}
+.meta{font-size:14px;color:var(--mut)}
+.desc{font-size:14px;margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:1px 9px}
+.sites{font-size:13px;color:var(--mut);margin:0;padding:0;list-style:none}
+.ok{color:var(--k);font-weight:700}.no{color:var(--d);font-weight:700}
+.mark{border-radius:6px;padding:8px 10px;font-size:14px;background:var(--bg);border:1px solid var(--line)}
+.mark b{display:inline-block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#fff;border-radius:4px;padding:1px 7px;margin-right:6px}
+.b-removed,.b-fails{background:var(--d)}.b-added{background:var(--k)}.b-changed,.b-drift{background:var(--p)}.b-proposed{background:var(--r)}
+@media(prefers-color-scheme:dark){.mark b{color:#101418}}
+.mark ul{margin:6px 0 0;padding-left:18px}
+.addr{font-size:12px;color:var(--mut)}
+.empty{color:var(--mut)}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+footer a{margin-right:16px}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="wrap">
+<h1>Radix Wallet dApp directory</h1>
+<div class="facts" id="facts"></div>
+<p class="mut">The live pin is what the wallet gets. Marked cards show what would change with the next pin: changes already merged into <code>list.json</code>, entries that fail the inclusion criteria, on-ledger changes since the pin, and open proposals from dApp requests, which the maintainers still have to decide on.</p>
+<div class="tiles" id="tiles"></div>
+<p class="apply"><a class="cta" href="https://github.com/dazligth/radix-dapp-directory/issues/new?template=dapp-request.yml">Request a listing</a><span class="mut">For dApp teams: add, change or remove an entry. Requests are pre-checked against the <a href="https://github.com/dazligth/radix-dapp-directory/blob/main/CRITERIA.md">inclusion criteria</a>.</span></p>
+</div></header>
+
+<main class="band"><div class="wrap">
+<div class="tools">
+<div class="seg" role="group" aria-label="View">
+<button id="v-next" aria-pressed="true">Next pin, changes marked</button>
+<button id="v-pin" aria-pressed="false">Live pin only</button>
+</div>
+<label class="chk"><input type="checkbox" id="only"> Only changes</label>
+<input type="search" id="q" placeholder="Search name or address" aria-label="Search name or address">
+</div>
+<p class="mut" id="status" aria-live="polite"></p>
+<div id="out"></div>
+</div></main>
+
+<footer class="band"><div class="wrap" id="links"></div></footer>
+
+<script>
+const D=/*DATA*/;
+const REPO="https://github.com/dazligth/radix-dapp-directory";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const day=s=>s?String(s).slice(0,10):"–";
+const ini=n=>String(n||"?").replace(/[^A-Za-z0-9]/g,"").slice(0,2).toUpperCase();
+const OUT=new Set(["removed","fails"]);
+let view="next";
+
+function facts(){
+  const f=[`Live pin <b>${esc(D.pin)}</b> (${esc(day(D.pin_created_at))})`,`Ledger state <b>${esc(D.ledger_state_version)}</b>`,`Scanned <b>${esc(day(D.scanned_at))}</b>`];
+  if(D.endpoint)f.push(`Served at <a href="${esc(D.endpoint)}">${esc(D.endpoint.replace(/^https:\/\//,""))}</a>`);
+  $("facts").innerHTML=f.map(x=>`<span>${x}</span>`).join("");
+  const has=(c,k)=>c.marks.some(m=>m.kind===k);
+  const live=D.entries.filter(c=>c.in_pin);
+  const leave=D.entries.filter(c=>has(c,"removed")||has(c,"fails")).length;
+  const join=D.entries.filter(c=>has(c,"added")).length;
+  const changed=D.entries.filter(c=>has(c,"changed")||has(c,"drift")).length;
+  const t=[["",live.length,`in the live pin (${live.filter(c=>c.group==="highlighted").length} highlighted)`],
+    ["d",leave,"would leave with the next pin"],["k",join,"would join (merged on main)"],
+    ["p",changed,"changed since the pin"],["r",D.proposals.length,"open proposals to decide"]];
+  $("tiles").innerHTML=t.map(([c,n,l])=>`<div class="tile ${c}"><b>${n}</b><span>${esc(l)}</span></div>`).join("");
+  if(D.schema_errors.length)$("tiles").insertAdjacentHTML("afterend",`<p class="no">list.json on main is not valid: ${D.schema_errors.map(esc).join("; ")}</p>`);
+}
+
+function changes(ch){return `<ul>${ch.map(x=>`<li>${esc(x.field)}: ${esc(JSON.stringify(x.from))} → ${esc(JSON.stringify(x.to))}</li>`).join("")}</ul>`}
+function mark(m){
+  let h=`<div class="mark"><b class="b-${esc(m.kind)}">${esc(m.kind)}</b>${esc(m.text)}`;
+  if(m.pr)h+=` — <a href="${esc(m.pr.url)}">PR #${esc(m.pr.number)}</a>`;
+  if(m.changes)h+=changes(m.changes);
+  if(m.findings)h+=`<ul>${m.findings.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+  return h+"</div>";
+}
+function card(c){
+  const marks=view==="next"?c.marks:[];
+  const out=view==="next"&&marks.some(m=>OUT.has(m.kind));
+  const cls=["dapp",out?"out":"",...new Set(marks.map(m=>"m-"+m.kind))].join(" ");
+  const logo=c.icon?`<img class="logo" src="${esc(c.icon)}" alt="" width="48" height="48" loading="lazy" data-ini="${esc(ini(c.name))}">`:`<span class="logo ph">${esc(ini(c.name))}</span>`;
+  const iconNote=c.icon&&!c.icon_pinned?` · icon not pinned (live)`:"";
+  const sites=c.sites.length?`<ul class="sites">${c.sites.map(s=>`<li><span class="${s.verified?"ok":"no"}">${s.verified?"✓":"✗"}</span> ${esc(s.origin.replace(/^https:\/\//,""))}</li>`).join("")}</ul>`:"";
+  const exc=c.exceptions&&view==="next"?`<div class="mark mut">Exception: ${c.exceptions.map(esc).join("; ")}</div>`:"";
+  return `<article class="${cls}">
+<div class="top">${logo}<div><h3>${esc(c.name)}</h3><div class="meta">${esc(c.dAppCategory)}${c.md_name&&c.md_name.trim()!==c.name?` · on ledger: ${esc(c.md_name)}`:""}${iconNote}</div></div></div>
+${c.description?`<p class="desc">${esc(c.description)}</p>`:""}
+<div class="tags">${c.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
+${sites}<div class="addr"><code>${esc(c.address)}</code></div>
+${marks.map(mark).join("")}${exc}
+</article>`;
+}
+
+function render(){
+  const q=$("q").value.trim().toLowerCase(),only=$("only").checked;
+  let list=D.entries.filter(c=>view==="next"||c.in_pin);
+  if(only&&view==="next")list=list.filter(c=>c.marks.length);
+  if(q)list=list.filter(c=>(c.name+" "+c.address+" "+(c.md_name||"")).toLowerCase().includes(q));
+  const groups=[["highlighted","Highlighted"],["others","Others"]];
+  $("out").innerHTML=groups.map(([g,l])=>{
+    const xs=list.filter(c=>c.group===g);
+    return `<h2>${l} <span class="mut">(${xs.length})</span></h2>`+(xs.length?`<div class="grid">${xs.map(card).join("")}</div>`:`<p class="empty">No entries.</p>`);
+  }).join("");
+  $("status").textContent=view==="next"?`${list.length} entries shown: the live pin plus what would change with the next pin.`:`${list.length} entries shown: the live pin ${D.pin} as the wallet gets it.`;
+  $("only").disabled=view!=="next";
+}
+
+document.addEventListener("error",e=>{const t=e.target;if(t.tagName==="IMG"&&t.classList.contains("logo")){const p=document.createElement("span");p.className="logo ph";p.textContent=t.dataset.ini||"";t.replaceWith(p)}},true);
+for(const [id,v] of [["v-next","next"],["v-pin","pin"]])$(id).addEventListener("click",()=>{view=v;$("v-next").setAttribute("aria-pressed",v==="next");$("v-pin").setAttribute("aria-pressed",v==="pin");render()});
+$("only").addEventListener("change",render);$("q").addEventListener("input",render);
+$("links").innerHTML=[[REPO,"Repository"],[REPO+"/blob/main/list.json","list.json"],[REPO+"/blob/main/CRITERIA.md","Criteria"],[REPO+"/blob/main/snapshots/"+D.pin+"/manifest.json","Snapshot of the live pin"],[REPO+"/issues?q=is%3Aopen+label%3Ascan","Scan findings"],[REPO+"/pulls?q=is%3Aopen+label%3Aproposal","Open proposals"],["review/2026-12-12.html","Review of 12 Dec 2026"]].map(([u,l])=>`<a href="${esc(u)}">${esc(l)}</a>`).join("")+`<p>Built ${esc(D.built_at.replace("T"," "))} UTC.</p>`;
+facts();render();
+</script>
+</body>
+</html>

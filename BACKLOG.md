@@ -22,9 +22,8 @@
   Cloudflare secrets and `PUBLIC_BASE_URL`. Check whether the wallet's token price
   service (`token-price-service.radixdlt.com`) already runs that way.
 - [ ] Migrate this project to the RadixDAO GitHub organisation once it is set up: move the repository,
-  then update the links in `index.html` (incl. the request button), `CRITERIA.md`, `README.md` and the issue form, the Pages URL and the two
+  then update the links in `dashboard/template.html` (incl. the request button), `tools/request_check.py`, `CRITERIA.md`, `README.md` and the issue form, the Pages URL and the two
   Cloudflare secrets.
-- [ ] Turn the review page into a dashboard that shows the live pin, `list.json` and the latest scan.
 
 ## Done
 
@@ -48,3 +47,5 @@
   they pass, become a pull request proposing the change for the next pin.
 - [x] 14 Dec 2026: weekly scan comments only when its findings change and closes its issue when all pass;
   Dependabot for the pinned Actions and npm packages.
+- [x] 14 Dec 2026: the Pages site is now the curation dashboard (live pin, diff to the next pin, open
+  proposals); the review of 12 Dec 2026 moved to `review/2026-12-12.html`.

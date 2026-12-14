@@ -34,7 +34,8 @@ All are verified both ways (`radix.json` and `claimed_websites`).
 
 | Path | What it is |
 |---|---|
-| `index.html` | The review page: evidence and a suggestion per entry, plus the resulting `list.json` |
+| `dashboard/template.html` | The curation dashboard (GitHub Pages): live pin and the diff to the next pin |
+| `review/2026-12-12.html` | The review of 12 Dec 2026: evidence and a decision per entry (archived) |
 | `list.json` | The curated list: the single source for what goes live |
 | `CRITERIA.md` | Inclusion criteria (adopted 14 Dec 2026) |
 | `exceptions.json` | Exceptions to single rules, with reason and review date (CRITERIA.md §7) |
@@ -54,6 +55,7 @@ All are verified both ways (`radix.json` and `claimed_websites`).
 | `tools/snapshot.py` | Records the on-ledger state, icons and website verification of every entry |
 | `tools/pin.py` | Creates a pin: snapshot, commit and tag |
 | `tools/request_check.py` | Pre-check of a dApp request issue; prepares the proposal |
+| `tools/build_dashboard.py` | Builds the dashboard from the live pin, the scan and the open proposals |
 | `tools/build_public.py` | Builds the Worker assets for a pin, including `iconUrl` |
 | `snapshots/<pin>/` | Snapshot taken with each pin (`manifest.json`, icons as the wallet shows them) |
 | `.github/workflows/` | Validation, weekly scan and deployment of a pin |
@@ -92,7 +94,12 @@ python tools/scan.py list.json scan.json scan-report.md
    differ from the last report (a fingerprint of failing entries and rules, list changes and drift,
    kept as a hidden marker in the report), and the issue is closed once everything passes again.
    The maintainers review it, give notice where needed and set a new pin.
-5. **Requests.** dApp teams use the [**dApp request** form](https://github.com/dazligth/radix-dapp-directory/issues/new?template=dapp-request.yml)
+5. **Dashboard.** [The GitHub Pages site](https://dazligth.github.io/radix-dapp-directory/) shows
+   the live pin and, marked in the same view, what would change with the next pin: changes merged
+   into `list.json`, entries failing the criteria (they would be removed), on-ledger drift and open
+   proposals. A toggle shows the live pin alone. `dashboard.yml` rebuilds it on every push to `main`,
+   daily, after each request and when a pull request is closed.
+6. **Requests.** dApp teams use the [**dApp request** form](https://github.com/dazligth/radix-dapp-directory/issues/new?template=dapp-request.yml)
    (also linked from the review page). `request.yml` pre-checks every new or edited request with the weekly scan's checks and
    comments the result. When it passes, it opens a pull request labelled `proposal` that changes
    `list.json`: the proposal for the next pin. When it fails, the issue is labelled `needs-work` and an
