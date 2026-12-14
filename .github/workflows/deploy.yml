@@ -53,13 +53,8 @@ jobs:
           print(f"snapshot {tag} matches list.json ({len(listed)} entries)")
           PY
       - name: Build Worker assets
-        run: |
-          mkdir -p public
-          cp list.json public/list
-          cp list.json public/list.json
-          cp -r "snapshots/$GITHUB_REF_NAME" public/snapshot
-          cp worker/_headers public/_headers
-          printf '{"pin":"%s","commit":"%s","snapshot":"/snapshot/manifest.json"}\n' "$GITHUB_REF_NAME" "$GITHUB_SHA" > public/version.json
+        # PUBLIC_BASE_URL (repository variable): the Worker's public address, used for iconUrl.
+        run: python tools/build_public.py "$GITHUB_REF_NAME" "${{ vars.PUBLIC_BASE_URL }}"
       - uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}

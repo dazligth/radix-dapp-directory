@@ -53,6 +53,7 @@ All are verified both ways (`radix.json` and `claimed_websites`).
 | `tools/scan.py` | Weekly check against the inclusion criteria and the last pin |
 | `tools/snapshot.py` | Records the on-ledger state, icons and website verification of every entry |
 | `tools/pin.py` | Creates a pin: snapshot, commit and tag |
+| `tools/build_public.py` | Builds the Worker assets for a pin, including `iconUrl` |
 | `snapshots/<pin>/` | Snapshot taken with each pin (`manifest.json`, icons as the wallet shows them) |
 | `.github/workflows/` | Validation, weekly scan and deployment of a pin |
 | `wrangler.jsonc`, `worker/_headers` | Cloudflare Worker that serves the pinned list |
@@ -77,8 +78,9 @@ python tools/scan.py list.json scan.json scan-report.md
    deploys it: `deploy.yml` refuses the pin unless its snapshot matches `list.json` and it is the
    newest pin. Only the newest pin is live.
 3. **Endpoint.** The Worker serves the pinned list at `/list` (as the wallet requests it) and
-   `/list.json`, the snapshot at `/snapshot/manifest.json` and `/snapshot/icons/`, and the live pin at
-   `/version.json`. `dapps-list.radixdlt.com` is to be redirected there.
+   `/list.json`, the pinned icons at `/icons/<sha256>.<ext>`, the snapshot at
+   `/snapshot/manifest.json` and the live pin at `/version.json`. It serves static files only, which
+   Cloudflare does not charge for, also on the free plan. `dapps-list.radixdlt.com` is to point there.
 4. **Weekly scan.** Every Monday `weekly-scan.yml` checks all entries against
    [CRITERIA.md](CRITERIA.md) and compares with the last pin: changes to `list.json` since the pin,
    and drift of on-ledger metadata, icon bytes and website verification against the pin's snapshot.
@@ -88,6 +90,22 @@ python tools/scan.py list.json scan.json scan-report.md
 
 Requests from dApp teams use the **dApp request** issue form.
 
+### Served list format
+
+The served list is `list.json` plus one optional field per entry:
+
+```json
+{ "name": "...", "address": "account_rdx1...", "tags": ["..."], "category": "others",
+  "dAppCategory": "Utility",
+  "iconUrl": "https://<worker>/icons/<sha256>.png" }
+```
+
+`iconUrl` points to the icon recorded with the pin: fetched through the wallet's image service at
+256x256 (the size Android requests; the service does not upscale smaller images). Entries whose icon
+does not load at pin time have no `iconUrl`. The field is backward compatible: the iOS wallet decodes
+only `name`, `address`, `tags` and `dAppCategory`, and the Android wallet parses with
+`ignoreUnknownKeys = true`. The base URL comes from the repository variable `PUBLIC_BASE_URL`.
+
 ### What a pin controls, and what it does not
 
 The wallet reads only the addresses (plus name, tags and category) from the list. For every address
@@ -95,8 +113,8 @@ it loads name, description and `icon_url` live from the ledger, and the icon thr
 service `image-service.radixdlt.com`, which converts SVG to PNG. A dApp team can therefore change what
 the wallet shows at any time, without a new pin. The snapshot does not prevent that: it records the
 state at pin time so that every later change is detected by the weekly scan and can be answered by
-removing the entry. Serving names and icons from the pinned snapshot would need a change in both
-wallets (see BACKLOG.md).
+removing the entry. Once the wallets read `iconUrl`, the directory shows the pinned icon instead of
+the live one (see BACKLOG.md).
 
 ## How the wallet reads the list
 

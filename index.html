@@ -169,7 +169,7 @@ const fEl=document.getElementById("filters");
 
 // Same URL as the wallet builds it (sargon make_image_url): image service, min. 64 px, SVG -> PNG
 const IMG_SVC="https://image-service.radixdlt.com/";
-const img=u=>{let q="imageOrigin="+encodeURIComponent(u)+"&imageSize=128x128";if(u.toLowerCase().endsWith(".svg")||u.startsWith("data:image/svg"))q+="&format=png";return IMG_SVC+"?"+q};
+const img=u=>{let q="imageOrigin="+encodeURIComponent(u)+"&imageSize=256x256";if(u.toLowerCase().endsWith(".svg")||u.startsWith("data:image/svg"))q+="&format=png";return IMG_SVC+"?"+q};
 const ini=x=>(x.fix||x.name).replace(/[^A-Za-z0-9]/g,"").slice(0,2).toUpperCase();
 document.addEventListener("error",e=>{const t=e.target;if(!(t instanceof HTMLImageElement)||!t.classList.contains("logo"))return;
   const p=document.createElement("span");p.className="logo ph";p.title="image service returns no image for this icon_url";p.textContent=t.dataset.ini||"";t.replaceWith(p);

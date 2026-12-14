@@ -12,7 +12,7 @@ import json, sys, urllib.parse, urllib.request
 SERVICE = "https://image-service.radixdlt.com/"
 
 
-def wallet_image_url(url, size=128):
+def wallet_image_url(url, size=256):  # Android requests dApp icons at 256x256
     q = "imageOrigin=" + urllib.parse.quote(url, safe="") + f"&imageSize={size}x{size}"
     if url.lower().endswith(".svg") or url.startswith("data:image/svg"):
         q += "&format=png"

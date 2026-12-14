@@ -13,16 +13,18 @@
 ## Open
 
 - [ ] Cloudflare test environment: own account, API token and account ID as repository secrets
-  `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, then the first pin. Production later in the DAO
+  `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, the Worker address as repository variable
+  `PUBLIC_BASE_URL`, then the first pin. Production later in the DAO
   account: only the two secrets change.
-- [ ] Wallet change (proposal to both wallet teams): show name, description and icon of directory
-  entries from the pinned snapshot instead of loading them live, so nothing outside the pin reaches the
-  directory. Today the wallet loads them from the ledger and `image-service.radixdlt.com`.
+- [ ] Wallet change, proposed to the wallet maintainers: for directory entries, show the icon from
+  the served list's `iconUrl` (the pinned icon on the Worker) and fall back to the on-ledger
+  `icon_url` when it is missing. The served list already carries `iconUrl`; the change is additive and
+  backward compatible.
 - [ ] After the first deploy: check that `/list` is served with `Content-Type: application/json`.
-- [ ] Production: run the Worker like the wallet's token price service
-  (`token-price-service.radixdlt.com`, also a Cloudflare Worker): in the account that holds the
-  `radixdlt.com` zone, with `dapps-list.radixdlt.com` attached to the Worker as a custom domain, or
-  redirected to it.
+- [ ] Production: free of charge. A Worker that serves static files only costs nothing, also on the
+  free plan. Run it in the account that holds the `radixdlt.com` zone, with `dapps-list.radixdlt.com`
+  attached as a custom domain, or redirect that hostname to it. Check whether the wallet's token price
+  service (`token-price-service.radixdlt.com`) already runs that way.
 - [ ] Migrate this project to the RadixDAO GitHub organisation once it is set up: move the repository,
   then update the links in `index.html`, `CRITERIA.md` and the issue form, the Pages URL and the two
   Cloudflare secrets.
@@ -40,3 +42,4 @@
 - [x] 14 Dec 2026: `list.json` in the repository, schema check, weekly scan and deploy workflow.
 - [x] 14 Dec 2026: pins with snapshot (`tools/pin.py`); the weekly scan shows the diff to the last pin.
 - [x] 14 Dec 2026: exceptions (CRITERIA.md §7, `exceptions.json`); Shardspace treated as a tool.
+- [x] 14 Dec 2026: pinned icons at 256x256 served by the Worker; served list carries `iconUrl`.

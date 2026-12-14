@@ -84,7 +84,10 @@ def validate(doc):
             cat = e.get("dAppCategory")
             if not isinstance(cat, str) or cat.lower() not in CATEGORIES:
                 errors.append(f"{where}: dAppCategory must be one of {sorted(CATEGORIES)} (any case)")
-            unknown = set(e) - {"name", "address", "tags", "category", "dAppCategory"}
+            icon = e.get("iconUrl")
+            if icon is not None and (not isinstance(icon, str) or not icon.startswith("https://")):
+                errors.append(f"{where}: iconUrl must be an https URL")
+            unknown = set(e) - {"name", "address", "tags", "category", "dAppCategory", "iconUrl"}
             if unknown:
                 errors.append(f"{where}: unknown keys {sorted(unknown)}")
     return errors
