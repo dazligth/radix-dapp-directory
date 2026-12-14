@@ -60,3 +60,12 @@ requirement above. The maintainers decide which ones.
 Open an issue with the **dApp request** form: one request per dApp, made by its team, with the dApp
 definition address. The maintainers review it against these criteria; accepted changes go live with
 the next pin (see README).
+
+## 7. Exceptions
+
+Where a rule does not fit a dApp, the maintainers can grant an exception. Every exception is recorded
+in [`exceptions.json`](exceptions.json) with the dApp, the rule it covers (`metadata`, `website`,
+`icon` or `activity`), the reason, the date of the decision and a review date at most one year
+later. The weekly scan lists applied exceptions in its report; once the review date has passed, the
+finding counts again. Exceptions never cover the scope rule (§1) or a list entry the wallets cannot
+decode (§2.4).

@@ -49,17 +49,20 @@ def retry(fn, *args, ok=lambda r: r, tries=2):
 
 def scan_entry(entry, cutoff):
     addr = entry["address"]
-    out = {"name": entry["name"], "address": addr, "group": entry["category"], "failures": []}
-    fail = out["failures"].append
+    out = {"name": entry["name"], "address": addr, "group": entry["category"], "failures": [], "rules": []}
+
+    def fail(msg, rule):
+        out["failures"].append(msg)
+        out["rules"].append(rule)
     md = retry(A.metadata, addr)
     if isinstance(md, Exception) or md is None:
-        fail(f"metadata could not be read: {md}")
+        fail(f"metadata could not be read: {md}", "metadata")
         return out
     if md.get("account_type") != "dapp definition":
-        fail("account_type is not 'dapp definition'")
+        fail("account_type is not 'dapp definition'", "metadata")
     for key in ("name", "description", "icon_url"):
         if not (md.get(key) or "").strip():
-            fail(f"metadata has no {key}")
+            fail(f"metadata has no {key}", "metadata")
     out["md_name"] = md.get("name")
 
     sites = []
@@ -71,7 +74,7 @@ def scan_entry(entry, cutoff):
                       "verified": bool(s.get("well_known_lists_dapp"))})
     out["sites"] = sites
     if not any(s["verified"] for s in sites):
-        fail("no claimed website is verified both ways")
+        fail("no claimed website is verified both ways", "website")
 
     icon = md.get("icon_url")
     if icon:
@@ -79,7 +82,7 @@ def scan_entry(entry, cutoff):
         ok, status = res if isinstance(res, tuple) else (False, str(res))
         out["icon"] = status
         if not ok:
-            fail(f"icon_url does not load through the wallet's image service ({status})")
+            fail(f"icon_url does not load through the wallet's image service ({status})", "icon")
 
     comps = [e for e in (md.get("claimed_entities") or []) if e.startswith("component_")]
     out["components"] = len(comps)
@@ -91,8 +94,43 @@ def scan_entry(entry, cutoff):
                 last = lt
         out["component_last_tx"] = last
         if last is None or last < cutoff:
-            fail(f"no component transaction in the last 12 months (last: {(last or 'none')[:10]})")
+            fail(f"no component transaction in the last 12 months (last: {(last or 'none')[:10]})", "activity")
     return out
+
+
+RULES = {"metadata", "website", "icon", "activity"}
+
+
+def load_exceptions(path="exceptions.json"):
+    """Exceptions decided by the maintainers (CRITERIA.md §7). Returns ({(address, rule): exc}, errors)."""
+    if not os.path.exists(path):
+        return {}, []
+    with open(path, encoding="utf-8") as f:
+        items = json.load(f).get("exceptions", [])
+    table, errors = {}, []
+    for i, x in enumerate(items):
+        missing = [k for k in ("address", "name", "rule", "reason", "decided", "review") if not x.get(k)]
+        if missing or x.get("rule") not in RULES:
+            errors.append(f"exceptions.json entry {i}: missing {missing} or unknown rule {x.get('rule')!r}")
+            continue
+        table[(x["address"], x["rule"])] = x
+    return table, errors
+
+
+def apply_exceptions(result, table, today):
+    """Moves failures covered by a valid exception to result['excepted']."""
+    keep, keep_rules, result["excepted"] = [], [], []
+    for msg, rule in zip(result["failures"], result["rules"]):
+        exc = table.get((result["address"], rule))
+        if exc and exc["review"] >= today:
+            result["excepted"].append(f"{msg} (exception until {exc['review']}: {exc['reason']})")
+        elif exc:
+            keep.append(f"{msg} (exception expired on {exc['review']})")
+            keep_rules.append(rule)
+        else:
+            keep.append(msg)
+            keep_rules.append(rule)
+    result["failures"], result["rules"] = keep, keep_rules
 
 
 def short(v, n=80):
@@ -177,7 +215,7 @@ def report(results, schema_errors, when, cmp=None):
         "",
     ]
     if schema_errors:
-        lines += ["## list.json is invalid", ""] + [f"- {e}" for e in schema_errors] + [""]
+        lines += ["## list.json or exceptions.json is invalid", ""] + [f"- {e}" for e in schema_errors] + [""]
     if cmp is None:
         lines += ["## Changes since the last pin", "", "No pin yet.", ""]
     else:
@@ -192,6 +230,12 @@ def report(results, schema_errors, when, cmp=None):
                 lines.append(f"| {name} | " + "<br>".join(i.replace("|", "\\|") for i in items) + " |")
         else:
             lines.append("No changes.")
+        lines.append("")
+    excepted = [r for r in results if r.get("excepted")]
+    if excepted:
+        lines += ["## Exceptions applied", "", "| Entry | Finding covered by an exception |", "|---|---|"]
+        for r in excepted:
+            lines.append(f"| {r['name']} | " + "<br>".join(r["excepted"]) + " |")
         lines.append("")
     if failing:
         lines += ["## Failing entries", "", "| Entry | Group | Address | Findings |", "|---|---|---|---|"]
@@ -208,9 +252,13 @@ def main(src, dst_json, dst_md):
     now = datetime.now(timezone.utc)
     cutoff = (now - timedelta(days=ACTIVE_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
     entries = [e for g in V.GROUPS for e in doc.get(g, [])]
+    exceptions, exc_errors = load_exceptions()
+    schema_errors = schema_errors + exc_errors
+    today = now.strftime("%Y-%m-%d")
     results = []
     for e in entries:
         r = scan_entry(e, cutoff)
+        apply_exceptions(r, exceptions, today)
         results.append(r)
         print(("FAIL " if r["failures"] else "ok   ") + r["name"] + "".join("\n     - " + x for x in r["failures"]))
     cmp = compare_with_pin(doc)

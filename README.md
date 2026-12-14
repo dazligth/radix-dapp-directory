@@ -37,6 +37,7 @@ All are verified both ways (`radix.json` and `claimed_websites`).
 | `index.html` | The review page: evidence and a suggestion per entry, plus the resulting `list.json` |
 | `list.json` | The curated list: the single source for what goes live |
 | `CRITERIA.md` | Inclusion criteria (adopted 14 Dec 2026) |
+| `exceptions.json` | Exceptions to single rules, with reason and review date (CRITERIA.md §7) |
 | `BACKLOG.md` | Open tasks for this project |
 | `data/list-2026-12-12.json` | Snapshot of the list served by the endpoint on 12 Dec 2026 |
 | `data/audit-2026-12-12.json` | Raw measurement results |
