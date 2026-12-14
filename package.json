@@ -1,0 +1,11 @@
+{
+  "name": "radix-dapp-directory",
+  "private": true,
+  "description": "Deploy tooling only: Wrangler, pinned to an exact version and locked in package-lock.json.",
+  "engines": {
+    "node": "24.24.0"
+  },
+  "devDependencies": {
+    "wrangler": "4.173.1"
+  }
+}

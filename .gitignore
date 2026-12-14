@@ -3,3 +3,4 @@ scan.json
 scan-report.md
 scan.log
 __pycache__/
+node_modules/

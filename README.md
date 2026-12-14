@@ -57,6 +57,7 @@ All are verified both ways (`radix.json` and `claimed_websites`).
 | `snapshots/<pin>/` | Snapshot taken with each pin (`manifest.json`, icons as the wallet shows them) |
 | `.github/workflows/` | Validation, weekly scan and deployment of a pin |
 | `wrangler.jsonc`, `worker/_headers` | Cloudflare Worker that serves the pinned list |
+| `package.json`, `package-lock.json` | Deploy tooling: Wrangler at an exact version, locked with hashes |
 
 Run with Python 3.10+, standard library only:
 
@@ -115,6 +116,20 @@ the wallet shows at any time, without a new pin. The snapshot does not prevent t
 state at pin time so that every later change is detected by the weekly scan and can be answered by
 removing the entry. Once the wallets read `iconUrl`, the directory shows the pinned icon instead of
 the live one (see BACKLOG.md).
+
+## Pinned dependencies
+
+Everything the workflows pull from outside this repository is pinned to an exact version, so a run
+never picks up a release nobody has looked at:
+
+- GitHub Actions by full commit SHA, with the release tag as a comment.
+- Runner image `ubuntu-24.04`, Python `3.12.16`, Node.js `24.24.0`.
+- Wrangler `4.173.1` and all its dependencies through `package-lock.json`, installed with `npm ci`.
+- The Worker's `compatibility_date` in `wrangler.jsonc`.
+- The Python tools use the standard library only.
+
+Updating a dependency is a deliberate change: bump the pin in a commit of its own, then create a new
+pin of the list so the deploy runs with it.
 
 ## How the wallet reads the list
 
