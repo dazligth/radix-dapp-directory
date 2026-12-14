@@ -1,0 +1,68 @@
+name: dApp request
+description: Ask to add, change or remove a dApp in the Radix Wallet directory.
+title: "[dApp] "
+labels: [request]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please read the [inclusion criteria](../blob/main/CRITERIA.md) first. Only services and
+        platforms are listed; pure NFT collections and tokens are not. One request per dApp.
+  - type: dropdown
+    id: action
+    attributes:
+      label: Request
+      options:
+        - Add
+        - Change
+        - Remove
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: dApp name
+    validations:
+      required: true
+  - type: input
+    id: address
+    attributes:
+      label: dApp definition address
+      placeholder: account_rdx1...
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: Website verified with radix.json
+      placeholder: https://
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: dAppCategory
+      options:
+        - DeFi
+        - Utility
+        - DAO
+        - NFT
+        - Meme
+    validations:
+      required: true
+  - type: input
+    id: tags
+    attributes:
+      label: Tags
+      placeholder: e.g. DeFi, DEX
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+  - type: checkboxes
+    id: team
+    attributes:
+      label: Confirmation
+      options:
+        - label: I am part of the team behind this dApp, or the request is a removal of a broken entry.
+          required: true

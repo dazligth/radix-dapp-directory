@@ -1,0 +1,171 @@
+{
+  "highlighted": [
+    {
+      "name": "Astrolescent",
+      "address": "account_rdx128y905cfjwhah5nm8mpx5jnlkshmlamfdd92qnqpy6pgk428qlqxcf",
+      "tags": [
+        "DeFi",
+        "DEX",
+        "Token"
+      ],
+      "category": "highlighted",
+      "dAppCategory": "DeFi"
+    },
+    {
+      "name": "RadixScan",
+      "address": "account_rdx1297h89vgxt5wjvj9hf2w99rfepty2vg4fny6h7t3pxe5kencyml39p",
+      "tags": [
+        "Dashboard"
+      ],
+      "category": "highlighted",
+      "dAppCategory": "Utility"
+    },
+    {
+      "name": "Ociswap",
+      "address": "account_rdx12x2ecj3kp4mhq9u34xrdh7njzyz0ewcz4szv0jw5jksxxssnjh7z6z",
+      "tags": [
+        "DeFi",
+        "DEX"
+      ],
+      "category": "highlighted",
+      "dAppCategory": "DeFi"
+    },
+    {
+      "name": "Defiplaza",
+      "address": "account_rdx12x2a5dft0gszufcce98ersqvsd8qr5kzku968jd50n8w4qyl9awecr",
+      "tags": [
+        "DeFi",
+        "DEX"
+      ],
+      "category": "highlighted",
+      "dAppCategory": "DeFi"
+    },
+    {
+      "name": "rlyfun",
+      "address": "account_rdx1280jw5unz0w3ktmrfpenym6fjxfs7gqedf2rsyqnsgc888ue66ktwl",
+      "tags": [
+        "Token"
+      ],
+      "category": "highlighted",
+      "dAppCategory": "DeFi"
+    },
+    {
+      "name": "Shardspace",
+      "address": "account_rdx16x5l69u3cpuy59g8n0g7xpv3u3dfmxcgvj8t7y2ukvkjn8pjz2v492",
+      "tags": [
+        "Dashboard",
+        "Tools"
+      ],
+      "category": "highlighted",
+      "dAppCategory": "Utility"
+    },
+    {
+      "name": "Genkipool Radix Community",
+      "address": "account_rdx1283533slsjtx5r5efdj8c9864vsrg3p3vrw9cr25qyq8f0adlvvuc7",
+      "tags": [
+        "Dashboard",
+        "Tools"
+      ],
+      "category": "highlighted",
+      "dAppCategory": "Utility"
+    }
+  ],
+  "others": [
+    {
+      "name": "RadXplorer",
+      "address": "account_rdx12840cvuphs90sfzapuuxsu45qx5nalv9p5m43u6nsu4nwwtlvk7r9t",
+      "tags": [
+        "Dashboard",
+        "Tools"
+      ],
+      "category": "others",
+      "dAppCategory": "Utility"
+    },
+    {
+      "name": "Atomix",
+      "address": "account_rdx16yfhd6hf6ffcutzxmrxvqzh4ag9fs2j0x00skz5wtkpv6mkmt4f68n",
+      "tags": [
+        "DeFi",
+        "Trade"
+      ],
+      "category": "others",
+      "dAppCategory": "DeFi"
+    },
+    {
+      "name": "Bullring",
+      "address": "account_rdx16xd7w0akufpgac3ypaqt8cmera577ycvs0p25puzkm2vh5zjzf99af",
+      "tags": [
+        "DeFi",
+        "Trade"
+      ],
+      "category": "others",
+      "dAppCategory": "DeFi"
+    },
+    {
+      "name": "WOWO",
+      "address": "account_rdx12xkthp8p9k4v3ew0hg8d7v3afr3w3a5wllx29u98nsgz3jwt08u2y6",
+      "tags": [
+        "Token"
+      ],
+      "category": "others",
+      "dAppCategory": "Meme"
+    },
+    {
+      "name": "Hookah",
+      "address": "account_rdx12xy82dkj5wa3e7qhej4jhlrn4serwdpfvqequn4mz59mcjewdtf7n3",
+      "tags": [
+        "Tools"
+      ],
+      "category": "others",
+      "dAppCategory": "Utility"
+    },
+    {
+      "name": "RadLock",
+      "address": "account_rdx12xtayjlrzs0d9rga27w48256d98ycgrpde6yrqpmavmyrr0e4svsqy",
+      "tags": [
+        "DeFi",
+        "Tools"
+      ],
+      "category": "others",
+      "dAppCategory": "DeFi"
+    },
+    {
+      "name": "Delphibets",
+      "address": "account_rdx128m799c5dketq0v07kqukamuxy6zfca0vqttyjj5av6gcdhlkwpy2r",
+      "tags": [
+        "DeFi"
+      ],
+      "category": "others",
+      "dAppCategory": "DeFi"
+    },
+    {
+      "name": "Notix",
+      "address": "account_rdx168vngzkultc5p5vzhusss4csfc3rwmtkqh5v7fjapfg5xsak649g5x",
+      "tags": [
+        "Tools"
+      ],
+      "category": "others",
+      "dAppCategory": "Utility"
+    },
+    {
+      "name": "Wallet Agent AI",
+      "address": "account_rdx12x0tunkp3gw94cfer06a067sf87xzrntdnzsxtkfk4hkz6xwj0jh98",
+      "tags": [
+        "Tools"
+      ],
+      "category": "others",
+      "dAppCategory": "Utility"
+    },
+    {
+      "name": "Lemonex",
+      "address": "account_rdx128q5mxhe3tj8zg2d2wzkpgavnq03z50swfar3vqjss3aaw57lvjd80",
+      "tags": [
+        "NFTs",
+        "Marketplace",
+        "Trade"
+      ],
+      "category": "others",
+      "dAppCategory": "NFT"
+    }
+  ]
+}

@@ -21,7 +21,7 @@ for x in r:
                 x["comp_last_tx"] = lt
             if lt and lt >= A.YEAR_START:
                 hs, cp = A.count_since(c, A.CAP_COMP)
-                # Union nicht moeglich (Hashes nicht gespeichert) -> Summe als Naeherung, markiert
+                # No union possible (hashes are not stored) -> sum as an approximation, flagged
                 x["comp_tx_2026"] += len(hs)
                 x["comp_tx_2026_capped"] = x["comp_tx_2026_capped"] or cp
                 x["comp_active_2026"] += 1

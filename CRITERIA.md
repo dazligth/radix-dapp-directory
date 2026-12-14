@@ -1,7 +1,7 @@
-# Inclusion criteria — draft
+# Inclusion criteria
 
-Status: **draft, not yet in force.** These rules decide which dApps appear in the Radix Wallet
-directory. Until they are adopted, entries are decided case by case.
+Status: **adopted on 14 Dec 2026.** These rules decide which dApps appear in the Radix Wallet
+directory.
 
 ## 1. What belongs in the directory
 
@@ -25,7 +25,7 @@ Out of scope:
 
 ## 2. Technical requirements
 
-Checked automatically with the tools in this repository:
+Checked automatically every week (`tools/scan.py`) and before every pin (`tools/validate_list.py`):
 
 1. The address is a **dApp definition** on mainnet (`account_type` = `dapp definition`) with a
    `name`, a `description` and an `icon_url`.
@@ -57,5 +57,6 @@ requirement above. The maintainers decide which ones.
 
 ## 6. How to request a change
 
-One request per dApp, made by its team, with the dApp definition address. Until the issue-based
-process is set up, requests go to the maintainers directly.
+Open an issue with the **dApp request** form: one request per dApp, made by its team, with the dApp
+definition address. The maintainers review it against these criteria; accepted changes go live with
+the next pin (see README).

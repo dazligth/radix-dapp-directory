@@ -1,0 +1,47 @@
+name: Deploy pinned list
+
+# A pin is a tag vYYYY.MM.DD (add .N for a second pin on the same day).
+# Only the newest pin goes live; the Worker serves list.json from that tag.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate list.json
+        run: python tools/validate_list.py list.json
+      - name: Refuse anything but the newest pin
+        run: |
+          latest=$(git tag --list 'v*' --sort=-v:refname | head -1)
+          if [ "$latest" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::$GITHUB_REF_NAME is not the newest pin ($latest)"
+            exit 1
+          fi
+      - name: Build Worker assets
+        run: |
+          mkdir -p public
+          cp list.json public/list
+          cp list.json public/list.json
+          cp worker/_headers public/_headers
+          printf '{"pin":"%s","commit":"%s"}\n' "$GITHUB_REF_NAME" "$GITHUB_SHA" > public/version.json
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy

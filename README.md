@@ -35,7 +35,8 @@ All are verified both ways (`radix.json` and `claimed_websites`).
 | Path | What it is |
 |---|---|
 | `index.html` | The review page: evidence and a suggestion per entry, plus the resulting `list.json` |
-| `CRITERIA.md` | Draft rules for who gets into the directory |
+| `list.json` | The curated list: the single source for what goes live |
+| `CRITERIA.md` | Inclusion criteria (adopted 14 Dec 2026) |
 | `BACKLOG.md` | Open tasks for this project |
 | `data/list-2026-12-12.json` | Snapshot of the list served by the endpoint on 12 Dec 2026 |
 | `data/audit-2026-12-12.json` | Raw measurement results |
@@ -47,6 +48,10 @@ All are verified both ways (`radix.json` and `claimed_websites`).
 | `tools/repair.py` | Re-runs failed Gateway queries and merges the results |
 | `tools/owner.py` | Adds operator activity (owner method calls) |
 | `tools/icon_check.py` | Checks each `icon_url` through the wallet's image service |
+| `tools/validate_list.py` | Rejects a `list.json` the wallets cannot decode |
+| `tools/scan.py` | Weekly check of every entry against the inclusion criteria |
+| `.github/workflows/` | Validation, weekly scan and deployment of a pin |
+| `wrangler.jsonc`, `worker/_headers` | Cloudflare Worker that serves the pinned list |
 
 Run with Python 3.10+, standard library only:
 
@@ -55,7 +60,25 @@ python tools/audit.py data/list-2026-12-12.json data/audit.json
 python tools/repair.py data/audit.json tools
 python tools/owner.py data/audit.json tools
 python tools/icon_check.py data/audit.json data/new-dapps-2026-12-12.json
+python tools/validate_list.py list.json
+python tools/scan.py list.json scan.json scan-report.md
 ```
+
+## How the list goes live
+
+1. **Changes only through this repository.** `list.json` is edited by a commit or pull request;
+   `validate.yml` checks it on every push.
+2. **Weekly scan.** Every Monday `weekly-scan.yml` checks all entries against
+   [CRITERIA.md](CRITERIA.md). If an entry fails, it opens an issue labelled `scan` (or comments on
+   the open one). The maintainers review the finding, give the team notice and, after 14 days,
+   update `list.json`.
+3. **Pin.** A tag `vYYYY.MM.DD` (`.N` for a second pin on the same day) pins the current state:
+   `git tag v2026.12.14 && git push origin v2026.12.14`. `deploy.yml` validates the list and deploys
+   it to the Cloudflare Worker. Only the newest pin goes live; an older tag is refused.
+4. **Endpoint.** The Worker serves the list at `/list` (as the wallet requests it) and `/list.json`,
+   plus `/version.json` with the live pin. `dapps-list.radixdlt.com` is to be redirected there.
+
+Requests from dApp teams use the **dApp request** issue form.
 
 ## How the wallet reads the list
 

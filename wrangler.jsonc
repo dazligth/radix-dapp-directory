@@ -1,0 +1,9 @@
+// Cloudflare Worker that serves the pinned list.json as static assets.
+// Deployed by .github/workflows/deploy.yml; public/ is built there.
+{
+  "name": "radix-dapp-directory",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public"
+  }
+}

@@ -1,0 +1,136 @@
+"""Weekly scan: check every entry in list.json against the inclusion criteria.
+
+Checks the automatable parts of CRITERIA.md:
+  §2.1 valid dApp definition with name, description and icon_url
+  §2.2 at least one claimed website verified both ways (radix.json + claimed_websites)
+  §2.3 icon_url loads through the wallet's image service
+  §2.4 list entry is valid (tools/validate_list.py)
+  §3   dApps with components: a component transaction in the last 12 months
+Scope (services and platforms, no pure collections or tokens) needs a human and is
+not checked here.
+
+Usage: python tools/scan.py list.json scan.json scan-report.md
+Writes the results as JSON and a Markdown report. Exit code is always 0 unless the
+scan itself crashes; the number of failing entries is printed on the last line.
+"""
+import json
+import os
+import sys
+from datetime import datetime, timedelta, timezone
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import audit as A  # noqa: E402
+import icon_check as I  # noqa: E402
+import validate_list as V  # noqa: E402
+
+MAX_COMPONENTS = 25
+ACTIVE_DAYS = 365
+
+
+def retry(fn, *args, ok=lambda r: r, tries=2):
+    result = None
+    for _ in range(tries):
+        try:
+            result = fn(*args)
+        except Exception as ex:  # network errors count as a failed attempt
+            result = ex
+        if not isinstance(result, Exception) and ok(result):
+            return result
+    return result
+
+
+def scan_entry(entry, cutoff):
+    addr = entry["address"]
+    out = {"name": entry["name"], "address": addr, "group": entry["category"], "failures": []}
+    fail = out["failures"].append
+    md = retry(A.metadata, addr)
+    if isinstance(md, Exception) or md is None:
+        fail(f"metadata could not be read: {md}")
+        return out
+    if md.get("account_type") != "dapp definition":
+        fail("account_type is not 'dapp definition'")
+    for key in ("name", "description", "icon_url"):
+        if not (md.get(key) or "").strip():
+            fail(f"metadata has no {key}")
+    out["md_name"] = md.get("name")
+
+    sites = []
+    for origin in md.get("claimed_websites") or []:
+        s = retry(A.check_site, origin, addr, ok=lambda r: r.get("well_known_lists_dapp"))
+        if isinstance(s, Exception):
+            s = {"origin": origin, "error": str(s), "well_known_lists_dapp": False}
+        sites.append({"origin": origin, "status": s.get("status") or s.get("error"),
+                      "verified": bool(s.get("well_known_lists_dapp"))})
+    out["sites"] = sites
+    if not any(s["verified"] for s in sites):
+        fail("no claimed website is verified both ways")
+
+    icon = md.get("icon_url")
+    if icon:
+        res = retry(I.check, icon, ok=lambda r: r[0])
+        ok, status = res if isinstance(res, tuple) else (False, str(res))
+        out["icon"] = status
+        if not ok:
+            fail(f"icon_url does not load through the wallet's image service ({status})")
+
+    comps = [e for e in (md.get("claimed_entities") or []) if e.startswith("component_")]
+    out["components"] = len(comps)
+    if comps:
+        last = None
+        for c in comps[:MAX_COMPONENTS]:
+            lt = retry(A.last_tx, c, ok=lambda r: True)
+            if isinstance(lt, str) and (last is None or lt > last):
+                last = lt
+        out["component_last_tx"] = last
+        if last is None or last < cutoff:
+            fail(f"no component transaction in the last 12 months (last: {(last or 'none')[:10]})")
+    return out
+
+
+def report(results, schema_errors, when):
+    failing = [r for r in results if r["failures"]]
+    lines = [
+        f"# Weekly scan {when}",
+        "",
+        f"{len(results)} entries checked, **{len(failing)} fail** the inclusion criteria "
+        "([CRITERIA.md](../blob/main/CRITERIA.md)).",
+        "",
+        "Automated result: review each finding before acting. A confirmed finding starts the "
+        "14-day notice under CRITERIA.md §5. Scope (services and platforms only) is not checked "
+        "automatically.",
+        "",
+    ]
+    if schema_errors:
+        lines += ["## list.json is invalid", ""] + [f"- {e}" for e in schema_errors] + [""]
+    if failing:
+        lines += ["## Failing entries", "", "| Entry | Group | Address | Findings |", "|---|---|---|---|"]
+        for r in failing:
+            lines.append(f"| {r['name']} | {r['group']} | `{r['address']}` | " + "<br>".join(r["failures"]) + " |")
+        lines.append("")
+    return "\n".join(lines)
+
+
+def main(src, dst_json, dst_md):
+    with open(src, encoding="utf-8") as f:
+        doc = json.load(f)
+    schema_errors = V.validate(doc)
+    now = datetime.now(timezone.utc)
+    cutoff = (now - timedelta(days=ACTIVE_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    entries = [e for g in V.GROUPS for e in doc.get(g, [])]
+    results = []
+    for e in entries:
+        r = scan_entry(e, cutoff)
+        results.append(r)
+        print(("FAIL " if r["failures"] else "ok   ") + r["name"] + "".join("\n     - " + x for x in r["failures"]))
+    with open(dst_json, "w", encoding="utf-8") as f:
+        json.dump({"scanned_at": now.isoformat(timespec="seconds"), "schema_errors": schema_errors,
+                   "results": results}, f, ensure_ascii=False, indent=1)
+    with open(dst_md, "w", encoding="utf-8") as f:
+        f.write(report(results, schema_errors, now.strftime("%Y-%m-%d")))
+    failing = sum(1 for r in results if r["failures"]) + (1 if schema_errors else 0)
+    print(f"failing={failing}")
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    main(*sys.argv[1:4])

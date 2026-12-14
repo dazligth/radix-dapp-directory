@@ -1,6 +1,6 @@
-"""dApp-Directory-Audit: Metadaten, URL-Checks, Aktivitaet (Gateway API, Mainnet).
+"""dApp directory audit: metadata, URL checks, activity (Gateway API, mainnet).
 
-Aufruf: python -I audit.py <list.json> <out.json>
+Usage: python -I audit.py <list.json> <out.json>
 """
 import json
 import sys
@@ -12,8 +12,8 @@ from concurrent.futures import ThreadPoolExecutor
 GW = "https://mainnet.radixdlt.com"
 YEAR_START = "2026-01-01T00:00:00Z"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
-CAP_DEF = 2000        # max. gezaehlte Tx 2026 fuer das dApp-Definition-Konto
-CAP_COMP = 500        # max. gezaehlte Tx 2026 je Komponente
+CAP_DEF = 2000        # max. counted 2026 transactions for the dApp definition account
+CAP_COMP = 500        # max. counted 2026 transactions per component
 MAX_COMPONENTS = 25
 
 
@@ -62,7 +62,7 @@ def last_tx(entity):
 
 
 def count_since(entity, cap):
-    """Zaehlt User-Tx seit YEAR_START (neueste zuerst, bis cap). (set(hashes), capped)."""
+    """Counts user transactions since YEAR_START (newest first, up to cap). Returns (set(hashes), capped)."""
     hashes = set()
     cursor = None
     while True:
@@ -141,7 +141,7 @@ def _audit(entry):
     if out["icon_url"]:
         h = http_check(out["icon_url"])
         out["icon_status"] = h["status"]
-    # Aktivitaet dApp-Definition-Konto
+    # Activity of the dApp definition account
     try:
         out["def_last_tx"] = last_tx(addr)
         hs, capped = count_since(addr, CAP_DEF)
@@ -149,7 +149,7 @@ def _audit(entry):
         out["def_error"] = str(e); hs, capped = set(), None
     out["def_tx_2026"] = len(hs)
     out["def_tx_2026_capped"] = capped
-    # Aktivitaet beanspruchter Komponenten
+    # Activity of the claimed components
     comps = [e for e in entities if e.startswith("component_")][:MAX_COMPONENTS]
     out["components_checked"] = len(comps)
     out["components_total"] = sum(1 for e in entities if e.startswith("component_"))
