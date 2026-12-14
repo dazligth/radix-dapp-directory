@@ -1,0 +1,43 @@
+[
+ {
+  "name": "Hookah",
+  "address": "account_rdx12xy82dkj5wa3e7qhej4jhlrn4serwdpfvqequn4mz59mcjewdtf7n3",
+  "category": "others",
+  "dAppCategory": "Utility",
+  "tags": [
+   "Tools"
+  ],
+  "md_name": "Hookah",
+  "md_description": "Hookah is a webhook service for Radix DLT that allows you to monitor and react to on-chain events",
+  "account_type": "dapp definition",
+  "icon_url": "https://app.hookah.ing/favicon.png",
+  "info_url": null,
+  "claimed_websites": [
+   "https://app.hookah.ing"
+  ],
+  "claimed_entities_n": 0,
+  "sites": [
+   {
+    "origin": "https://app.hookah.ing",
+    "status": 200,
+    "final_url": "https://app.hookah.ing",
+    "well_known_status": 200,
+    "well_known_lists_dapp": true
+   }
+  ],
+  "icon_status": 200,
+  "def_last_tx": "2026-12-14T12:23:50.634Z",
+  "def_tx_2026": 1,
+  "def_tx_2026_capped": false,
+  "components_checked": 0,
+  "components_total": 0,
+  "comp_errors": [],
+  "comp_last_tx": null,
+  "comp_tx_2026": 0,
+  "comp_tx_2026_capped": false,
+  "comp_active_2026": 0,
+  "owner_last_tx": "2026-12-14T12:23:50.634Z",
+  "owner_tx_2026": 1,
+  "owner_tx_2026_capped": false
+ }
+]
