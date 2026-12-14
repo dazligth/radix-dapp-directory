@@ -1,0 +1,1022 @@
+{
+ "pin": "v2026.12.14.1",
+ "created_at": "2026-12-14T22:03:59+00:00",
+ "ledger_state_version": 576944355,
+ "list_sha256": "0d9f6ba8ff8221fa66ac2546252da27dcf89ef52050734658e8938378371bf92",
+ "entries": [
+  {
+   "address": "account_rdx128y905cfjwhah5nm8mpx5jnlkshmlamfdd92qnqpy6pgk428qlqxcf",
+   "list_name": "Astrolescent",
+   "metadata": {
+    "tags": [
+     "bridge",
+     "defi",
+     "dex",
+     "aggregator",
+     "yield"
+    ],
+    "claimed_entities": [
+     "resource_rdx1t4tjx4g3qzd98nayqxm7qdpj0a0u8ns6a0jrchq49dyfevgh6u0gj3",
+     "resource_rdx1tkm0z9pkz0e59yf2258drzjwaq7axtcf2mupjz2ag9kwww4jvdfd6c",
+     "component_rdx1cpxvjgh5a0mewtzkx7j8gzpq0dh676gq5t4hh3svjm02xwakmxa6l7",
+     "component_rdx1cqg95d25q8sa26k6996yxl3qg95edwqn4a775nf3s2zxy6tt22s9xf",
+     "component_rdx1cz6ed6wksa2u4a3da5qfeg4tg453tczexulcf0z7vs885rkr6r6363",
+     "component_rdx1cp5ehwtu8na85xad3432yzm6cngn308xlp3xx50aul50jwq0y5hv9h",
+     "resource_rdx1n2kx064zfdgunv8z6xzdkllfzq5v4md2hq2qesw38647axzqfxue3p",
+     "component_rdx1czh2h036phygnwn36uzy067kgzlnxhhu4jxlk5a3e7gy2xvyrlx8ku",
+     "component_rdx1czqd0gkrhmfmechdmkjwktfp40s2tl64wt422gyszdvt6wee93pggm",
+     "component_rdx1crxqkcfe02y5ph0nlj2xy5sadtdrwjnkl43egtj3rw93fuungge5rs",
+     "component_rdx1czydjer76ltrzw9ymh9x34lrp57lmfz8ped2hp2h4wn6wzmtc4qvfy",
+     "component_rdx1cz8tzcyyj9zlactrq9nqcnnagg56fn84p4e73gvlzp2s6krde89k9y"
+    ],
+    "account_type": "dapp definition",
+    "icon_url": "https://astrolescent.com/assets/img/logo-square.png?v2",
+    "owner_keys": [
+     {
+      "hash_hex": "c857d30993afdbd27b3ec26a4a7fb42fbff7696b4aa04c0126828b5547",
+      "key_hash_type": "EddsaEd25519"
+     }
+    ],
+    "description": "Cross-chain bridge to Radix, swap assets from Ethereum, Bitcoin, Solana, SUI, and more.",
+    "owner_badge": "[51c857d30993afdbd27b3ec26a4a7fb42fbff7696b4aa04c0126828b5547]",
+    "name": "Astrolescent",
+    "claimed_websites": [
+     "https://astrolescent.com",
+     "https://astrl.trade",
+     "https://hyperscale-nft.astrl.trade",
+     "https://consultations.astrolescent.com"
+    ]
+   },
+   "icon_origin": {
+    "sha256": "ce426b652db7250df9fd4f3c36f44669f7dab73747e77d0da5457afa258f15be",
+    "content_type": "image/png",
+    "bytes": 380092
+   },
+   "icon_wallet": {
+    "sha256": "f5e9d6ebc59403ae379ec97977da07bdb2b7a556f82bef2c4a61db1931cf827d",
+    "content_type": "image/png",
+    "file": "icons/account_rdx128y905cfjwhah5nm8mpx5jnlkshmlamfdd92qnqpy6pgk428qlqxcf.png"
+   },
+   "sites": [
+    {
+     "origin": "https://astrolescent.com",
+     "radix_json_status": 200,
+     "radix_json_sha256": "a374c69993f403ea1ac3e531879b532863051f3b7a7896ffec6202e562ecf49d",
+     "verified": true
+    },
+    {
+     "origin": "https://astrl.trade",
+     "radix_json_status": 200,
+     "radix_json_sha256": "a374c69993f403ea1ac3e531879b532863051f3b7a7896ffec6202e562ecf49d",
+     "verified": true
+    },
+    {
+     "origin": "https://hyperscale-nft.astrl.trade",
+     "radix_json_status": 200,
+     "radix_json_sha256": "a374c69993f403ea1ac3e531879b532863051f3b7a7896ffec6202e562ecf49d",
+     "verified": true
+    },
+    {
+     "origin": "https://consultations.astrolescent.com",
+     "radix_json_status": null,
+     "verified": false
+    }
+   ]
+  },
+  {
+   "address": "account_rdx1297h89vgxt5wjvj9hf2w99rfepty2vg4fny6h7t3pxe5kencyml39p",
+   "list_name": "RadixScan",
+   "metadata": {
+    "tags": [
+     "Dashboard"
+    ],
+    "account_type": "dapp definition",
+    "icon_url": "https://dashboard.radixscan.io/RadixScan_wallet_icon.png",
+    "description": "RadixScan Dashboard",
+    "name": "RadixScan",
+    "claimed_websites": [
+     "https://dashboard.radixscan.io",
+     "https://console.radixscan.io",
+     "https://sandbox.radixscan.io",
+     "https://network.radixscan.io",
+     "https://sign.ai.radixscan.io"
+    ],
+    "owner_keys": [
+     {
+      "hash_hex": "7d73958832e8e93245ba54e29469c8564531154cc9abf97109b34b6678",
+      "key_hash_type": "EddsaEd25519"
+     }
+    ],
+    "owner_badge": "[517d73958832e8e93245ba54e29469c8564531154cc9abf97109b34b6678]"
+   },
+   "icon_origin": {
+    "sha256": "7b3ebca474a93f354e38429a23567f0231ba700f1b7b31df2778ee96217e0e19",
+    "content_type": "image/png",
+    "bytes": 90765
+   },
+   "icon_wallet": {
+    "sha256": "feaa42b5d7e9835341b2e3b5a15d18e869a3e94ef3487c4bd5781ee9de60ffc0",
+    "content_type": "image/png",
+    "file": "icons/account_rdx1297h89vgxt5wjvj9hf2w99rfepty2vg4fny6h7t3pxe5kencyml39p.png"
+   },
+   "sites": [
+    {
+     "origin": "https://dashboard.radixscan.io",
+     "radix_json_status": 200,
+     "radix_json_sha256": "ed14c58dea85970eac1638f526b2d0f61e54335f15a5d3077dd9477f8d93aa8c",
+     "verified": true
+    },
+    {
+     "origin": "https://console.radixscan.io",
+     "radix_json_status": 200,
+     "radix_json_sha256": "ed14c58dea85970eac1638f526b2d0f61e54335f15a5d3077dd9477f8d93aa8c",
+     "verified": true
+    },
+    {
+     "origin": "https://sandbox.radixscan.io",
+     "radix_json_status": 200,
+     "radix_json_sha256": "ed14c58dea85970eac1638f526b2d0f61e54335f15a5d3077dd9477f8d93aa8c",
+     "verified": true
+    },
+    {
+     "origin": "https://network.radixscan.io",
+     "radix_json_status": 404,
+     "verified": false
+    },
+    {
+     "origin": "https://sign.ai.radixscan.io",
+     "radix_json_status": 200,
+     "radix_json_sha256": "ed14c58dea85970eac1638f526b2d0f61e54335f15a5d3077dd9477f8d93aa8c",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "address": "account_rdx12x2ecj3kp4mhq9u34xrdh7njzyz0ewcz4szv0jw5jksxxssnjh7z6z",
+   "list_name": "Ociswap",
+   "metadata": {
+    "info_url": "https://ociswap.com",
+    "claimed_entities": [
+     "component_rdx1cz89w3ecvh9jvdd892vycs44rr042lteg75zgdydq9csn5d87snvdw",
+     "component_rdx1cz8daq5nwmtdju4hj5rxud0ta26wf90sdk5r4nj9fqjcde5eht8p0f",
+     "component_rdx1cpgmgrskahkxe4lnpp9s2f5ga0z8jkl7ne8gjmw3fc2224lxq505mr",
+     "component_rdx1cr8hdtxhz7k6se6pgyrqa66sdlc06kjchfzjcl6pl2er8ratyfyre8",
+     "component_rdx1crvtvnr02f5fl49jvap4rndlepfsgta455wcyteacr7dtfgzvqqw6n",
+     "component_rdx1crahf8qdh8fgm8mvzmq5w832h97q5099svufnqn26ue44fyezn7gnm",
+     "component_rdx1cz8p5lc8vmj96hdguy02hkfq4z5xyxf9k759dj8ym8exj8x8zgmw9p",
+     "component_rdx1cp2s04ker5ttzu94lkj4524fue24eyjy5pchxqsayjpn9x75vme7ym",
+     "component_rdx1czcwkeydhz2pjzar6lefw5v0gq8lurc92fdl3rhnfc4kpwvegzzhss",
+     "component_rdx1cq8gyatp73ukfw4n7acu2ph0yrm5wqcjeuj4qk7l39e7s0kc30upq0",
+     "component_rdx1cpv3gs7fjntcdvucxn7uqzqn4tdyx4z0gejkc0tztpj3hp58skmemg",
+     "component_rdx1czaf2m2ufjke2dfh36runh7fg3dvchcz42ca0kjgunnk3e4scx2lav",
+     "component_rdx1cz79xc57dpuhzd3wylnc88m3pyvfk7c5e03me2qv7x8wh9t6c3aw4g",
+     "component_rdx1crmhyn4m3u3pxpx74lafpz5yyjtlyupx8duqcct9f8gx0tqqqjvc4q",
+     "component_rdx1cpp299rjy4gyprveu7y5j8u993e9t74xeu33tf6kurlpslqg4vy7m5",
+     "component_rdx1cprldxyq52jjulyjjl2ympn4s408a2nrwve9t739x3pucg6kfr0xpn",
+     "component_rdx1czykap0neh96zhjr26a0jwce7wqa4w75tdu6aavqs92dtnztu4kuvw",
+     "component_rdx1crw3x8qef9kskk524cz9euhwpaqw7l22t4s6lcly6zxsdhzt9qy637",
+     "component_rdx1cq7tc2pgyzawwjp4qf7ddfeq36scmkghmgl7ww4zp9tqpjuc452mp7",
+     "component_rdx1cqjrwhfq8xtlmngz9f8w2z3xn59zd5r099xvszgthvkzj7gj3usx24",
+     "component_rdx1cp4xn8563xwuxuj5fzw2px4k4uc253ldzdww7aa8mhk7wy5fv70eh4",
+     "component_rdx1czl2fj59kcpr4s7qzgty742andd7entelldraq0ddk22tk3j83zhxf",
+     "component_rdx1cq8k0447m3wjjh68q6lncv92tlndawxvt4dh3dmu8eus5yef82tf7m",
+     "component_rdx1cz0lkcngczjyly7fcqsd5pgyw4ts92w0885t2de7xmgth5s5dn0f70",
+     "component_rdx1crvjuhghytwjpc24nrthqjqjgzxga8zm7zcn5l2hr74tswpz2quy40",
+     "component_rdx1crzwkqxx5vcuqqqedkmsgvw4hglrtyun8ksmj686yj327yy5a70f6h",
+     "component_rdx1czzc2kztr3cfuu6twpz43vth428jv9a79u0jw2vfresgfh5zpds08d",
+     "component_rdx1cpg6pcv6hnpzwgm3hfuv2pvtjt4jc7kx00snpfa8ll5ym0trks2fz3",
+     "component_rdx1cp05j865syfmv0uknk8hgg6anrs299cgau2x3w8lxnzqxgd63a6d5s",
+     "component_rdx1crvll3s2h8y8c6dju68wfqewy046hurz2gaqx80h2733dm63ac0zjn",
+     "component_rdx1crxpaeu6gal98djghcdysvgkv7a35zpwrazmue8pg2u8t534ngdw5a",
+     "component_rdx1crryp022aus6ny6fyqrxyhkqjvpplvt5dq0h6taz0mfwypdr84ka9w",
+     "component_rdx1cr3jmqxsnfrrwmcma3ns9jvyqeyv8tpk3s09syvgp2dqfjcfezwhh9",
+     "component_rdx1czqguhzk52n28tfenxlltfz9z26nx829ras55x0y3u643xjsvrw4re",
+     "component_rdx1czdnh3wfls52k8ennswnu5reuk2cfumzvwyqe27vsp0a3vkjhyl7v6",
+     "component_rdx1cz677mtwpgm8rce35jjfr23ld07ld6zwd8u6wxcfhu6u788g06vlpd",
+     "component_rdx1czs3qce9fzfhma0dg39657psm968m36emfn80cpsm94d8alru9wsn5",
+     "component_rdx1cpcd7jj698z85d2u3xk2kuk53jys0hlyprmyrxfeexw5pwqz4rhadh",
+     "component_rdx1cz3gcns9krar4l7gu6337q6wqd487ev79f06wnv0wwgvrrlajssttq",
+     "component_rdx1cz6vnsfalvg7c9h6g3xl7g7eevq8q7t4t824s5jyu5jcjzg9c8p0yz",
+     "component_rdx1cpzwe4knu0hauds5mjtnqpaw42g8n5wjs54yw9dlj7v7pjzlkfzlwj",
+     "component_rdx1crtmyyhpjjf2am00yu9j3v2l9xlkk5l92kst8fn2dq40gx46v4vtrn",
+     "component_rdx1cqnvndf6ftaq4qfndkqj4n5jxc53tt5zylzqk2z8udk6es6p586z6d",
+     "component_rdx1cqkjuc8u0e3ueyrgudh9fv4prc82304rr5spka39yd7pgexsaxftfw",
+     "component_rdx1cpn37emav4cmpvecfrgenpmqes7yyuzmzjx5xuhpky4u76hyqxnp2t",
+     "component_rdx1cz0w4ctwc8qkcvve56lw5zy33zhznd0jty4hh984cxpv46df5wyzv0",
+     "component_rdx1cz5zjm4exy2ejytfjv8s7934sw9l2h00rz8fqh02t3wr39gpnqxwan",
+     "component_rdx1cqw4d8cm293akftr8u6unh3xplsdp4fw0dv80runuft7kwc5ew62su",
+     "component_rdx1cr9pdvalnz7f5uuflazzvzdy56ve6x57u0k292fq3xrlwy83slavjj",
+     "component_rdx1cq4nqk0zpvvh23mcvkgpvaa4zzgrt2gkm5th0rregc6awwgsgnjjy8",
+     "component_rdx1cr927aeavysjpqgh4rdtqc3r5afync0gjt9lecudk7wp4udn4vqc62",
+     "component_rdx1cql8p2x2ycsyt768au8npkp0dw7mnsqv6gj4krc99mssmqhu5jcs9m",
+     "component_rdx1czyfcnn4lwg4cxmt3yz8uhsyqhk267lfjl6j9y4tudt9vmu6ng45nj",
+     "component_rdx1cpq3tdv9ry2nwezsnwu2ld80cjrurq2l2crke82358prvhkc303l78",
+     "component_rdx1cq09a4ct5rxetnmdg24zv8dd9zkep9pxwrun9u5g2fgg5xdwau73a0",
+     "component_rdx1cqgwsn2dxuf6x7m38yjv9nagpxht322a97ya4xjvlrgyasfvslfxvd",
+     "component_rdx1cpyj3sa49qsewev9tkzngcdzur7xydrwwkhxjx6xfp46ku6j557sdr",
+     "component_rdx1crl43znlwy3wpm92nj9rmzq8mnza9p4x89q9y2nytxqte5u040n9r9",
+     "component_rdx1cqnj68venlmexg8jfj9uu7pjugyxcswjwflsxvl8u55z5pmx9exr8q",
+     "component_rdx1cpenxqkhjzmyyydqxne8dyz87qdzvvrg9dp7vr92pqa7jmal2sjqpf",
+     "component_rdx1crytaxqxprdkcmslurwjyxstnkvftfxe3y0jee28auyltt7ydazqse",
+     "component_rdx1cp06dgpsmwjpmss3dlhx0qmx5pswl3ll7mzr0k0m638sgy0w4cnz9w",
+     "component_rdx1cq5xcl7tam9e0yx4zn2a8jun537zkpx9hnmj8vrhmxswcy0y7a8kjz",
+     "component_rdx1cq6jj50md7px03w0rkgjpa8m7gwjl2hlgg8hlcpje8rdw4qugm768z",
+     "component_rdx1cp97eh80p22n682c0acstus47u4f426yxsvp49lafkm634llg6gwqp",
+     "component_rdx1czppvghsup9nl87np78vvv9rym5uy9rxgndz66gfddy4enu54lhjjg",
+     "component_rdx1cr4e70hx4dhda0gqrnqyfem580wucw8zkn8j8v7z4g2vgnpsjz2m8r",
+     "component_rdx1cq79vcl22uhm87ls4pq573dwpnvkye7n4rrj0gk9u8d5trclhlmxyd",
+     "component_rdx1czlwv54x0v3pp6qyqkwetvc8qqqplm2kspankzqhky0q99xlttg58y",
+     "component_rdx1cr76q9t49y09t884vgz8x20p2huxkcd8a6kgyrw8jm22s83fxddr0q",
+     "component_rdx1cqjemddtdssdm3agdfauw9p9tpa429hqkrdd6pv6cjhe3z3pcrlrtq",
+     "component_rdx1czs6t5vhqqldzmdlal7v02n4lkc0f2em4a8gm03k577hgwdzey8a52",
+     "component_rdx1cqwew5pz3rl9s38xuy3275xu4jjeeacf5lqxxjnqyqmfyaafm64rs9",
+     "component_rdx1crr280m6rynws60knx2aff2k0da57uf6xv9lhawrh3wvpvlpmvv073",
+     "component_rdx1cpz6qkcxpz2qxuvakjmy3znuxg7fgpuwjp07wt53u6x92kl60zc9m4",
+     "component_rdx1cph3cdlwf7qaw7d8hxtmsm0rmenrr62y2jlm7um703rxglpkwjw4ez",
+     "component_rdx1cq0j62665ssm939antjpn8ku63fkduu9ywjx2l2fvnqlvuxzquq3jz",
+     "component_rdx1cqfdpnmpkvaawcd0x9ht9ew77cfswmtzrmprxesrt8eq0mwcclgtpg",
+     "component_rdx1crf2rrjy77rhmyw00fwx3ysk82muahvmcl8yelakflv3d9fnv8042z",
+     "component_rdx1cqc78qge3nnpdzs3gfvvj94z98lcucwthfugkwctpnwfsw0sxclxtx",
+     "component_rdx1cqeh9ss4j09h5c9v69ey8rznualrrecdyq5uuznzmezq3lxd3n6ss7",
+     "component_rdx1crqhvtw259nkrvkxtl73jcn2yd47w2s054tdccejfh3ys3lwssdpsc",
+     "component_rdx1cq2dtqec0evjsyunkymy7lcwx0c2z5cujc84fj7mprat54cl7wqjdj",
+     "component_rdx1cqsvhht4asmw68jchw4axxg893nys3wp7mdktwrjq78nlqvykwqeyz",
+     "component_rdx1cp872x6luq3zwmg4xc9hmwuz6v3kg5yyhc3cgq0x746trke3j8kekj",
+     "component_rdx1cz54cw50ms4n4fxnzr99xa34uh7kadc3367yppagdgj75tgxu4240g",
+     "component_rdx1cqhwjcrdz79e9tz2ktm72m0sjznjuyx3r9enx7vd89snku8g7e5za0",
+     "component_rdx1cq7l5n6mlueynrgeu8y07nj67g9jhzamgxepx6ktz4recqg6w9sz9y",
+     "component_rdx1crhu70eqgvm2lkakaqk7gmjzjn93l27wv5pye300p5uzels6sexla9",
+     "component_rdx1czw9345lu80e49q72cqx5vlr2jmrclhsjhr6trd5cw9m7j905rffp3",
+     "component_rdx1cq8gnwdn8lhzqpu9hv3qhexkfn9uewclunhdrumkeqt62mcz9l9hkj",
+     "component_rdx1cz6p8f98azw2q0dgu2mkdwravgc9w2mpx44zdy7d5ps9a7yxduhe8z",
+     "component_rdx1cqf7669c3tcfeneey4dalylqwf88t6xdxx0huqaewl2v2cnsnmc0wu",
+     "component_rdx1cqxrgpdhh4m4mx5sqlg8nmhjun5wxvve0kvkpx2kh5q4rht8c8gnm4",
+     "component_rdx1cz40jau2dj6w6te2k0zj3dmtcejshx7wrmj94cf5p0k7ng5wwtpctr",
+     "component_rdx1cqdn5l752zlml4t46hapg0fvj4myqph7s7syeaqey37a8tyynsdazs",
+     "component_rdx1cpd6pxvzfz7f9zusf3lh32pyps4p63gqyy0t6088x2mrc37me3ugqz",
+     "component_rdx1cq76gg42k73e9y7fcpy2q6d83nr703fa3xztc7lz5dnw38xkp2l5pt",
+     "component_rdx1cp6f8fngmclc38ulrv9e8phsglv8vzfeygn76xq4h7qtnqe7jamu2p",
+     "resource_rdx1t52pvtk5wfhltchwh3rkzls2x0r98fw9cjhpyrf3vsykhkuwrf7jg8"
+    ],
+    "account_type": "dapp definition",
+    "icon_url": "https://ociswap.com/icons/oci.png",
+    "description": "Ociswap is the Front Page of Radix",
+    "name": "Ociswap",
+    "claimed_websites": [
+     "https://ociswap.com"
+    ],
+    "owner_keys": [
+     {
+      "hash_hex": "959c4a360d77701791a986dbfa721104fcbb02ac04c7c9d495a0634213",
+      "key_hash_type": "EddsaEd25519"
+     }
+    ],
+    "owner_badge": "[51959c4a360d77701791a986dbfa721104fcbb02ac04c7c9d495a0634213]"
+   },
+   "icon_origin": {
+    "sha256": "e9a41366fa646501588c74cea309747d5552e00515b7a963be005ca1466081c9",
+    "content_type": "image/png",
+    "bytes": 303180
+   },
+   "icon_wallet": {
+    "sha256": "9db5067430988c8f548923d5ff5a194a68c30cdf9934acf4d9fefa578acf8751",
+    "content_type": "image/png",
+    "file": "icons/account_rdx12x2ecj3kp4mhq9u34xrdh7njzyz0ewcz4szv0jw5jksxxssnjh7z6z.png"
+   },
+   "sites": [
+    {
+     "origin": "https://ociswap.com",
+     "radix_json_status": 200,
+     "radix_json_sha256": "72f41490be5c46f2a73b6872586912d363cdbcf69a30b3fd1ffdd83bf895c918",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "address": "account_rdx12x2a5dft0gszufcce98ersqvsd8qr5kzku968jd50n8w4qyl9awecr",
+   "list_name": "Defiplaza",
+   "metadata": {
+    "account_locker": "locker_rdx1dq9zfhvphxvvjjy9qczzcxtzqj44z793v43lchfj5jde5r7wgmvmrk",
+    "claimed_entities": [
+     "component_rdx1cqy7sq3mxj2whhlqlryy05hzs96m0ajnv23e7j7vanmdwwlccnmz68",
+     "component_rdx1cze7e7437y9pmntk94w72eyanngw522j8yf07aa27frn63m9ezkfeu",
+     "resource_rdx1t5ywq4c6nd2lxkemkv4uzt8v7x7smjcguzq5sgafwtasa6luq7fclq",
+     "component_rdx1cq34ta4ssvtyxm3vf0l4eleunt7uz9ha5wyzrc965xqafdueadpy4x",
+     "component_rdx1cputx5thrnh29mup6ajz0x7v90g4dznvxwzwzvd9ngg8tuqvqlxmlh",
+     "component_rdx1cqd2e622yqn8nh4v4ul2hyrluu3py9vlyz7vhzdjjzs95refpdem7w",
+     "component_rdx1cp6kn9ayzhezp4t0wj89g2vvckfm2jxs7zpxmyxygppccyj54p6pnf",
+     "component_rdx1cqdj07epvhfynfe6qkxcgwu48n9ax0rs36ek2gphry443zd2chq6n5",
+     "component_rdx1cr29mvzcp4lfry8ek27sgksphcppx6zhm98smmzm4v32n6rg5w8gyz",
+     "package_rdx1p4lnurhaffzjeg3gu0k27g06ngkvxvyuksczmk9k6gqvztfpks8r7l",
+     "component_rdx1cq5wegwycnmyhl526k22j8kgvm2g77twq5tdl3unfalkeyjxp0h90u",
+     "locker_rdx1dq9zfhvphxvvjjy9qczzcxtzqj44z793v43lchfj5jde5r7wgmvmrk",
+     "component_rdx1crutmc0686uptxcckldmszxmkv5fgc5w2ex8h88r9hpqsa6xz9szgw"
+    ],
+    "account_type": "dapp definition",
+    "icon_url": "https://radix.defiplaza.net/assets/img/babylon/defiplaza-icon.png",
+    "description": "A DEX specifically designed to reduce the risk of Impermanent Loss and help make providing liquidity sustainably profitable.",
+    "name": "DefiPlaza",
+    "claimed_websites": [
+     "https://radix.defiplaza.net",
+     "https://admin.defiplaza.net",
+     "https://defiplaza.net"
+    ],
+    "owner_keys": [
+     {
+      "hash_hex": "95da352b7a202e2718c94f91c00c834e01d2c2b70ba3c9b47cceea809f",
+      "key_hash_type": "EddsaEd25519"
+     }
+    ],
+    "owner_badge": "[5195da352b7a202e2718c94f91c00c834e01d2c2b70ba3c9b47cceea809f]"
+   },
+   "icon_origin": {
+    "sha256": "16279948ebe73a8c4cba9307479cedb1745d71c7325f70a943370ba1bf8c8bf8",
+    "content_type": "image/png",
+    "bytes": 262336
+   },
+   "icon_wallet": {
+    "sha256": "c82b3fb3e31df4b818184a73fb82e22732154a9ef61afbfe0a90b59490a7d42d",
+    "content_type": "image/png",
+    "file": "icons/account_rdx12x2a5dft0gszufcce98ersqvsd8qr5kzku968jd50n8w4qyl9awecr.png"
+   },
+   "sites": [
+    {
+     "origin": "https://radix.defiplaza.net",
+     "radix_json_status": 200,
+     "radix_json_sha256": "de3970cac02d46c40b55c8e2d705b770b05cc4bfe34448d54443a0b56debfb26",
+     "verified": true
+    },
+    {
+     "origin": "https://admin.defiplaza.net",
+     "radix_json_status": 200,
+     "radix_json_sha256": "de3970cac02d46c40b55c8e2d705b770b05cc4bfe34448d54443a0b56debfb26",
+     "verified": true
+    },
+    {
+     "origin": "https://defiplaza.net",
+     "radix_json_status": 200,
+     "radix_json_sha256": "de3970cac02d46c40b55c8e2d705b770b05cc4bfe34448d54443a0b56debfb26",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "address": "account_rdx1280jw5unz0w3ktmrfpenym6fjxfs7gqedf2rsyqnsgc888ue66ktwl",
+   "list_name": "rlyfun",
+   "metadata": {
+    "account_locker": "locker_rdx1dr2naunvejuzxwvyxex9w20uhlwtgkt675py5aekssh4wa2r7l9zx5",
+    "claimed_entities": [
+     "component_rdx1cp8xy0e403zyenaq5j2h3pkyv65gpk40rg643qrjrfjnjwczq77sm4",
+     "component_rdx1cz78ld4409v7l8nawmeqr6wj4f5nvmpzdaulwpdqg3hps56mmgzzmy",
+     "locker_rdx1dr2naunvejuzxwvyxex9w20uhlwtgkt675py5aekssh4wa2r7l9zx5"
+    ],
+    "account_type": "dapp definition",
+    "icon_url": "https://rly.fun/rlyfunComponent.png",
+    "description": "rlyfun coin launches on Radix",
+    "name": "rlyfun",
+    "claimed_websites": [
+     "https://stillearly.today",
+     "https://stoked.rly.fun",
+     "https://rly.fun"
+    ],
+    "owner_keys": [
+     {
+      "hash_hex": "df27539313dd1b2f634873326f4991930f20196a543810138230739f99",
+      "key_hash_type": "EddsaEd25519"
+     }
+    ],
+    "owner_badge": "[51df27539313dd1b2f634873326f4991930f20196a543810138230739f99]"
+   },
+   "icon_origin": {
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>"
+   },
+   "icon_wallet": {
+    "error": "HTTPError: HTTP Error 500: Internal Server Error"
+   },
+   "sites": [
+    {
+     "origin": "https://stillearly.today",
+     "radix_json_status": 404,
+     "verified": false
+    },
+    {
+     "origin": "https://stoked.rly.fun",
+     "radix_json_status": null,
+     "verified": false
+    },
+    {
+     "origin": "https://rly.fun",
+     "radix_json_status": null,
+     "verified": false
+    }
+   ]
+  },
+  {
+   "address": "account_rdx16x5l69u3cpuy59g8n0g7xpv3u3dfmxcgvj8t7y2ukvkjn8pjz2v492",
+   "list_name": "Shardspace",
+   "metadata": {
+    "account_locker": "locker_rdx1dzuql3cpyvvkk6f9mh8c2xs9vnyx443rtd6k8qxu4mpk90wn0ermhe",
+    "tags": [
+     "ShardSpace",
+     "Stake",
+     "Swap",
+     "Send",
+     "Lend",
+     "Airdrop Creator",
+     "Token Creator"
+    ],
+    "claimed_entities": [
+     "package_rdx1phx23dkyt7qfguf3ecfw0myp9qp9y6d7eru0a6pn8g5k3yrq7hg440",
+     "component_rdx1cqxskskqtkyxq74yyjtyk8a3e6sgp0lxh3dm3gmx5fmdhkw9qd28jm",
+     "locker_rdx1dpkh7lwqm7h8qnr5ha04rjl5c5waam3mrxfsht7n30mpk337jqh76r",
+     "component_rdx1cpxx3fgmefycqxrxywj7wp5xhp7mfxwaqnwe4s78hd7ll032g7wuap",
+     "package_rdx1pkesc8zl8vgefpvk7vl8mp0pfxttgwg3ejft5nlyhwwz5xgq5tume6",
+     "package_rdx1phr4lfkkly22eghrhh5tsfn8vgqtfr5ftrww80fl643cfq4jffmhyr",
+     "component_rdx1crx3hch3v8tq8jwealrhpeyrlg0kk8n73mwmwujwj4ukh2ax8h97n5",
+     "component_rdx1cqtyegwp9ekkqa8s0269yjt9w37jjydcd0ly3t4aq0h8ltwehukptn",
+     "package_rdx1p4wc4qvqtyfj9eja7kzggpcly4s24nsjnmghc7squevsvggeh6zny9",
+     "component_rdx1cqwpyv9kr2jgy6gc33vk88kt9yp50e2qkn3lg8y3gzhgfcx2szj6tf",
+     "package_rdx1p5cjdmr6tkfsqkpqshdalj5gmva28028vcvm3pkl2d7sal76pyvsje",
+     "component_rdx1cqecepkwav0x4we2660j6vg7waptgunrznjuwnam8yl76fqrmg56wh",
+     "package_rdx1phhzj49euzaeqdpamz2f6hwwshxatq4tmhaaysq458y9zsrzemmpmd",
+     "locker_rdx1dzuql3cpyvvkk6f9mh8c2xs9vnyx443rtd6k8qxu4mpk90wn0ermhe"
+    ],
+    "account_type": "dapp definition",
+    "icon_url": "https://launch.shardspace.app/img/shardspace-logo.png",
+    "description": "ShardSpace, bringing the power of the Radix Wallet to the desktop",
+    "name": "ShardSpace",
+    "claimed_websites": [
+     "https://launch.shardspace.app",
+     "https://test-landing.shardspace.app",
+     "https://shardspace.app"
+    ],
+    "owner_keys": [
+     {
+      "hash_hex": "a9fd1791c0784a15079bd1e30591e45a9d9b08648ebf115cb32d299c32",
+      "key_hash_type": "EcdsaSecp256k1"
+     }
+    ],
+    "owner_badge": "[d1a9fd1791c0784a15079bd1e30591e45a9d9b08648ebf115cb32d299c32]"
+   },
+   "icon_origin": {
+    "sha256": "cea36b88044049f6a0e8dd7a354c778d17d262e0fae7b99f59b3186a69d227f5",
+    "content_type": "image/png",
+    "bytes": 4039
+   },
+   "icon_wallet": {
+    "sha256": "cea36b88044049f6a0e8dd7a354c778d17d262e0fae7b99f59b3186a69d227f5",
+    "content_type": "image/png",
+    "file": "icons/account_rdx16x5l69u3cpuy59g8n0g7xpv3u3dfmxcgvj8t7y2ukvkjn8pjz2v492.png"
+   },
+   "sites": [
+    {
+     "origin": "https://launch.shardspace.app",
+     "radix_json_status": 200,
+     "radix_json_sha256": "d4bb9fa43f5e37fd0d55ca7d7e1e3579717c3bb1a6073f8c1388bf757fc350d5",
+     "verified": true
+    },
+    {
+     "origin": "https://test-landing.shardspace.app",
+     "radix_json_status": 502,
+     "verified": false
+    },
+    {
+     "origin": "https://shardspace.app",
+     "radix_json_status": 200,
+     "radix_json_sha256": "d4bb9fa43f5e37fd0d55ca7d7e1e3579717c3bb1a6073f8c1388bf757fc350d5",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "address": "account_rdx1283533slsjtx5r5efdj8c9864vsrg3p3vrw9cr25qyq8f0adlvvuc7",
+   "list_name": "Genkipool Radix Community",
+   "metadata": {
+    "tags": [
+     "radix-dlt",
+     "community"
+    ],
+    "account_type": "dapp definition",
+    "icon_url": "https://radix-community.genkipool.com/icon.svg?icon.0t15t5fb3kn9n.svg",
+    "owner_keys": [
+     {
+      "hash_hex": "e348c61f84966a0e994b647c14faab2034443160dc5c0d54010074bfad",
+      "key_hash_type": "EddsaEd25519"
+     }
+    ],
+    "description": "A community driven portal for the Radix DLT ecosystem.",
+    "owner_badge": "[51e348c61f84966a0e994b647c14faab2034443160dc5c0d54010074bfad]",
+    "name": "Radix Community Genkipool",
+    "claimed_websites": [
+     "https://radix-community.genkipool.com"
+    ]
+   },
+   "icon_origin": {
+    "sha256": "5d79072ca1a306e0597da5c7d85875fd24b64f422dfe68b03946c55c3afb9b85",
+    "content_type": "image/svg+xml",
+    "bytes": 692
+   },
+   "icon_wallet": {
+    "sha256": "74071ac225e5c79c1ce72fdfef460aa71878c18cad9ebb5dcb287be026eac4b3",
+    "content_type": "image/png",
+    "file": "icons/account_rdx1283533slsjtx5r5efdj8c9864vsrg3p3vrw9cr25qyq8f0adlvvuc7.png"
+   },
+   "sites": [
+    {
+     "origin": "https://radix-community.genkipool.com",
+     "radix_json_status": 200,
+     "radix_json_sha256": "04418e33afb4f5d5e1358c504be1afe1cd5bcd0207524bb61f6152069eeedf4b",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "address": "account_rdx12840cvuphs90sfzapuuxsu45qx5nalv9p5m43u6nsu4nwwtlvk7r9t",
+   "list_name": "RadXplorer",
+   "metadata": {
+    "tags": [
+     "explorer dApp data"
+    ],
+    "account_type": "dapp definition",
+    "icon_url": "https://pbs.twimg.com/profile_images/1849173647967055872/lfOSW877_400x400.jpg",
+    "description": "Advanced Explorer for the Radix network.",
+    "name": "RadXplorer",
+    "claimed_websites": [
+     "https://www.radxplorer.com"
+    ],
+    "owner_keys": [
+     {
+      "hash_hex": "eafc3381bc0af8245d0f386872b401a93efd850d3758f353872b37397f",
+      "key_hash_type": "EddsaEd25519"
+     }
+    ],
+    "owner_badge": "[51eafc3381bc0af8245d0f386872b401a93efd850d3758f353872b37397f]"
+   },
+   "icon_origin": {
+    "sha256": "6181bccb95e7dc76db83ad3add5502b83c2ce59876b2a8d0e2810d236a10a059",
+    "content_type": "image/jpeg",
+    "bytes": 10978
+   },
+   "icon_wallet": {
+    "sha256": "148f6b377b138ff317336c266fda77838b71ca9444b5105f527baf981387c494",
+    "content_type": "image/jpeg",
+    "file": "icons/account_rdx12840cvuphs90sfzapuuxsu45qx5nalv9p5m43u6nsu4nwwtlvk7r9t.jpg"
+   },
+   "sites": [
+    {
+     "origin": "https://www.radxplorer.com",
+     "radix_json_status": 200,
+     "radix_json_sha256": "7e03802287f9a3f83775d53de409f644b7bdccf72d7096efa6d153669b335837",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "address": "account_rdx16yfhd6hf6ffcutzxmrxvqzh4ag9fs2j0x00skz5wtkpv6mkmt4f68n",
+   "list_name": "Atomix",
+   "metadata": {
+    "claimed_entities": [
+     "package_rdx1ph374588h3degzldph68yzd0l7hfum59exe5eah7vy7arq9tfw9dl4",
+     "component_rdx1cq94mg7jakn9w5lnaeajvhsavj7nrqntnsype98sg6w2sqy9050mvz"
+    ],
+    "tags": [
+     "atomix",
+     "sub-intents"
+    ],
+    "account_type": "dapp definition",
+    "icon_url": "https://atomix.trade/logo/atomix-wallet-logo.png",
+    "description": "Trade Any Asset, With Anyone, At Anytime",
+    "name": "Atomix",
+    "claimed_websites": [
+     "https://atomix.trade"
+    ],
+    "owner_keys": [
+     {
+      "hash_hex": "1376eae9d2538e2c46d8ccc00af5ea0a982a4f33df0b0a8e5d82cd6edb",
+      "key_hash_type": "EcdsaSecp256k1"
+     }
+    ],
+    "owner_badge": "[d11376eae9d2538e2c46d8ccc00af5ea0a982a4f33df0b0a8e5d82cd6edb]"
+   },
+   "icon_origin": {
+    "sha256": "5fa307a6b963200d074e38ce4b36290d6afc190d30eda67ffcee3e186c239fb3",
+    "content_type": "image/png",
+    "bytes": 33764
+   },
+   "icon_wallet": {
+    "sha256": "c6137bc4a9ff89106d402f09d7fe0a2ddd9dd072cf298afc7b84eec03aaa0d63",
+    "content_type": "image/png",
+    "file": "icons/account_rdx16yfhd6hf6ffcutzxmrxvqzh4ag9fs2j0x00skz5wtkpv6mkmt4f68n.png"
+   },
+   "sites": [
+    {
+     "origin": "https://atomix.trade",
+     "radix_json_status": 200,
+     "radix_json_sha256": "b8f90ddf98927172dd26863976b73ad3988e7a68fc50e94ea36ccd10cea40c95",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "address": "account_rdx16xd7w0akufpgac3ypaqt8cmera577ycvs0p25puzkm2vh5zjzf99af",
+   "list_name": "Bullring",
+   "metadata": {
+    "claimed_entities": [
+     "component_rdx1cqwqdtcv3pakggnyzguzweuc9drytqe3snkrse87h8jckjcz6gfdht",
+     "component_rdx1cp73vnvv8kxjw3gstherm3zd9pusmd726lams6f36qu6r438qypsqg"
+    ],
+    "tags": [
+     "Bullring",
+     "Auction",
+     "Sub-Intents"
+    ],
+    "account_type": "dapp definition",
+    "icon_url": "https://bullring.auction/icons/bullring-logo.png",
+    "description": "Bullring - Enter the ultimate Web3 auction arena on Radix",
+    "name": "Bullring",
+    "claimed_websites": [
+     "https://bullring.auction"
+    ],
+    "owner_keys": [
+     {
+      "hash_hex": "9be73fb6e2428ee2240f40b3e3791f69ef130c83c2aa0782b6d4cbd052",
+      "key_hash_type": "EcdsaSecp256k1"
+     }
+    ],
+    "owner_badge": "[d19be73fb6e2428ee2240f40b3e3791f69ef130c83c2aa0782b6d4cbd052]"
+   },
+   "icon_origin": {
+    "sha256": "e4a73535dbd182323796baf41e7d06571f281037b48b32f5d20ce8adecc91e70",
+    "content_type": "image/png",
+    "bytes": 247597
+   },
+   "icon_wallet": {
+    "sha256": "315c1d3729b549b881d10f5581465cc5cc9b78615e30bfa9db4f8a41f31496e3",
+    "content_type": "image/png",
+    "file": "icons/account_rdx16xd7w0akufpgac3ypaqt8cmera577ycvs0p25puzkm2vh5zjzf99af.png"
+   },
+   "sites": [
+    {
+     "origin": "https://bullring.auction",
+     "radix_json_status": 200,
+     "radix_json_sha256": "0c29bf6587a6d4b7ad50a5a2af3a74191fd59e39e579011184b23eecc0a07c33",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "address": "account_rdx12xkthp8p9k4v3ew0hg8d7v3afr3w3a5wllx29u98nsgz3jwt08u2y6",
+   "list_name": "WOWO",
+   "metadata": {
+    "tags": [
+     "wowo",
+     "wonderwoman"
+    ],
+    "account_type": "dapp definition",
+    "icon_url": "https://wowoproject.com/wonderwoman.jpg",
+    "description": "In the crypto realms where tokens collide, Amongst the guardians of the Radix tide, There stands a figure, both bold and grand, WOWO, with the community's heart in her hand.",
+    "name": "WOWO",
+    "claimed_websites": [
+     "https://wowoproject.com"
+    ],
+    "owner_keys": [
+     {
+      "hash_hex": "acbb84e12daac8e5cfba0edf323d48e2e8f68effcca2f0a79c1028c9cb",
+      "key_hash_type": "EddsaEd25519"
+     }
+    ],
+    "owner_badge": "[51acbb84e12daac8e5cfba0edf323d48e2e8f68effcca2f0a79c1028c9cb]"
+   },
+   "icon_origin": {
+    "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1000)>"
+   },
+   "icon_wallet": {
+    "error": "HTTPError: HTTP Error 500: Internal Server Error"
+   },
+   "sites": [
+    {
+     "origin": "https://wowoproject.com",
+     "radix_json_status": null,
+     "verified": false
+    }
+   ]
+  },
+  {
+   "address": "account_rdx12xy82dkj5wa3e7qhej4jhlrn4serwdpfvqequn4mz59mcjewdtf7n3",
+   "list_name": "Hookah",
+   "metadata": {
+    "account_type": "dapp definition",
+    "icon_url": "https://app.hookah.ing/favicon.png",
+    "owner_keys": [
+     {
+      "hash_hex": "887536d2a3bb1cf817ccab2bfc73ac3237342960320e4ebb150bbc4b2e",
+      "key_hash_type": "EddsaEd25519"
+     }
+    ],
+    "description": "Hookah is a webhook service for Radix DLT that allows you to monitor and react to on-chain events",
+    "owner_badge": "[51887536d2a3bb1cf817ccab2bfc73ac3237342960320e4ebb150bbc4b2e]",
+    "name": "Hookah",
+    "claimed_websites": [
+     "https://app.hookah.ing"
+    ]
+   },
+   "icon_origin": {
+    "sha256": "5d3152176d9de998fe139019e1ee876c6e45847b39a20a1c12e3c901aa8eea46",
+    "content_type": "image/png",
+    "bytes": 865
+   },
+   "icon_wallet": {
+    "sha256": "5d3152176d9de998fe139019e1ee876c6e45847b39a20a1c12e3c901aa8eea46",
+    "content_type": "image/png",
+    "file": "icons/account_rdx12xy82dkj5wa3e7qhej4jhlrn4serwdpfvqequn4mz59mcjewdtf7n3.png"
+   },
+   "sites": [
+    {
+     "origin": "https://app.hookah.ing",
+     "radix_json_status": 200,
+     "radix_json_sha256": "f45aa8e44e3f279dbac24ea5f9e238cd27b747c0e525895641c30bc581a562b8",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "address": "account_rdx12xtayjlrzs0d9rga27w48256d98ycgrpde6yrqpmavmyrr0e4svsqy",
+   "list_name": "RadLock",
+   "metadata": {
+    "tags": [
+     "locking",
+     "vesting"
+    ],
+    "claimed_entities": [
+     "component_rdx1cptszkemad39h6avf03tz06new2ve80dfyr66ve9yyzdxvtt3j5kgs",
+     "component_rdx1crn49lcmzyuqpz4lgx8fulegk4pdzjz89lhegs4g5attrgxqjp4amc",
+     "component_rdx1cp7vsz98w06urq3n00rf9xz9jrlppyk0sukqrm4kvqvkjwucne6puh",
+     "resource_rdx1thy5r0vgfk7gckjcsrld9jlmasd95mvckyffwkwdpplx0av582as3t",
+     "resource_rdx1t5rrujkldrzhrl4pu3ftt8hltdft8lrxcwqqv90nyu5exnhwu6k28m",
+     "resource_rdx1th5shllnhx33m5jkcqxsrgztp72yuxpg54cyxj2vcj3lpdup7f33ff",
+     "resource_rdx1nf2ddsqmp9n0y4kl8lgege709hxkemahpktdtzkcnay7l76upssq9f",
+     "resource_rdx1nfkacdapa9j2wr6jj874f0x07shygxheaj5hew7a5c8348fth6e6vx",
+     "resource_rdx1nfkwleqccre92w8rwy235ahkv8yvlrkhjhwjndnry20qf5ht4xt6hg",
+     "resource_rdx1ng3hxz66dklc8n7snhdfr8kzkdhgepss7w4qpnqe8mpuv8mq0hxhey",
+     "component_rdx1cpx0usdwxrjt6cxf5lmfkut9x430p6r3smauh3jfcll5axrs2hp59j"
+    ],
+    "account_type": "dapp definition",
+    "icon_url": "https://radlock.io/assets/radlock_icon.png",
+    "description": "Build projects & trust in DeFi. Safety and transparency tools for DeFi.",
+    "name": "RadLock",
+    "claimed_websites": [
+     "https://radlock.io",
+     "https://alpha.radlock.io",
+     "https://app.radlock.io"
+    ],
+    "owner_keys": [
+     {
+      "hash_hex": "97d24be3141ed28d1d579d53aa9a694e4c20616e7441803beb36418df9",
+      "key_hash_type": "EddsaEd25519"
+     }
+    ],
+    "owner_badge": "[5197d24be3141ed28d1d579d53aa9a694e4c20616e7441803beb36418df9]"
+   },
+   "icon_origin": {
+    "sha256": "b9db14e98d699fd9d1293592b58b5e3d343215d53b3a9e778541886ba1176407",
+    "content_type": "image/png",
+    "bytes": 29335
+   },
+   "icon_wallet": {
+    "sha256": "89f9b555edc950a4c4f52ac72e35414aeeff3b90c0622eb7071f51dd16edaa0e",
+    "content_type": "image/png",
+    "file": "icons/account_rdx12xtayjlrzs0d9rga27w48256d98ycgrpde6yrqpmavmyrr0e4svsqy.png"
+   },
+   "sites": [
+    {
+     "origin": "https://radlock.io",
+     "radix_json_status": 404,
+     "verified": false
+    },
+    {
+     "origin": "https://alpha.radlock.io",
+     "radix_json_status": null,
+     "verified": false
+    },
+    {
+     "origin": "https://app.radlock.io",
+     "radix_json_status": 200,
+     "radix_json_sha256": "d7a1bd08e4bd7a96e1a35e72212053908bbeebd6810cd30fe3547efe3eb63156",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "address": "account_rdx128m799c5dketq0v07kqukamuxy6zfca0vqttyjj5av6gcdhlkwpy2r",
+   "list_name": "Delphibets",
+   "metadata": {
+    "XUSDC_ADDRESS": "resource_rdx1thxj9m87sn5cc9ehgp9qxp6vzeqxtce90xm5cp33373tclyp4et4gv",
+    "MORPHER_NON_CRYPTO": "0.1",
+    "VALID_POOL_BET_PACKAGES": "[package_rdx1phsm3l54c8q4l4emrp9zq0686gdq3wlcpv38mgwy53drjkhpc8p2cf,package_rdx1p5gfzc07g8nyyvrr06qdatauqxjhsc360lplcyr88xapx5m84a7h27,package_rdx1pky38cw08ec5n4h4w9fue6swufhwgquvtz4r8esus4nrwl35qfc4mp]",
+    "VALID_P2P_BET_PACKAGES": "[package_rdx1phream8s6km9r69xq56d5p70tj7kymmg9gpwh4njcyjxduku5al8he, package_rdx1pkw0tkmwgms8fgnfr0v8vlya3fpl68dk360k0xn4qestfw0s7u7mwd,package_rdx1p5j7gyjg82yxrdjyd8feqhxuh657h6uq4z9465tdzplensmgaxxvy8]",
+    "VALID_OCI_POOL_PACKAGES": "[package_rdx1pkl8tdw43xqx64etxwdf8rjtvptqurq4c3fky0kaj6vwa0zrkfmcmc]",
+    "POOL_BET_LOCK_AMOUNTS": "0,20000,40000,60000",
+    "MINIMAL_CREATOR_AMOUNT_P2P": "100",
+    "STANDARD_PROTOCOL_FEE": "15",
+    "GENERAL_BET_DATA": "BET_CURRENCIES;[resource_rdx1tk2ekrvckgptrtls6zp0uautg8t34nzl3h93vagt66k49vh757w5px,resource_rdx1thxj9m87sn5cc9ehgp9qxp6vzeqxtce90xm5cp33373tclyp4et4gv,resource_rdx1tknxxxxxxxxxradxrdxxxxxxxxx009923554798xxxxxxxxxradxrd];DELPHIBADGES;[resource_rdx1n2huwgvyyy6neu5q7amuy0wuxg7fkvhxgvrxrhzctvacuvtlk4n8qd];FEE_COMPONENTS;[component_rdx1crdk98m6pwvkr4fuzv95tgr3l2d8udq2ra2lznlapyxa455q7crulw];ORACLE_ADAPTERS;[component_rdx1cr44wsk7mjug9aqfztu9hklpksyjaghrm7szwzx9xfwmsm68neslf0,component_rdx1cr5z6kfgs80v9gqx09f52s0hjq7leqwvdqush6chsuyulc9mdwwxqa,component_rdx1cpguf83nywdgxwcr3z8hh2dc936msnpfzfznkjqtw0305wyd7lgrme,component_rdx1czl8yaq9gk325dr54j9lgm82jvekjj2jjlwrffw7dpjwcum7kuz3r4,component_rdx1cz3ssleepad2a48cej2xn2lu2fpc87hfecrpkgs04aau0ctuml6pc6];MIN_P2P_VOLUME;[100];BET_ID_PROVIDERS;[component_rdx1cp43u8anhyszutfyf2xqg7ckdd33md4r6uwuv7fl6p2vjamtmd70ht]",
+    "DPH_ADDRESS": "resource_rdx1tk2ekrvckgptrtls6zp0uautg8t34nzl3h93vagt66k49vh757w5px",
+    "ORACLES": "component_rdx1cp6f2uht3mz0p6j6w3ury6zdczf24lvv2c3s63esejs8vyny0wcmjq",
+    "KEEPER_REWARDS": "[P2P;[OCI,0.03-0.1,MORPHER,0.03-0.1];POOL;[OCI,0.03-0.03,MORPHER,0.03-0.03]]",
+    "claimed_entities": [
+     "component_rdx1crdk98m6pwvkr4fuzv95tgr3l2d8udq2ra2lznlapyxa455q7crulw",
+     "component_rdx1cqu4y3t3l3h0vvvzwpuhzgegskqralvwtcasz67zv46dwg0wxmvlp7",
+     "resource_rdx1n2huwgvyyy6neu5q7amuy0wuxg7fkvhxgvrxrhzctvacuvtlk4n8qd",
+     "resource_rdx1tk2ekrvckgptrtls6zp0uautg8t34nzl3h93vagt66k49vh757w5px",
+     "package_rdx1phream8s6km9r69xq56d5p70tj7kymmg9gpwh4njcyjxduku5al8he",
+     "package_rdx1phsm3l54c8q4l4emrp9zq0686gdq3wlcpv38mgwy53drjkhpc8p2cf",
+     "package_rdx1ph4srapw4e4dwht8u0p34mnq44taq77s2tf3x7uucm98jy8e9cv8s8",
+     "package_rdx1p5fzxqy25q2pty98paafjeejjfedxgy90gp50la699w5xxf64prc4l",
+     "component_rdx1cr44wsk7mjug9aqfztu9hklpksyjaghrm7szwzx9xfwmsm68neslf0",
+     "component_rdx1cr5z6kfgs80v9gqx09f52s0hjq7leqwvdqush6chsuyulc9mdwwxqa",
+     "component_rdx1cpguf83nywdgxwcr3z8hh2dc936msnpfzfznkjqtw0305wyd7lgrme",
+     "component_rdx1cz3ssleepad2a48cej2xn2lu2fpc87hfecrpkgs04aau0ctuml6pc6",
+     "component_rdx1cpym8v2s704p70a48csc8edsrxgmjdyc5e9w6v4mv0a0wyfj4venm7",
+     "component_rdx1cpevj6c7te7wlctn79pwqvxdlx507demd63k8avss0r53yslzt7lc5",
+     "component_rdx1cqgqawtqsx83xvt67pjtukpzp8uqvgk6xdxjgg00a678lqkq6nn6q4",
+     "component_rdx1cparjt620euq9t7x7q49q9m2m68rc6dzy6lkjqepm969kka9vtdmjq"
+    ],
+    "account_type": "dapp definition",
+    "icon_url": "https://delphibets.com/icons/dph.png",
+    "description": "Delphibets is the first prediction market exclusively on Radix DLT. We provide an intuitive betting platform. You are able to bet on future events and compete with opposing bettors.",
+    "name": "Delphibets",
+    "claimed_websites": [
+     "https://delphibets.com",
+     "https://delphibets.xrd"
+    ],
+    "owner_keys": [
+     {
+      "hash_hex": "f7e297146db2b03d8ff581cb777c313424e3af6016b24a54eb348c36ff",
+      "key_hash_type": "EddsaEd25519"
+     }
+    ],
+    "owner_badge": "[51f7e297146db2b03d8ff581cb777c313424e3af6016b24a54eb348c36ff]"
+   },
+   "icon_origin": {
+    "sha256": "ec3a2f77f287f45a4cd068819c51accd3f8be5d5e2c65398296be6378a0ff0ff",
+    "content_type": "image/png",
+    "bytes": 83912
+   },
+   "icon_wallet": {
+    "sha256": "ec3a2f77f287f45a4cd068819c51accd3f8be5d5e2c65398296be6378a0ff0ff",
+    "content_type": "image/png",
+    "file": "icons/account_rdx128m799c5dketq0v07kqukamuxy6zfca0vqttyjj5av6gcdhlkwpy2r.png"
+   },
+   "sites": [
+    {
+     "origin": "https://delphibets.com",
+     "radix_json_status": 200,
+     "radix_json_sha256": "7fc8ffe08792c117cb916809c3bebd1f8d206aa0b5e2a1fd96a70deb5b68ab9b",
+     "verified": true
+    },
+    {
+     "origin": "https://delphibets.xrd",
+     "radix_json_status": null,
+     "verified": false
+    }
+   ]
+  },
+  {
+   "address": "account_rdx168vngzkultc5p5vzhusss4csfc3rwmtkqh5v7fjapfg5xsak649g5x",
+   "list_name": "Notix",
+   "metadata": {
+    "tags": [
+     "Notix",
+     "Notifications",
+     "Events",
+     "Transactions"
+    ],
+    "account_type": "dapp definition",
+    "icon_url": "https://notix.live/icons/notix-dapp.png",
+    "description": "Notifications on Radix",
+    "name": "Notix",
+    "claimed_websites": [
+     "https://notix.live"
+    ],
+    "owner_keys": [
+     {
+      "hash_hex": "d9340adcfaf140d182bf210857104e22376d7605e8cf265d0a514343b6",
+      "key_hash_type": "EcdsaSecp256k1"
+     }
+    ],
+    "owner_badge": "[d1d9340adcfaf140d182bf210857104e22376d7605e8cf265d0a514343b6]"
+   },
+   "icon_origin": {
+    "sha256": "56ebe659c8698e2f1b0e68be8d4d238d9bfa25cfe615b5273b77ce56b0079995",
+    "content_type": "image/png",
+    "bytes": 28349
+   },
+   "icon_wallet": {
+    "sha256": "56ebe659c8698e2f1b0e68be8d4d238d9bfa25cfe615b5273b77ce56b0079995",
+    "content_type": "image/png",
+    "file": "icons/account_rdx168vngzkultc5p5vzhusss4csfc3rwmtkqh5v7fjapfg5xsak649g5x.png"
+   },
+   "sites": [
+    {
+     "origin": "https://notix.live",
+     "radix_json_status": 200,
+     "radix_json_sha256": "171b6c6800f92b2e7bc3197ef477ab033684d70665a13bf1e7b4d86d0b48b229",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "address": "account_rdx12x0tunkp3gw94cfer06a067sf87xzrntdnzsxtkfk4hkz6xwj0jh98",
+   "list_name": "Wallet Agent AI",
+   "metadata": {
+    "claimed_entities": [
+     "package_rdx1pk3rlrp8cmw6sz6xgahkdp5psj45zpmly9rx6kw59fu6kkusuucpc4",
+     "package_rdx1p4a4v26630pgsurglcft0z8pznzawk2yvah8sax8vjpydxnuwxmy7h"
+    ],
+    "tags": [
+     "radix",
+     "agent",
+     "wallet",
+     "ai"
+    ],
+    "account_type": "dapp definition",
+    "icon_url": "https://wallet-agent-ai.github.io/dapp-icon-v2.png",
+    "description": "THE DAPP of Wallet Agent AI ",
+    "name": "Wallet Agent AI DAPP ",
+    "claimed_websites": [
+     "https://wallet-agent-ai.github.io"
+    ],
+    "owner_keys": [
+     {
+      "hash_hex": "9ebe4ec18a1c5ae1391bf5d7ebd049fc610e6b6cc5032ec9b56f6168ce",
+      "key_hash_type": "EddsaEd25519"
+     }
+    ],
+    "owner_badge": "[519ebe4ec18a1c5ae1391bf5d7ebd049fc610e6b6cc5032ec9b56f6168ce]"
+   },
+   "icon_origin": {
+    "sha256": "c5e9e47d9bf5d17479da6fa567c8915a4e559f16a2fa6a94e07987dbac03501a",
+    "content_type": "image/png",
+    "bytes": 29594
+   },
+   "icon_wallet": {
+    "sha256": "c5e9e47d9bf5d17479da6fa567c8915a4e559f16a2fa6a94e07987dbac03501a",
+    "content_type": "image/png",
+    "file": "icons/account_rdx12x0tunkp3gw94cfer06a067sf87xzrntdnzsxtkfk4hkz6xwj0jh98.png"
+   },
+   "sites": [
+    {
+     "origin": "https://wallet-agent-ai.github.io",
+     "radix_json_status": 200,
+     "radix_json_sha256": "da771dd34f1f1de8269fc7420312a517e8c7b2a12bdaa48d8fd3364f1b4d4c98",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "address": "account_rdx128q5mxhe3tj8zg2d2wzkpgavnq03z50swfar3vqjss3aaw57lvjd80",
+   "list_name": "Lemonex",
+   "metadata": {
+    "claimed_entities": [
+     "component_rdx1cq8s6frpjz8n8xyuauuur5zgxcr90uh270tl0aa3433mksdtuhx3y6",
+     "component_rdx1czpn3jzhwpxkevy4xuzpek5yxxwnxxtxyjkghhzxds4a0gwjg02qed",
+     "locker_rdx1dpr2m8c7y3ynfj2uwqx67n2v4turcncyu3qvy466l5d2upsc82ffzt",
+     "locker_rdx1dr4pfyuccfulqagn0jzkzk7a5h8zmu3f6ztnssnyskgv46d0w7khmv",
+     "locker_rdx1dqm9n4varvxk9r06fxf8a8lumj5rqhs3g7gxwl4pnp9psrp9kasxsc",
+     "component_rdx1cqqagjjarmyl9crz5z4gvpwv5s88s6u205srxfnfkzhjfkvke4h4tx"
+    ],
+    "account_type": "dapp definition",
+    "icon_url": "https://raw.githubusercontent.com/harlequin-labs/lemonex-assets/main/lemonex/app-icon.png",
+    "description": "Juicy fresh NFTs, squeezed onto the Radix ledger. Buy, sell, mint and more!",
+    "name": "Lemonex",
+    "claimed_websites": [
+     "https://lemonex.fun"
+    ],
+    "owner_keys": [
+     {
+      "hash_hex": "c14d9af98ae471214d538560a3ac981f1151f0727a38b0128423deba9e",
+      "key_hash_type": "EddsaEd25519"
+     }
+    ],
+    "owner_badge": "[51c14d9af98ae471214d538560a3ac981f1151f0727a38b0128423deba9e]"
+   },
+   "icon_origin": {
+    "sha256": "35b2f6e35ba5bb5dd6f3810f21e7f3a1d7ba49945ce63fea75f5f7d7079deea5",
+    "content_type": "image/png",
+    "bytes": 393898
+   },
+   "icon_wallet": {
+    "sha256": "eb2dc733c7655acbce01d5f561cbc37c512cc251898e8089dfebe80a6ab11844",
+    "content_type": "image/jpeg",
+    "file": "icons/account_rdx128q5mxhe3tj8zg2d2wzkpgavnq03z50swfar3vqjss3aaw57lvjd80.jpg"
+   },
+   "sites": [
+    {
+     "origin": "https://lemonex.fun",
+     "radix_json_status": 200,
+     "radix_json_sha256": "7db511666bdb276eb933822ab873fba5e547b871113ac2d32ed3282b04619773",
+     "verified": true
+    }
+   ]
+  }
+ ]
+}
