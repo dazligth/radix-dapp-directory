@@ -24,6 +24,11 @@
 - [ ] Migrate this project to the RadixDAO GitHub organisation once it is set up: move the repository,
   then update the links in `dashboard/template.html` (incl. the request button), `tools/request_check.py`, `CRITERIA.md`, `README.md` and the issue form, the Pages URL and the two
   Cloudflare secrets.
+- [ ] Usage figure for aggregators: Astrolescent routes its orders through DEX pools, so the census
+  counts most of its volume at the DEXs, and its own figure stops at the 1000 cap. Find where its
+  swap fees go on the ledger and measure those as an indication of use (CRITERIA.md §3); its
+  on-ramp from other chains to native XRD charges no fee and stays unmeasured. Consider a higher cap
+  for the ranking on the dashboard.
 
 ## Done
 
