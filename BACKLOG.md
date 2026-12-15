@@ -24,11 +24,21 @@
 - [ ] Migrate this project to the RadixDAO GitHub organisation once it is set up: move the repository,
   then update the links in `dashboard/template.html` (incl. the request button), `tools/request_check.py`, `CRITERIA.md`, `README.md` and the issue form, the Pages URL and the two
   Cloudflare secrets.
-- [ ] Usage figure for aggregators: Astrolescent routes its orders through DEX pools, so the census
-  counts most of its volume at the DEXs, and its own figure stops at the 1000 cap. Find where its
-  swap fees go on the ledger and measure those as an indication of use (CRITERIA.md §3); its
-  on-ramp from other chains to native XRD charges no fee and stays unmeasured. Consider a higher cap
-  for the ranking on the dashboard.
+- [ ] Usage figure for aggregators. Findings of 15 Dec 2026 (ledger):
+  - Astrolescent has no on-ledger router. Its API builds the manifest, which calls the DEX pools
+    (Ociswap Basic and Precision pools, DefiPlaza pairs) directly and then `deposit`s the fee into
+    its fee component `component_rdx1cpxvjgh5a0mewtzkx7j8gzpq0dh676gq5t4hh3svjm02xwakmxa6l7`
+    (blueprint `ASTRLFEES`, holds about 100 resources). The fee is taken in the swapped tokens; on
+    some swaps it is only a dust amount.
+  - A second `ASTRLFEES` component, `component_rdx1czqd0gkrhmfmechdmkjwktfp40s2tl64wt422gyszdvt6wee93pggm`,
+    takes a flat 15 XRD on transfers out of Radix through the Hyperlane warp route. Transfers into
+    Radix showed no fee in the samples.
+  - Last 30 days: 1,685 swaps with a fee deposit from 135 accounts (one account 748 of them), and
+    113 outgoing bridge transfers from 28 accounts (1,695 XRD in fees).
+  - So the number of transactions on the swap-fee component counts Astrolescent's swaps exactly. Both
+    fee components are claimed and verified both ways, so the dashboard's figure already includes
+    them, but it stops at 1000. Next: raise the cap for the ranking, and consider distinct accounts
+    as a second figure (the census showed that a few accounts can dominate).
 
 ## Done
 
