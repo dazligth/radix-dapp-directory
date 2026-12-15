@@ -24,21 +24,6 @@
 - [ ] Migrate this project to the RadixDAO GitHub organisation once it is set up: move the repository,
   then update the links in `dashboard/template.html` (incl. the request button), `tools/request_check.py`, `CRITERIA.md`, `README.md` and the issue form, the Pages URL and the two
   Cloudflare secrets.
-- [ ] Usage figure for aggregators. Findings of 15 Dec 2026 (ledger):
-  - Astrolescent has no on-ledger router. Its API builds the manifest, which calls the DEX pools
-    (Ociswap Basic and Precision pools, DefiPlaza pairs) directly and then `deposit`s the fee into
-    its fee component `component_rdx1cpxvjgh5a0mewtzkx7j8gzpq0dh676gq5t4hh3svjm02xwakmxa6l7`
-    (blueprint `ASTRLFEES`, holds about 100 resources). The fee is taken in the swapped tokens; on
-    some swaps it is only a dust amount.
-  - A second `ASTRLFEES` component, `component_rdx1czqd0gkrhmfmechdmkjwktfp40s2tl64wt422gyszdvt6wee93pggm`,
-    takes a flat 15 XRD on transfers out of Radix through the Hyperlane warp route. Transfers into
-    Radix showed no fee in the samples.
-  - Last 30 days: 1,685 swaps with a fee deposit from 135 accounts (one account 748 of them), and
-    113 outgoing bridge transfers from 28 accounts (1,695 XRD in fees).
-  - So the number of transactions on the swap-fee component counts Astrolescent's swaps exactly. Both
-    fee components are claimed and verified both ways, so the dashboard's figure already includes
-    them, but it stops at 1000. Next: raise the cap for the ranking, and consider distinct accounts
-    as a second figure (the census showed that a few accounts can dominate).
 
 ## Done
 
@@ -64,3 +49,11 @@
   Dependabot for the pinned Actions and npm packages.
 - [x] 14 Dec 2026: the Pages site is now the curation dashboard (live pin, diff to the next pin, open
   proposals); the review of 12 Dec 2026 moved to `review/2026-12-12.html`.
+- [x] 15 Dec 2026: Astrolescent's use is visible on the ledger. Its API builds the manifest, which
+  calls the DEX pools directly and deposits a fee into its own `ASTRLFEES` component
+  (`component_rdx1cpxvjgh5a0mewtzkx7j8gzpq0dh676gq5t4hh3svjm02xwakmxa6l7`); transfers out through
+  its Hyperlane bridge pay a flat 15 XRD into a second one
+  (`component_rdx1czqd0gkrhmfmechdmkjwktfp40s2tl64wt422gyszdvt6wee93pggm`). So every routed swap is
+  a transaction on its own components: 1,685 swaps from 135 accounts and 113 outgoing bridge
+  transfers in 30 days. The transaction count is enough as evidence; measuring the fee amounts is
+  not needed (maintainers, 15 Dec 2026).

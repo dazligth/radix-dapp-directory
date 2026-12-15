@@ -3,7 +3,7 @@
     {
       "address": "account_rdx128y905cfjwhah5nm8mpx5jnlkshmlamfdd92qnqpy6pgk428qlqxcf",
       "name": "Astrolescent",
-      "reason": "Swap aggregator and on-ramp into Radix. Its swaps run through DEX pools, so most of its volume shows up at the DEXs in the maintainers' ledger census of Oct 2026. Every swap routed by Astrolescent deposits a fee into its fee component: 1,685 such swaps from 135 accounts in the 30 days to 15 Dec 2026 (one account made 44 % of them). Transfers out through its Hyperlane bridge pay a flat 15 XRD: 113 transfers from 28 accounts in the same period.",
+      "reason": "Swap aggregator and on-ramp into Radix. Its swaps run through DEX pools, so most of its volume shows up at the DEXs in the maintainers' ledger census of Oct 2026. On its own components the ledger shows 1,685 swaps routed by Astrolescent from 135 accounts in the 30 days to 15 Dec 2026 (one account made 44 % of them), and 113 transfers out of Radix through its Hyperlane bridge from 28 accounts.",
       "recorded": "2026-12-15"
     },
     {
