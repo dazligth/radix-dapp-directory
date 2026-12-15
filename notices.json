@@ -3,8 +3,8 @@
     {
       "address": "account_rdx12xtayjlrzs0d9rga27w48256d98ycgrpde6yrqpmavmyrr0e4svsqy",
       "name": "RadLock",
-      "notice": "The operator holds badges with administrative access to the lock and vesting components, and its developer has said publicly that these keys can take assets out of a lock. Locked assets therefore depend on the operator, not on the code alone.",
-      "source": "Ledger: role assignments of the RadLock components (admin_auth with withdraw_auth, storage_access_auth for method_call), checked 16 Dec 2026; the developer's public statements.",
+      "notice": "All RadLock components are owned by one admin badge, held by RadLock's dApp definition account, which a single key controls. The admin role can call administrative methods such as withdraw_auth on the vesting service. The developer has said publicly that the operator can take assets out of a lock. The source code is not published, so this cannot be checked against the code.",
+      "source": "Ledger, checked 16 Dec 2026: role assignments of the RadLock components and holders of the RadLock Admin badge; docs.radlock.io (no source code or audit published); the developer's public statements.",
       "recorded": "2026-12-16"
     },
     {
