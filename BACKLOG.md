@@ -24,6 +24,11 @@
 - [ ] Migrate this project to the RadixDAO GitHub organisation once it is set up: move the repository,
   then update the links in `dashboard/template.html` (incl. the request button), `tools/request_check.py`, `CRITERIA.md`, `README.md` and the issue form, the Pages URL and the two
   Cloudflare secrets.
+- [ ] Usage figure window: counting stops at 1000 transactions, so busy dApps show "1000+"
+  (Astrolescent today, about 1,800 in 30 days). That is enough for now. When more dApps reach the
+  cap, shorten the window step by step (30 to 20, 10, then 7 days; `USE_DAYS` in `tools/scan.py`)
+  instead of raising the cap, so the scan stays fast and the ranking stays readable. Update the
+  wording on the dashboard and in CRITERIA.md §3 with it.
 
 ## Done
 
