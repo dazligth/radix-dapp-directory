@@ -5,8 +5,9 @@ Checks the automatable parts of CRITERIA.md:
   §2.2 at least one claimed website verified both ways (radix.json + claimed_websites)
   §2.3 icon_url loads through the wallet's image service
   §2.4 list entry is valid (tools/validate_list.py)
-  §3   a claimed component with a user transaction in the last 12 months
-       (no claimed components: fails; tools need an exception, §7)
+  §3   a component verified both ways with a user transaction in the last 12 months
+       (the dApp definition claims it and its dapp_definition metadata points back;
+       none: fails; tools need an exception, §7)
 It also counts the user transactions of the last 30 days that touch the dApp's claimed
 components (a usage figure for the dashboard; not a criterion).
 Scope (services and platforms, no pure collections or tokens) needs a human and is
@@ -52,6 +53,13 @@ def retry(fn, *args, ok=lambda r: r, tries=2):
         if not isinstance(result, Exception) and ok(result):
             return result
     return result
+
+
+def points_back(component, dapp_def):
+    """True if the component's own metadata names the dApp definition (two-way verification)."""
+    md = A.metadata(component)
+    refs = md.get("dapp_definition"), md.get("dapp_definitions")
+    return any(r == dapp_def or (isinstance(r, list) and dapp_def in r) for r in refs)
 
 
 def usage(comps, since):
@@ -115,10 +123,14 @@ def scan_entry(entry, cutoff, use_since=None):
         if not ok:
             fail(f"icon_url does not load through the wallet's image service ({status})", "icon")
 
-    comps = [e for e in (md.get("claimed_entities") or []) if e.startswith("component_")]
-    out["components"] = len(comps)
+    claimed = [e for e in (md.get("claimed_entities") or []) if e.startswith("component_")]
+    comps = [c for c in claimed[:USE_MAX_COMPONENTS]
+             if retry(points_back, c, addr, ok=lambda r: True) is True]
+    out["components_claimed"] = len(claimed)
+    out["components"] = len(comps)  # verified both ways; only these count (CRITERIA.md §3)
     if not comps:
-        fail("claims no components, so it shows no on-ledger activity", "activity")
+        fail("no component verified both ways (claimed by the dApp definition and pointing back), "
+             f"so it shows no on-ledger activity ({len(claimed)} claimed)", "activity")
     if comps:
         last = None
         for c in comps[:MAX_COMPONENTS]:

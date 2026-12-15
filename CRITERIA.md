@@ -39,13 +39,15 @@ Checked automatically every week (`tools/scan.py`) and before every release (`to
 
 ## 3. Signs of life
 
-The dApp definition claims at least one component with a user transaction in the last 12 months.
-A dApp that claims no components, or whose components saw no transaction in that time, does not
-meet this rule. Tools without on-ledger activity of their own can be listed only with an exception
-(§7).
+The dApp has at least one component with a user transaction in the last 12 months. A component
+counts only if it is **verified both ways**: the dApp definition lists it in `claimed_entities`, and
+the component's own `dapp_definition` metadata points back to the dApp definition. A dApp without
+such a component, or whose components saw no transaction in that time, does not meet this rule.
+Tools without on-ledger activity of their own can be listed only with an exception (§7).
 
-The dashboard shows a usage figure for every dApp with claimed components: user transactions on
-those components in the last 30 days. The figure is an indication of use, not a criterion.
+The dashboard shows a usage figure for every dApp with components verified both ways: user
+transactions on those components in the last 30 days. The figure is an indication of use, not a
+criterion.
 
 ## 4. Highlighted
 

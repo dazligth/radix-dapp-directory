@@ -4,7 +4,7 @@
       "address": "account_rdx16x5l69u3cpuy59g8n0g7xpv3u3dfmxcgvj8t7y2ukvkjn8pjz2v492",
       "name": "Shardspace",
       "rule": "activity",
-      "reason": "Tool provider (dashboard and user tools). Its claimed components are not meant to see regular transactions. Judged by its verified websites.",
+      "reason": "Tool provider: brings the Radix Wallet to the desktop with user tools that are useful for the community. Its claimed components were in use only from 30 May to 7 Jun 2025; judged by its verified websites like the other tool providers.",
       "decided": "2026-12-14"
     },
     {
@@ -33,6 +33,20 @@
       "name": "RadXplorer",
       "rule": "activity",
       "reason": "Tool without on-ledger activity of its own; claims no components. Judged by its verified website.",
+      "decided": "2026-12-15"
+    },
+    {
+      "address": "account_rdx12xy82dkj5wa3e7qhej4jhlrn4serwdpfvqequn4mz59mcjewdtf7n3",
+      "name": "Hookah",
+      "rule": "activity",
+      "reason": "Tool without on-ledger activity of its own: a webhook service for on-ledger events that also feeds Notix. Claims no components; judged by its verified website.",
+      "decided": "2026-12-15"
+    },
+    {
+      "address": "account_rdx12x0tunkp3gw94cfer06a067sf87xzrntdnzsxtkfk4hkz6xwj0jh98",
+      "name": "Wallet Agent AI",
+      "rule": "activity",
+      "reason": "Wallet for AI agents that act within set rules, a use case that fits Radix's asset-oriented transaction manifests. Claims no components; judged by its verified website.",
       "decided": "2026-12-15"
     }
   ]

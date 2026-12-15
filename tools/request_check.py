@@ -167,7 +167,8 @@ def main(event_path, outdir):
         if not scan.get("sites"):
             lines.append("- none")
         lines += ["", f"**Icon:** {code(scan.get('icon', 'no icon_url'))}  ",
-                  f"**Claimed components:** {scan.get('components', 0)}"
+                  f"**Components verified both ways:** {scan.get('components', 0)} "
+                  f"of {scan.get('components_claimed', 0)} claimed"
                   + (f", last transaction {code((scan.get('component_last_tx') or 'none')[:10])}"
                      if scan.get("components") else ""), ""]
         if scan["failures"]:
