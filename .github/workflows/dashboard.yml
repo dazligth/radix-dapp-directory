@@ -1,7 +1,7 @@
 name: Dashboard
 
-# Builds the curation dashboard (GitHub Pages): the live pin and, marked in the same view, what would
-# change with the next pin. Rebuilt on every push to main (a merged proposal), daily, and on dispatch:
+# Builds the curation dashboard (GitHub Pages): the live release and, marked in the same view, what would
+# change with the next release. Rebuilt on every push to main (a merged proposal), daily, and on dispatch:
 # after each dApp request (request.yml) and when a proposal is closed without merging
 # (proposal-closed.yml). Deploys run on main only, as the github-pages environment requires.
 
@@ -33,7 +33,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
-          fetch-depth: 0 # tags and snapshots of the live pin
+          fetch-depth: 0 # tags and snapshots of the live release
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12.16"

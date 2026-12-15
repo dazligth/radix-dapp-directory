@@ -1,8 +1,8 @@
-name: Deploy pinned list
+name: Deploy release
 
-# A pin is a tag vYYYY.MM.DD (add .N for a second pin on the same day).
-# Create pins with tools/pin.py: it snapshots the on-ledger state and tags.
-# Only the newest pin goes live; the Worker serves list.json and the snapshot from that tag.
+# A release (pin) is a tag vYYYY.MM.DD (add .N for a second release on the same day).
+# Create releases with tools/pin.py: it snapshots the on-ledger state and tags.
+# Only the newest release goes live; the Worker serves list.json and the snapshot from that tag.
 
 on:
   push:
@@ -27,14 +27,14 @@ jobs:
           python-version: "3.12.16"
       - name: Validate list.json
         run: python tools/validate_list.py list.json
-      - name: Refuse anything but the newest pin
+      - name: Refuse anything but the newest release
         run: |
           latest=$(git tag --list 'v*' --sort=-v:refname | head -1)
           if [ "$latest" != "$GITHUB_REF_NAME" ]; then
-            echo "::error::$GITHUB_REF_NAME is not the newest pin ($latest)"
+            echo "::error::$GITHUB_REF_NAME is not the newest release ($latest)"
             exit 1
           fi
-      - name: Require the pin's snapshot to match list.json
+      - name: Require the release's snapshot to match list.json
         run: |
           python - <<'PY'
           import json, os, sys
@@ -43,7 +43,7 @@ jobs:
           tag = os.environ["GITHUB_REF_NAME"]
           path = f"snapshots/{tag}/manifest.json"
           if not os.path.exists(path):
-              sys.exit(f"::error::{path} is missing: create pins with tools/pin.py")
+              sys.exit(f"::error::{path} is missing: create releases with tools/pin.py")
           snap = json.load(open(path, encoding="utf-8"))
           doc = json.load(open("list.json", encoding="utf-8"))
           listed = {e["address"] for g in V.GROUPS for e in doc[g]}

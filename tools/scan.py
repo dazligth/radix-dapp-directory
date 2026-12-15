@@ -255,9 +255,9 @@ def report(results, schema_errors, when, cmp=None):
     if schema_errors:
         lines += ["## list.json or exceptions.json is invalid", ""] + [f"- {e}" for e in schema_errors] + [""]
     if cmp is None:
-        lines += ["## Changes since the last pin", "", "No pin yet.", ""]
+        lines += ["## Changes since the live release", "", "No release yet.", ""]
     else:
-        lines += [f"## Changes since pin {cmp['pin']}", "", "### list.json", ""]
+        lines += [f"## Changes since release {cmp['pin']}", "", "### list.json", ""]
         lines += [f"- {c}" for c in cmp["list"]] or ["No changes."]
         lines += ["", "### On-ledger metadata, icons and websites", ""]
         if cmp["missing_snapshot"]:

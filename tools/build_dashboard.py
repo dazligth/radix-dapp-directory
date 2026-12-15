@@ -1,6 +1,6 @@
 """Builds the curation dashboard for GitHub Pages.
 
-The dashboard shows the live pin and, in the same view, what would change with the next pin:
+The dashboard shows the live release (pin) and, in the same view, what would change with the next one:
   - list.json changes on main since the pin (added, removed, changed),
   - entries that fail the criteria in the latest scan (would be removed unless fixed),
   - on-ledger drift since the pin's snapshot,
@@ -111,19 +111,19 @@ def main(scan_path, proposals_path, outdir, public_base_url=""):
     for addr, e in new.items():
         if addr not in old:
             c = card(addr, e)
-            c["marks"].append({"kind": "added", "text": "added on main since the pin"})
+            c["marks"].append({"kind": "added", "text": "added since the live release"})
             entries[addr] = c
     for addr, c in entries.items():
         if c["in_pin"] and addr not in new:
-            c["marks"].append({"kind": "removed", "text": "removed on main since the pin"})
+            c["marks"].append({"kind": "removed", "text": "removed since the live release"})
         elif c["in_pin"]:
             ch = field_changes(old[addr], new[addr])
             if ch:
-                c["marks"].append({"kind": "changed", "text": "changed on main since the pin", "changes": ch})
+                c["marks"].append({"kind": "changed", "text": "changed since the live release", "changes": ch})
                 c["next"] = {k: new[addr].get(k) for k in FIELDS}
         r = results.get(addr)
         if r and r.get("failures") and addr in new:
-            c["marks"].append({"kind": "fails", "text": "fails the inclusion criteria: removed at the next pin "
+            c["marks"].append({"kind": "fails", "text": "fails the inclusion criteria: removed with the next release "
                                "unless fixed (CRITERIA.md §5)", "findings": r["failures"]})
         if r and r.get("excepted"):
             c["exceptions"] = r["excepted"]
@@ -132,7 +132,7 @@ def main(scan_path, proposals_path, outdir, public_base_url=""):
                                    "proposal to withdraw the exception (CRITERIA.md §7)", "findings": r["failures"]})
         d = drift.get(c["name"]) or drift.get(new.get(addr, {}).get("name", ""))
         if d:
-            c["marks"].append({"kind": "drift", "text": "on-ledger state changed since the pin", "findings": d})
+            c["marks"].append({"kind": "drift", "text": "on-ledger state changed since the live release", "findings": d})
 
     proposals = []
     for pr in prs:

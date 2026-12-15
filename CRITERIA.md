@@ -25,7 +25,7 @@ Out of scope:
 
 ## 2. Technical requirements
 
-Checked automatically every week (`tools/scan.py`) and before every pin (`tools/validate_list.py`):
+Checked automatically every week (`tools/scan.py`) and before every release (`tools/validate_list.py`):
 
 1. The address is a **dApp definition** on mainnet (`account_type` = `dapp definition`) with a
    `name`, a `description` and an `icon_url`.
@@ -69,9 +69,9 @@ requirement above. The maintainers decide which ones.
 Open an issue with the [**dApp request** form](https://github.com/dazligth/radix-dapp-directory/issues/new?template=dapp-request.yml): one request per dApp, made by its team,
 with the dApp definition address. A pre-check runs on every new or edited request and comments the
 result of the technical checks (§2, §3). A request that passes becomes a pull request that proposes
-the change to `list.json` for the next pin. The maintainers decide: they check the scope (§1) and
-merge or close the pull request. Merged changes show in the weekly scan's diff to the last pin and go
-live with the next pin (see README).
+the change to `list.json` for the next release. The maintainers decide: they check the scope (§1) and
+merge or close the pull request. Merged changes show in the weekly scan's diff to the live release and go
+live with the next release (see README).
 
 ## 7. Exceptions
 

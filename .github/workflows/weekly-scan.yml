@@ -29,16 +29,16 @@ jobs:
           path: |
             scan.json
             scan-report.md
-      - name: List open proposals for the next pin
+      - name: List open proposals for the next release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           {
-            printf '\n## Open proposals for the next pin\n\n'
+            printf '\n## Open proposals for the next release\n\n'
             gh pr list --label proposal --state open --json number,title \
               --jq 'if length == 0 then "None." else (.[] | "- #\(.number) \(.title)") end'
           } >> scan-report.md
-      - name: Show the report, including the diff to the last pin
+      - name: Show the report, including the diff to the live release
         run: cat scan-report.md >> "$GITHUB_STEP_SUMMARY"
       - name: Open, update or close the scan issue
         # One open issue labelled "scan" at a time. A comment is added only when the findings
@@ -50,12 +50,12 @@ jobs:
           drift=$(grep '^drift=' scan.log | cut -d= -f2)
           fp=$(grep '^fingerprint=' scan.log | cut -d= -f2)
           run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-          title="Weekly scan: $failing failing, $drift changed since the last pin"
+          title="Weekly scan: $failing failing, $drift changed since the live release"
           issue=$(gh issue list --label scan --state open --json number --jq '.[0].number')
           if [ "$failing" = "0" ] && [ "$drift" = "0" ]; then
-            echo "All entries pass and nothing changed since the last pin."
+            echo "All entries pass and nothing changed since the live release."
             if [ -n "$issue" ]; then
-              gh issue close "$issue" --comment "All entries pass and nothing changed since the last pin. ([Workflow run]($run_url))"
+              gh issue close "$issue" --comment "All entries pass and nothing changed since the live release. ([Workflow run]($run_url))"
             fi
             exit 0
           fi

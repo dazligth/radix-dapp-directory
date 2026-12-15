@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Radix Wallet dApp directory</title>
-<meta name="description" content="Curation dashboard of the Radix Wallet dApp directory: the live pin and what would change with the next pin.">
+<meta name="description" content="Curation dashboard of the Radix Wallet dApp directory: the live release and what would change with the next release.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mut:light-dark(#56606b,#a3adb8);--line:light-dark(#e3e7eb,#2a3138);--card:light-dark(#f6f7f9,#171c21);--y:#ffd84a;--k:light-dark(#1f7a4d,#5fd39a);--p:light-dark(#9a6a00,#ffd84a);--d:light-dark(#b3261e,#ff8a80);--r:light-dark(#2457c5,#8fb2ff)}
 *{box-sizing:border-box;min-width:0}
@@ -71,7 +71,7 @@ footer a{margin-right:16px}
 <header class="band hero"><div class="wrap">
 <h1>Radix Wallet dApp directory</h1>
 <div class="facts" id="facts"></div>
-<p class="mut">The live pin is what the wallet gets. Marked cards show what would change with the next pin: changes already merged into <code>list.json</code>, entries that fail the inclusion criteria, on-ledger changes since the pin, and open proposals from dApp requests, which the maintainers still have to decide on.</p>
+<p class="mut">The live release is what the wallet gets. Marked cards show what would change with the next release: changes already merged into <code>list.json</code>, entries that fail the inclusion criteria, on-ledger changes since the release, and open proposals from dApp requests, which the maintainers still have to decide on.</p>
 <div class="tiles" id="tiles"></div>
 <p class="apply"><a class="cta" href="https://github.com/dazligth/radix-dapp-directory/issues/new?template=dapp-request.yml">Request a listing</a><span class="mut">For dApp teams: add, change or remove an entry. Requests are pre-checked against the <a href="https://github.com/dazligth/radix-dapp-directory/blob/main/CRITERIA.md">inclusion criteria</a>.</span></p>
 </div></header>
@@ -79,8 +79,8 @@ footer a{margin-right:16px}
 <main class="band"><div class="wrap">
 <div class="tools">
 <div class="seg" role="group" aria-label="View">
-<button id="v-next" aria-pressed="true">Next pin, changes marked</button>
-<button id="v-pin" aria-pressed="false">Live pin only</button>
+<button id="v-next" aria-pressed="true">Next release, changes marked</button>
+<button id="v-pin" aria-pressed="false">Live release only</button>
 </div>
 <label class="chk"><input type="checkbox" id="only"> Only changes</label>
 <input type="search" id="q" placeholder="Search name or address" aria-label="Search name or address">
@@ -102,7 +102,7 @@ const OUT=new Set(["removed","fails"]);
 let view="next";
 
 function facts(){
-  const f=[`Live pin <b>${esc(D.pin)}</b> (${esc(day(D.pin_created_at))})`,`Ledger state <b>${esc(D.ledger_state_version)}</b>`,`Scanned <b>${esc(day(D.scanned_at))}</b>`];
+  const f=[`Live release <b>${esc(D.pin)}</b> (${esc(day(D.pin_created_at))})`,`Ledger state <b>${esc(D.ledger_state_version)}</b>`,`Scanned <b>${esc(day(D.scanned_at))}</b>`];
   if(D.endpoint)f.push(`Served at <a href="${esc(D.endpoint)}">${esc(D.endpoint.replace(/^https:\/\//,""))}</a>`);
   $("facts").innerHTML=f.map(x=>`<span>${x}</span>`).join("");
   const has=(c,k)=>c.marks.some(m=>m.kind===k);
@@ -110,9 +110,9 @@ function facts(){
   const leave=D.entries.filter(c=>has(c,"removed")||has(c,"fails")).length;
   const join=D.entries.filter(c=>has(c,"added")).length;
   const changed=D.entries.filter(c=>has(c,"changed")||has(c,"drift")).length;
-  const t=[["",live.length,`in the live pin (${live.filter(c=>c.group==="highlighted").length} highlighted)`],
-    ["d",leave,"would leave with the next pin"],["k",join,"would join (merged on main)"],
-    ["p",changed,"changed since the pin"],["r",D.proposals.length,"open proposals to decide"]];
+  const t=[["",live.length,`in the live release (${live.filter(c=>c.group==="highlighted").length} highlighted)`],
+    ["d",leave,"would leave with the next release"],["k",join,"would join (merged on main)"],
+    ["p",changed,"changed since the release"],["r",D.proposals.length,"open proposals to decide"]];
   $("tiles").innerHTML=t.map(([c,n,l])=>`<div class="tile ${c}"><b>${n}</b><span>${esc(l)}</span></div>`).join("");
   const top=live.filter(c=>c.use_30d>0&&!c.read_only).sort((a,b)=>b.use_30d-a.use_30d).slice(0,3);
   if(top.length)$("tiles").insertAdjacentHTML("afterend",`<p class="usage">Most used by transactions, last 30 days: ${top.map((c,i)=>`<b>${i+1}. ${esc(c.name)}</b> ${c.use_30d}${c.use_capped?"+":""}`).join(" · ")} <span class="mut">(read-only tools leave no trace on the ledger and are not ranked)</span></p>`);
@@ -137,7 +137,7 @@ function card(c){
   const out=view==="next"&&marks.some(m=>OUT.has(m.kind));
   const cls=["dapp",out?"out":"",...new Set(marks.map(m=>"m-"+m.kind))].join(" ");
   const logo=c.icon?`<img class="logo" src="${esc(c.icon)}" alt="" width="48" height="48" loading="lazy" data-ini="${esc(ini(c.name))}">`:`<span class="logo ph">${esc(ini(c.name))}</span>`;
-  const iconNote=c.icon&&!c.icon_pinned?` · icon not pinned (live)`:"";
+  const iconNote=c.icon&&!c.icon_pinned?` · icon not yet in a release (live)`:"";
   const sites=c.sites.length?`<ul class="sites">${c.sites.map(s=>`<li><span class="${s.verified?"ok":"no"}">${s.verified?"✓":"✗"}</span> ${esc(s.origin.replace(/^https:\/\//,""))}</li>`).join("")}</ul>`:"";
   return `<article class="${cls}">
 <div class="top">${logo}<div><h3>${esc(c.name)}</h3><div class="meta">${esc(c.dAppCategory)} · ${use(c)}${c.md_name&&c.md_name.trim()!==c.name?` · on ledger: ${esc(c.md_name)}`:""}${iconNote}</div></div></div>
@@ -159,14 +159,14 @@ function render(){
     const xs=list.filter(c=>c.group===g);
     return `<h2>${l} <span class="mut">(${xs.length})</span></h2>`+(xs.length?`<div class="grid">${xs.map(card).join("")}</div>`:`<p class="empty">No entries.</p>`);
   }).join("");
-  $("status").textContent=view==="next"?`${list.length} entries shown: the live pin plus what would change with the next pin.`:`${list.length} entries shown: the live pin ${D.pin} as the wallet gets it.`;
+  $("status").textContent=view==="next"?`${list.length} entries shown: the live release plus what would change with the next release.`:`${list.length} entries shown: the live release ${D.pin} as the wallet gets it.`;
   $("only").disabled=view!=="next";
 }
 
 document.addEventListener("error",e=>{const t=e.target;if(t.tagName==="IMG"&&t.classList.contains("logo")){const p=document.createElement("span");p.className="logo ph";p.textContent=t.dataset.ini||"";t.replaceWith(p)}},true);
 for(const [id,v] of [["v-next","next"],["v-pin","pin"]])$(id).addEventListener("click",()=>{view=v;$("v-next").setAttribute("aria-pressed",v==="next");$("v-pin").setAttribute("aria-pressed",v==="pin");render()});
 $("only").addEventListener("change",render);$("q").addEventListener("input",render);
-$("links").innerHTML=[[REPO,"Repository"],[REPO+"/blob/main/list.json","list.json"],[REPO+"/blob/main/CRITERIA.md","Criteria"],[REPO+"/blob/main/snapshots/"+D.pin+"/manifest.json","Snapshot of the live pin"],[REPO+"/issues?q=is%3Aopen+label%3Ascan","Scan findings"],[REPO+"/pulls?q=is%3Aopen+label%3Aproposal","Open proposals"],["review/2026-12-12.html","Review of 12 Dec 2026"]].map(([u,l])=>`<a href="${esc(u)}">${esc(l)}</a>`).join("")+`<p>Built ${esc(D.built_at.replace("T"," "))} UTC.</p>`;
+$("links").innerHTML=[[REPO,"Repository"],[REPO+"/blob/main/list.json","list.json"],[REPO+"/blob/main/CRITERIA.md","Criteria"],[REPO+"/blob/main/snapshots/"+D.pin+"/manifest.json","Snapshot of the live release"],[REPO+"/issues?q=is%3Aopen+label%3Ascan","Scan findings"],[REPO+"/pulls?q=is%3Aopen+label%3Aproposal","Open proposals"],["review/2026-12-12.html","Review of 12 Dec 2026"]].map(([u,l])=>`<a href="${esc(u)}">${esc(l)}</a>`).join("")+`<p>Built ${esc(D.built_at.replace("T"," "))} UTC.</p>`;
 facts();render();
 </script>
 </body>

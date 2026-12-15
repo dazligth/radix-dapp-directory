@@ -2,7 +2,7 @@ name: dApp request pre-check
 
 # Runs on every dApp request issue (label "request", from the issue form). Checks the request like
 # the weekly scan, comments the result and, when it passes, opens or updates a pull request that
-# proposes the change to list.json for the next pin. The maintainers decide by merging it.
+# proposes the change to list.json for the next release. The maintainers decide by merging it.
 # The issue text is untrusted: it is only read by tools/request_check.py from the event file.
 
 on:
@@ -42,7 +42,7 @@ jobs:
           NUMBER: ${{ steps.check.outputs.number }}
         run: |
           gh issue comment "$NUMBER" --edit-last --create-if-none --body-file "$RUNNER_TEMP/req/comment.md"
-      - name: Propose the change for the next pin
+      - name: Propose the change for the next release
         if: steps.check.outputs.result == 'pass'
         env:
           GH_TOKEN: ${{ github.token }}

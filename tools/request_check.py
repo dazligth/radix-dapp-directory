@@ -149,7 +149,7 @@ def main(event_path, outdir):
     elif req["action"] == "Remove":
         result = "pass"
         lines += [f"Removal of {code(doc[group][index]['name'])} (`{req['address']}`, {group}) is proposed for "
-                  "the next pin. The maintainers decide by merging the pull request."]
+                  "the next release. The maintainers decide by merging the pull request."]
     else:
         scan = check_ledger(req)
         result = "fail" if scan["failures"] else "pass"
@@ -176,7 +176,7 @@ def main(event_path, outdir):
             lines += ["", "Fix these in the dApp definition or on the website, then edit this issue to run "
                       "the check again."]
         else:
-            lines += ["**All technical criteria are met.** The change is proposed for the next pin as a pull "
+            lines += ["**All technical criteria are met.** The change is proposed for the next release as a pull "
                       "request. Whether a dApp fits the scope (CRITERIA.md §1: services and platforms) is "
                       "decided by the maintainers when they review it."]
         for m in scan.get("excepted", []):
@@ -200,15 +200,15 @@ def main(event_path, outdir):
         else:
             with open("list.json", "w", encoding="utf-8", newline="\n") as f:
                 f.write(json.dumps(doc, indent=2, ensure_ascii=False) + "\n")
-            title = f"Proposal for the next pin: {req['action'].lower()} {clean(req['name'])}"
+            title = f"Proposal for the next release: {req['action'].lower()} {clean(req['name'])}"
             with open(os.path.join(outdir, "pr-title.txt"), "w", encoding="utf-8") as f:
                 f.write(title)
             with open(os.path.join(outdir, "commit-msg.txt"), "w", encoding="utf-8") as f:
                 f.write(f"{title}\n\nFrom request #{number}, pre-check passed.\n")
             with open(os.path.join(outdir, "pr-body.md"), "w", encoding="utf-8") as f:
                 f.write(f"Proposed by request #{number}; the pre-check passed (see the issue).\n\n"
-                        "Merge to accept: the change then shows in the weekly scan's diff to the last pin "
-                        "and goes live with the next pin. Close to decline.\n\n"
+                        "Merge to accept: the change then shows in the weekly scan's diff to the live release "
+                        "and goes live with the next release. Close to decline.\n\n"
                         f"Closes #{number}\n")
 
     lines += ["", "<!-- request-check -->"]
