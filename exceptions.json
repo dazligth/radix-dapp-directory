@@ -5,8 +5,7 @@
       "name": "Shardspace",
       "rule": "activity",
       "reason": "Dashboard and user tools; its claimed components are not expected to see regular transactions. Judged by its verified websites, like other tools.",
-      "decided": "2026-12-14",
-      "review": "2027-12-14"
+      "decided": "2026-12-14"
     }
   ]
 }

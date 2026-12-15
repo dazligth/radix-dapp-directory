@@ -18,6 +18,7 @@ p{margin:0 0 10px;max-width:75ch}
 a{color:inherit}
 code{font-size:13px;overflow-wrap:anywhere}
 .mut{color:var(--mut)}
+.usage{font-size:15px;margin:10px 0 0}
 .exc{font-size:12px;color:var(--mut)}
 .exc summary{cursor:pointer;width:max-content}
 .exc p{margin:4px 0 0}
@@ -113,6 +114,8 @@ function facts(){
     ["d",leave,"would leave with the next pin"],["k",join,"would join (merged on main)"],
     ["p",changed,"changed since the pin"],["r",D.proposals.length,"open proposals to decide"]];
   $("tiles").innerHTML=t.map(([c,n,l])=>`<div class="tile ${c}"><b>${n}</b><span>${esc(l)}</span></div>`).join("");
+  const top=live.filter(c=>c.use_30d>0&&!c.read_only).sort((a,b)=>b.use_30d-a.use_30d).slice(0,3);
+  if(top.length)$("tiles").insertAdjacentHTML("afterend",`<p class="usage">Most used by transactions, last 30 days: ${top.map((c,i)=>`<b>${i+1}. ${esc(c.name)}</b> ${c.use_30d}${c.use_capped?"+":""}`).join(" · ")} <span class="mut">(read-only tools leave no trace on the ledger and are not ranked)</span></p>`);
   if(D.schema_errors.length)$("tiles").insertAdjacentHTML("afterend",`<p class="no">list.json on main is not valid: ${D.schema_errors.map(esc).join("; ")}</p>`);
 }
 
@@ -124,6 +127,11 @@ function mark(m){
   if(m.findings)h+=`<ul>${m.findings.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
   return h+"</div>";
 }
+function use(c){
+  if(!c.components||c.read_only)return "tool: judged by its website";
+  if(c.use_30d==null)return "usage not available";
+  return `${c.use_30d}${c.use_capped?"+":""} transactions in 30 days`;
+}
 function card(c){
   const marks=view==="next"?c.marks:[];
   const out=view==="next"&&marks.some(m=>OUT.has(m.kind));
@@ -132,7 +140,7 @@ function card(c){
   const iconNote=c.icon&&!c.icon_pinned?` · icon not pinned (live)`:"";
   const sites=c.sites.length?`<ul class="sites">${c.sites.map(s=>`<li><span class="${s.verified?"ok":"no"}">${s.verified?"✓":"✗"}</span> ${esc(s.origin.replace(/^https:\/\//,""))}</li>`).join("")}</ul>`:"";
   return `<article class="${cls}">
-<div class="top">${logo}<div><h3>${esc(c.name)}</h3><div class="meta">${esc(c.dAppCategory)}${c.md_name&&c.md_name.trim()!==c.name?` · on ledger: ${esc(c.md_name)}`:""}${iconNote}</div></div></div>
+<div class="top">${logo}<div><h3>${esc(c.name)}</h3><div class="meta">${esc(c.dAppCategory)} · ${use(c)}${c.md_name&&c.md_name.trim()!==c.name?` · on ledger: ${esc(c.md_name)}`:""}${iconNote}</div></div></div>
 ${c.description?`<p class="desc">${esc(c.description)}</p>`:""}
 <div class="tags">${c.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
 ${sites}<div class="addr"><code>${esc(c.address)}</code></div>

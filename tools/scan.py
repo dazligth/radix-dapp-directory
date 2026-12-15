@@ -6,6 +6,8 @@ Checks the automatable parts of CRITERIA.md:
   §2.3 icon_url loads through the wallet's image service
   §2.4 list entry is valid (tools/validate_list.py)
   §3   dApps with components: a component transaction in the last 12 months
+It also counts the user transactions of the last 30 days that touch the dApp's claimed
+components (a usage figure for the dashboard; not a criterion).
 Scope (services and platforms, no pure collections or tokens) needs a human and is
 not checked here.
 
@@ -34,6 +36,8 @@ import subprocess  # noqa: E402
 
 MAX_COMPONENTS = 25
 ACTIVE_DAYS = 365
+USE_DAYS = 30
+USE_CAP = 1000  # stop counting there; the dashboard shows "1000+"
 
 
 def retry(fn, *args, ok=lambda r: r, tries=2):
@@ -48,7 +52,31 @@ def retry(fn, *args, ok=lambda r: r, tries=2):
     return result
 
 
-def scan_entry(entry, cutoff):
+def usage(comps, since):
+    """Distinct user transactions since `since` touching any of the components. Returns (count, capped)."""
+    seen = set()
+    for c in comps[:MAX_COMPONENTS]:
+        cursor = None
+        while True:
+            body = {"affected_global_entities_filter": [c], "order": "Desc", "limit_per_page": 100, "kind_filter": "User"}
+            if cursor:
+                body["cursor"] = cursor
+            r = A.gw("/stream/transactions", body)
+            older = False
+            for t in r["items"]:
+                if (t.get("confirmed_at") or "") < since:
+                    older = True
+                    break
+                seen.add(t.get("intent_hash") or t.get("state_version"))
+                if len(seen) >= USE_CAP:
+                    return len(seen), True
+            cursor = r.get("next_cursor")
+            if older or not cursor:
+                break
+    return len(seen), False
+
+
+def scan_entry(entry, cutoff, use_since=None):
     addr = entry["address"]
     out = {"name": entry["name"], "address": addr, "group": entry["category"], "failures": [], "rules": []}
 
@@ -96,6 +124,13 @@ def scan_entry(entry, cutoff):
         out["component_last_tx"] = last
         if last is None or last < cutoff:
             fail(f"no component transaction in the last 12 months (last: {(last or 'none')[:10]})", "activity")
+        if use_since and last and last >= use_since:
+            try:
+                out["use_30d"], out["use_capped"] = usage(comps, use_since)
+            except Exception:
+                out["use_30d"] = None
+        elif use_since:
+            out["use_30d"], out["use_capped"] = 0, False
     return out
 
 
@@ -110,7 +145,7 @@ def load_exceptions(path="exceptions.json"):
         items = json.load(f).get("exceptions", [])
     table, errors = {}, []
     for i, x in enumerate(items):
-        missing = [k for k in ("address", "name", "rule", "reason", "decided", "review") if not x.get(k)]
+        missing = [k for k in ("address", "name", "rule", "reason", "decided") if not x.get(k)]
         if missing or x.get("rule") not in RULES:
             errors.append(f"exceptions.json entry {i}: missing {missing} or unknown rule {x.get('rule')!r}")
             continue
@@ -118,20 +153,22 @@ def load_exceptions(path="exceptions.json"):
     return table, errors
 
 
-def apply_exceptions(result, table, today):
-    """Moves failures covered by a valid exception to result['excepted']."""
-    keep, keep_rules, result["excepted"] = [], [], []
+def apply_exceptions(result, table):
+    """Moves failures covered by an exception to result['excepted'].
+
+    Exceptions do not expire (CRITERIA.md §7). If the entry also fails another rule, the
+    exception is flagged for withdrawal in result['reconsider']."""
+    keep, keep_rules, result["excepted"], result["excepted_rules"] = [], [], [], []
     for msg, rule in zip(result["failures"], result["rules"]):
         exc = table.get((result["address"], rule))
-        if exc and exc["review"] >= today:
-            result["excepted"].append(f"{msg} (exception until {exc['review']}: {exc['reason']})")
-        elif exc:
-            keep.append(f"{msg} (exception expired on {exc['review']})")
-            keep_rules.append(rule)
+        if exc:
+            result["excepted"].append(f"{msg} (exception decided {exc['decided']}: {exc['reason']})")
+            result["excepted_rules"].append(rule)
         else:
             keep.append(msg)
             keep_rules.append(rule)
     result["failures"], result["rules"] = keep, keep_rules
+    result["reconsider"] = bool(result["excepted"] and keep)
 
 
 def short(v, n=80):
@@ -238,6 +275,15 @@ def report(results, schema_errors, when, cmp=None):
         for r in excepted:
             lines.append(f"| {r['name']} | " + "<br>".join(r["excepted"]) + " |")
         lines.append("")
+    reconsider = [r for r in results if r.get("reconsider")]
+    if reconsider:
+        lines += ["## Exceptions to withdraw", "",
+                  "These entries have an exception and also fail another rule. Proposal: withdraw the "
+                  "exception and handle the entry like any other failing entry (CRITERIA.md §7).", "",
+                  "| Entry | Exception | Other findings |", "|---|---|---|"]
+        for r in reconsider:
+            lines.append(f"| {r['name']} | " + "<br>".join(r["excepted"]) + " | " + "<br>".join(r["failures"]) + " |")
+        lines.append("")
     if failing:
         lines += ["## Failing entries", "", "| Entry | Group | Address | Findings |", "|---|---|---|---|"]
         for r in failing:
@@ -273,11 +319,11 @@ def main(src, dst_json, dst_md):
     entries = [e for g in V.GROUPS for e in doc.get(g, [])]
     exceptions, exc_errors = load_exceptions()
     schema_errors = schema_errors + exc_errors
-    today = now.strftime("%Y-%m-%d")
+    use_since = (now - timedelta(days=USE_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
     results = []
     for e in entries:
-        r = scan_entry(e, cutoff)
-        apply_exceptions(r, exceptions, today)
+        r = scan_entry(e, cutoff, use_since)
+        apply_exceptions(r, exceptions)
         results.append(r)
         print(("FAIL " if r["failures"] else "ok   ") + r["name"] + "".join("\n     - " + x for x in r["failures"]))
     cmp = compare_with_pin(doc)

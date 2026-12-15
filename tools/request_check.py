@@ -116,7 +116,7 @@ def check_ledger(req):
     cutoff = (datetime.now(timezone.utc) - timedelta(days=SC.ACTIVE_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
     r = SC.scan_entry({"name": req["name"], "address": req["address"], "category": "others"}, cutoff)
     table, _ = SC.load_exceptions()
-    SC.apply_exceptions(r, table, datetime.now(timezone.utc).strftime("%Y-%m-%d"))
+    SC.apply_exceptions(r, table)
     site = next((s for s in r.get("sites", []) if origin(s["origin"]) == req["website"]), None)
     if site is None:
         r["failures"].append(f"{code(req['website'])} is not in the dApp definition's claimed_websites")

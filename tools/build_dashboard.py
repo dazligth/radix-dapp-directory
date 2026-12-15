@@ -99,7 +99,12 @@ def main(scan_path, proposals_path, outdir, public_base_url=""):
                 "tags": e.get("tags", []), "md_name": md.get("name"), "description": md.get("description"),
                 "icon": icon, "icon_pinned": pinned_icon,
                 "sites": [{"origin": x["origin"], "verified": bool(x.get("verified"))} for x in sites],
-                "in_pin": addr in old, "marks": []}
+                "in_pin": addr in old, "marks": [],
+                "components": results.get(addr, {}).get("components"),
+                "use_30d": results.get(addr, {}).get("use_30d"),
+                "use_capped": results.get(addr, {}).get("use_capped", False),
+                # read-only tools: their component transactions say nothing about use (CRITERIA.md §3)
+                "read_only": "activity" in results.get(addr, {}).get("excepted_rules", [])}
 
     for addr, e in old.items():
         entries[addr] = card(addr, e)
@@ -122,6 +127,9 @@ def main(scan_path, proposals_path, outdir, public_base_url=""):
                                "unless fixed (CRITERIA.md §5)", "findings": r["failures"]})
         if r and r.get("excepted"):
             c["exceptions"] = r["excepted"]
+            if r.get("reconsider"):
+                c["marks"].append({"kind": "fails", "text": "has an exception but fails another rule: "
+                                   "proposal to withdraw the exception (CRITERIA.md §7)", "findings": r["failures"]})
         d = drift.get(c["name"]) or drift.get(new.get(addr, {}).get("name", ""))
         if d:
             c["marks"].append({"kind": "drift", "text": "on-ledger state changed since the pin", "findings": d})

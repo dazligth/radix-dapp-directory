@@ -47,6 +47,11 @@ The scan cannot tell a tool from other dApps. It applies the activity check to e
 that claims components. A tool whose claimed components are not meant to see regular transactions
 fails that check although it is maintained; such a case needs an exception (§7).
 
+Use of a read-only tool leaves no trace on the ledger, so there is no on-ledger measure of whether
+it is used. The dashboard shows a usage figure (user transactions on the claimed components in the
+last 30 days) for dApps with their own components. The figure is an indication of use, not a
+criterion.
+
 ## 4. Highlighted
 
 "Highlighted" is reserved for a small number of maintained, widely used services that meet every
@@ -91,12 +96,13 @@ removal notice (§5). Maintainers can also grant one on their own when they see 
 weekly scan.
 
 **How it is recorded.** Every exception is an entry in [`exceptions.json`](exceptions.json) with the
-dApp, the rule it covers (`metadata`, `website`, `icon` or `activity`), the reason, the date of the
-decision and a review date at most one year later. The entry is committed to this repository, so the
-decision and its date stay in the history. The weekly scan and the request pre-check name
-the exceptions they applied, with their reasons; the dashboard shows them in a collapsed note on the
-entry.
+dApp, the rule it covers (`metadata`, `website`, `icon` or `activity`), the reason and the date of the
+decision. The entry is committed to this repository, so the decision and its date stay in the
+history. The weekly scan and the request pre-check name the exceptions they applied, with their
+reasons; the dashboard shows them in a collapsed note on the entry.
 
-**When it ends.** On the review date the finding counts again and the usual notice (§5) applies,
-unless the maintainers renew the exception with a new review date. An exception also ends when the
-dApp's situation changes so that the reason no longer holds.
+**When it ends.** An exception has no expiry date: the weekly scan checks every entry against all
+other rules anyway. If an entry with an exception fails another rule, the scan report and the
+dashboard name that finding and propose to withdraw the exception. The maintainers decide; a
+withdrawn exception is removed from `exceptions.json` and the entry is handled like any other
+failing entry (§5). An exception also ends when the reason no longer holds.
