@@ -110,7 +110,7 @@ function facts(){
   const leave=D.entries.filter(c=>has(c,"removed")||has(c,"fails")).length;
   const join=D.entries.filter(c=>has(c,"added")).length;
   const changed=D.entries.filter(c=>has(c,"changed")||has(c,"drift")).length;
-  const t=[["",live.length,`in the live release (${live.filter(c=>c.group==="highlighted").length} highlighted)`],
+  const t=[["",live.length,`in the live release (${live.filter(c=>c.group==="highlighted").length} highlighted; at most ${D.max_entries})`],
     ["d",leave,"would leave with the next release"],["k",join,"would join (merged on main)"],
     ["p",changed,"changed since the release"],["r",D.proposals.length,"open proposals to decide"]];
   $("tiles").innerHTML=t.map(([c,n,l])=>`<div class="tile ${c}"><b>${n}</b><span>${esc(l)}</span></div>`).join("");

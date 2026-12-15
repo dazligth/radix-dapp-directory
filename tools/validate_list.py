@@ -2,7 +2,8 @@
 
 The iOS wallet decodes the whole list in one go: one malformed entry, an invalid
 address or a duplicate address breaks the entire directory. This check rejects
-everything the wallets cannot decode, plus the formal parts of CRITERIA.md.
+everything the wallets cannot decode, plus the formal parts of CRITERIA.md, including
+the maximum number of entries.
 
 Usage: python tools/validate_list.py list.json
 Exit code 0 = valid, 1 = invalid.
@@ -12,6 +13,7 @@ import re
 import sys
 
 GROUPS = ("highlighted", "others")
+MAX_ENTRIES = 50  # CRITERIA.md §1; to be agreed with the wallet maintainers
 CATEGORIES = {"defi", "utility", "dao", "nft", "meme"}
 ADDRESS = re.compile(r"^account_rdx1[02-9ac-hj-np-z]+$")
 CHARSET = "qpzry9x8gf2tvdw0s3jn54khce6mua7l"
@@ -90,6 +92,9 @@ def validate(doc):
             unknown = set(e) - {"name", "address", "tags", "category", "dAppCategory", "iconUrl"}
             if unknown:
                 errors.append(f"{where}: unknown keys {sorted(unknown)}")
+    total = sum(len(doc[g]) for g in GROUPS if isinstance(doc.get(g), list))
+    if total > MAX_ENTRIES:
+        errors.append(f"the list has {total} entries; at most {MAX_ENTRIES} are allowed (CRITERIA.md §1)")
     return errors
 
 

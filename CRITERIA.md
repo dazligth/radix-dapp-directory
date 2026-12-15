@@ -23,6 +23,12 @@ Out of scope:
 - Testnet-only projects and announcements without a live mainnet product
 - Anything that imitates another project or misleads users
 
+**Size.** The directory lists at most **50** entries, so that it stays easy to use in the wallet.
+The limit is set in agreement with the wallet maintainers and can change with them. When the
+directory is full, a new entry is added only when another one leaves; the maintainers decide by
+these criteria and the code of honour (§8). The validation (`tools/validate_list.py`) rejects a list
+with more entries.
+
 ## 2. Technical requirements
 
 Checked automatically every week (`tools/scan.py`) and before every release (`tools/validate_list.py`):

@@ -170,6 +170,7 @@ def main(scan_path, proposals_path, outdir, public_base_url=""):
         "endpoint": (public_base_url.rstrip("/") + "/list") if public_base_url else None,
         "schema_errors": scan.get("schema_errors", []),
         "proposals": proposals,
+        "max_entries": V.MAX_ENTRIES,
         "entries": sorted(entries.values(), key=lambda c: (c["group"] != "highlighted", c["name"].lower())),
     }
     with open(os.path.join(ROOT, "dashboard", "template.html"), encoding="utf-8") as f:

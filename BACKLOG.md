@@ -29,6 +29,9 @@
   cap, shorten the window step by step (30 to 20, 10, then 7 days; `USE_DAYS` in `tools/scan.py`)
   instead of raising the cap, so the scan stays fast and the ranking stays readable. Update the
   wording on the dashboard and in CRITERIA.md §3 with it.
+- [ ] Agree the maximum number of entries with the wallet maintainers. It is set to 50 for now
+  (`MAX_ENTRIES` in `tools/validate_list.py`, CRITERIA.md §1), about the size of the list before
+  this review.
 
 ## Done
 
