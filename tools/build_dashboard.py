@@ -120,8 +120,6 @@ def main(scan_path, proposals_path, outdir, public_base_url=""):
         if r and r.get("failures") and addr in new:
             c["marks"].append({"kind": "fails", "text": "fails the inclusion criteria: removed at the next pin "
                                "unless fixed (CRITERIA.md §5)", "findings": r["failures"]})
-        if r and r.get("excepted"):
-            c["exceptions"] = r["excepted"]
         d = drift.get(c["name"]) or drift.get(new.get(addr, {}).get("name", ""))
         if d:
             c["marks"].append({"kind": "drift", "text": "on-ledger state changed since the pin", "findings": d})

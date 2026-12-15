@@ -128,13 +128,12 @@ function card(c){
   const logo=c.icon?`<img class="logo" src="${esc(c.icon)}" alt="" width="48" height="48" loading="lazy" data-ini="${esc(ini(c.name))}">`:`<span class="logo ph">${esc(ini(c.name))}</span>`;
   const iconNote=c.icon&&!c.icon_pinned?` · icon not pinned (live)`:"";
   const sites=c.sites.length?`<ul class="sites">${c.sites.map(s=>`<li><span class="${s.verified?"ok":"no"}">${s.verified?"✓":"✗"}</span> ${esc(s.origin.replace(/^https:\/\//,""))}</li>`).join("")}</ul>`:"";
-  const exc=c.exceptions&&view==="next"?`<div class="mark mut">Exception: ${c.exceptions.map(esc).join("; ")}</div>`:"";
   return `<article class="${cls}">
 <div class="top">${logo}<div><h3>${esc(c.name)}</h3><div class="meta">${esc(c.dAppCategory)}${c.md_name&&c.md_name.trim()!==c.name?` · on ledger: ${esc(c.md_name)}`:""}${iconNote}</div></div></div>
 ${c.description?`<p class="desc">${esc(c.description)}</p>`:""}
 <div class="tags">${c.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
 ${sites}<div class="addr"><code>${esc(c.address)}</code></div>
-${marks.map(mark).join("")}${exc}
+${marks.map(mark).join("")}
 </article>`;
 }
 
