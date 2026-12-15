@@ -1,0 +1,46 @@
+{
+  "highlights": [
+    {
+      "address": "account_rdx128y905cfjwhah5nm8mpx5jnlkshmlamfdd92qnqpy6pgk428qlqxcf",
+      "name": "Astrolescent",
+      "reason": "Swap aggregator with the highest usage figure in the directory: 1000+ user transactions on its components in 30 days (scan of 15 Dec 2026).",
+      "recorded": "2026-12-15"
+    },
+    {
+      "address": "account_rdx12x2ecj3kp4mhq9u34xrdh7njzyz0ewcz4szv0jw5jksxxssnjh7z6z",
+      "name": "Ociswap",
+      "reason": "The most used service on Radix in the maintainers' ledger census of Oct 2026, covering the previous 12 months: its pools are among the top 3 in every group, about 1,900 pool instances. The dashboard's 30-day figure counts only its claimed components and understates its use.",
+      "recorded": "2026-12-15"
+    },
+    {
+      "address": "account_rdx12x2a5dft0gszufcce98ersqvsd8qr5kzku968jd50n8w4qyl9awecr",
+      "name": "Defiplaza",
+      "reason": "One of the three most used DEXs in the maintainers' ledger census of Oct 2026, covering the previous 12 months, including the Project Ignition pools; about 33k USD TVL.",
+      "recorded": "2026-12-15"
+    },
+    {
+      "address": "account_rdx1297h89vgxt5wjvj9hf2w99rfepty2vg4fny6h7t3pxe5kencyml39p",
+      "name": "RadixScan",
+      "reason": "Community-hosted Radix dashboard and explorer: after RDX Works and the Radix Foundation wound down, the community re-hosted the dashboard here. A backbone service for Radix users. Read-only tool: its use is not measurable on the ledger.",
+      "recorded": "2026-12-15"
+    },
+    {
+      "address": "account_rdx1283533slsjtx5r5efdj8c9864vsrg3p3vrw9cr25qyq8f0adlvvuc7",
+      "name": "Genkipool Radix Community",
+      "reason": "Widely used community dashboard, very useful for the community. Read-only tool: its use is not measurable on the ledger.",
+      "recorded": "2026-12-15"
+    },
+    {
+      "address": "account_rdx16x5l69u3cpuy59g8n0g7xpv3u3dfmxcgvj8t7y2ukvkjn8pjz2v492",
+      "name": "Shardspace",
+      "reason": "Brings the Radix Wallet to the desktop with user tools; useful for the community. Read-only tool: its use is not measurable on the ledger.",
+      "recorded": "2026-12-15"
+    },
+    {
+      "address": "account_rdx1280jw5unz0w3ktmrfpenym6fjxfs7gqedf2rsyqnsgc888ue66ktwl",
+      "name": "rlyfun",
+      "reason": "Launchpad with many instances in the maintainers' ledger census of Oct 2026, covering the previous 12 months (about 2,400) but little ongoing use. Currently fails §2 (website, icon).",
+      "recorded": "2026-12-15"
+    }
+  ]
+}

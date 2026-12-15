@@ -2,9 +2,9 @@ name: Validate list.json
 
 on:
   push:
-    paths: [list.json, exceptions.json, tools/validate_list.py, tools/scan.py]
+    paths: [list.json, exceptions.json, highlights.json, tools/validate_list.py, tools/scan.py]
   pull_request:
-    paths: [list.json, exceptions.json, tools/validate_list.py, tools/scan.py]
+    paths: [list.json, exceptions.json, highlights.json, tools/validate_list.py, tools/scan.py]
 
 permissions:
   contents: read
@@ -21,3 +21,6 @@ jobs:
       - name: Validate exceptions.json
         run: |
           python -c "import sys; sys.path.insert(0, 'tools'); import scan; t, e = scan.load_exceptions(); print(*e, sep='\n'); print(len(t), 'exceptions'); sys.exit(1 if e else 0)"
+      - name: Validate highlights.json
+        run: |
+          python -c "import sys, json; sys.path.insert(0, 'tools'); import scan; doc = json.load(open('list.json', encoding='utf-8')); h, e = scan.check_highlights(doc); print(*e, sep='\n'); print(len(h), 'highlight reasons'); sys.exit(1 if e else 0)"

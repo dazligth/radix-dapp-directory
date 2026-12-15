@@ -52,7 +52,9 @@ criterion.
 ## 4. Highlighted
 
 "Highlighted" is reserved for a small number of maintained, widely used services that meet every
-requirement above. The maintainers decide which ones.
+requirement above. The maintainers decide which ones. The reason for every highlight is recorded in
+[`highlights.json`](highlights.json) with the evidence it rests on (§8); the dashboard shows it on
+the entry. A highlighted entry without a recorded reason fails validation.
 
 ## 5. Removal and re-admission
 
@@ -107,3 +109,24 @@ other rules anyway. If an entry with an exception fails another rule, the scan r
 dashboard name that finding and propose to withdraw the exception. The maintainers decide; a
 withdrawn exception is removed from `exceptions.json` and the entry is handled like any other
 failing entry (§5). An exception also ends when the reason no longer holds.
+
+## 8. Code of honour for maintainers
+
+These rules bind the maintainers in every decision about the directory: additions, removals,
+highlights and exceptions. They also give dApp teams the grounds on which a decision can be asked
+for or challenged.
+
+1. **Same facts, same decision.** Before deciding a case, the maintainers look at every entry in
+   the same situation and decide them alike. Where they decide differently, they write down why.
+2. **Reasons in writing, with a section.** Every decision names the section of these criteria it
+   rests on. A request or proposal is declined only with a comment that names the criterion it
+   does not meet. Highlights (`highlights.json`) and exceptions (`exceptions.json`) keep their
+   reason in this repository.
+3. **The dApp, not the person.** Decisions rest on what the dApp does and how it meets these
+   criteria, not on who runs it, their reputation or their role in the community.
+4. **Conflicts of interest.** A maintainer with a tie to a dApp (team member, investor, paid work,
+   close personal tie) says so and takes no part in the decision about it.
+5. **Evidence over assumptions.** A reason states what was checked: ledger data, website, scan.
+   Where it rests on an assumption that cannot be measured, it says so.
+6. **Open to objections.** The list, the criteria and the decisions are presented to the community.
+   Objections and additions get a written answer and can change a decision.

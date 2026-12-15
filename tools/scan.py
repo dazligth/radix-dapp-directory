@@ -169,6 +169,25 @@ def load_exceptions(path="exceptions.json"):
     return table, errors
 
 
+def check_highlights(doc, path="highlights.json"):
+    """Every highlighted entry needs a recorded reason (CRITERIA.md §4, §8). Returns ({address: reason}, errors)."""
+    if not os.path.exists(path):
+        return {}, [f"{path} is missing"]
+    with open(path, encoding="utf-8") as f:
+        items = json.load(f).get("highlights", [])
+    reasons, errors = {}, []
+    for i, x in enumerate(items):
+        missing = [k for k in ("address", "name", "reason", "recorded") if not x.get(k)]
+        if missing:
+            errors.append(f"{path} entry {i}: missing {missing}")
+            continue
+        reasons[x["address"]] = x["reason"]
+    for e in doc.get("highlighted", []):
+        if e["address"] not in reasons:
+            errors.append(f"highlighted entry {e['name']} has no reason in {path}")
+    return reasons, errors
+
+
 def apply_exceptions(result, table):
     """Moves failures covered by an exception to result['excepted'].
 
@@ -334,7 +353,8 @@ def main(src, dst_json, dst_md):
     cutoff = (now - timedelta(days=ACTIVE_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
     entries = [e for g in V.GROUPS for e in doc.get(g, [])]
     exceptions, exc_errors = load_exceptions()
-    schema_errors = schema_errors + exc_errors
+    _, hl_errors = check_highlights(doc)
+    schema_errors = schema_errors + exc_errors + hl_errors
     use_since = (now - timedelta(days=USE_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
     results = []
     for e in entries:

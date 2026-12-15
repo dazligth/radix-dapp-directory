@@ -21,6 +21,7 @@ from urllib.parse import quote
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import audit as A  # noqa: E402
 import pin as P  # noqa: E402
+import scan as SC  # noqa: E402
 import validate_list as V  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -68,6 +69,7 @@ def main(scan_path, proposals_path, outdir, public_base_url=""):
     old, new = index(pinned), index(current)
     results = {r["address"]: r for r in scan.get("results", [])}
     drift = (scan.get("since_pin") or {}).get("drift", {})
+    highlights, _ = SC.check_highlights(current, os.path.join(ROOT, "highlights.json"))
 
     entries, live_md = {}, {}
 
@@ -125,6 +127,8 @@ def main(scan_path, proposals_path, outdir, public_base_url=""):
         if r and r.get("failures") and addr in new:
             c["marks"].append({"kind": "fails", "text": "fails the inclusion criteria: removed with the next release "
                                "unless fixed (CRITERIA.md §5)", "findings": r["failures"]})
+        if addr in highlights and c["group"] == "highlighted":
+            c["highlight"] = highlights[addr]
         if r and r.get("excepted"):
             c["exceptions"] = r["excepted"]
             if r.get("reconsider"):
