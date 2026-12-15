@@ -38,6 +38,7 @@ MAX_COMPONENTS = 25
 ACTIVE_DAYS = 365
 USE_DAYS = 30
 USE_CAP = 1000  # stop counting there; the dashboard shows "1000+"
+USE_MAX_COMPONENTS = 100  # large DEXs claim many pools; counting stops at USE_CAP anyway
 
 
 def retry(fn, *args, ok=lambda r: r, tries=2):
@@ -55,7 +56,7 @@ def retry(fn, *args, ok=lambda r: r, tries=2):
 def usage(comps, since):
     """Distinct user transactions since `since` touching any of the components. Returns (count, capped)."""
     seen = set()
-    for c in comps[:MAX_COMPONENTS]:
+    for c in comps[:USE_MAX_COMPONENTS]:
         cursor = None
         while True:
             body = {"affected_global_entities_filter": [c], "order": "Desc", "limit_per_page": 100, "kind_filter": "User"}
