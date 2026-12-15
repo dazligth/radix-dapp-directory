@@ -188,6 +188,22 @@ def check_highlights(doc, path="highlights.json"):
     return reasons, errors
 
 
+def load_notices(path="notices.json"):
+    """Known trust assumptions and audits per dApp (CRITERIA.md §9). Returns ({address: notice}, errors)."""
+    if not os.path.exists(path):
+        return {}, []
+    with open(path, encoding="utf-8") as f:
+        items = json.load(f).get("notices", [])
+    notices, errors = {}, []
+    for i, x in enumerate(items):
+        missing = [k for k in ("address", "name", "notice", "source", "recorded") if not x.get(k)]
+        if missing:
+            errors.append(f"{path} entry {i}: missing {missing}")
+            continue
+        notices[x["address"]] = x
+    return notices, errors
+
+
 def apply_exceptions(result, table):
     """Moves failures covered by an exception to result['excepted'].
 
@@ -354,7 +370,8 @@ def main(src, dst_json, dst_md):
     entries = [e for g in V.GROUPS for e in doc.get(g, [])]
     exceptions, exc_errors = load_exceptions()
     _, hl_errors = check_highlights(doc)
-    schema_errors = schema_errors + exc_errors + hl_errors
+    _, notice_errors = load_notices()
+    schema_errors = schema_errors + exc_errors + hl_errors + notice_errors
     use_since = (now - timedelta(days=USE_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
     results = []
     for e in entries:

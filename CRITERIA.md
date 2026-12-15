@@ -71,12 +71,21 @@ the entry. A highlighted entry without a recorded reason fails validation.
 
 ## 6. How to request a change
 
-Open an issue with the [**dApp request** form](https://github.com/dazligth/radix-dapp-directory/issues/new?template=dapp-request.yml): one request per dApp, made by its team,
-with the dApp definition address. A pre-check runs on every new or edited request and comments the
-result of the technical checks (§2, §3). A request that passes becomes a pull request that proposes
-the change to `list.json` for the next release. The maintainers decide: they check the scope (§1) and
-merge or close the pull request. Merged changes show in the weekly scan's diff to the live release and go
-live with the next release (see README).
+Open an issue with the
+[**dApp request** form](https://github.com/dazligth/radix-dapp-directory/issues/new?template=dapp-request.yml):
+one request per dApp, made by its team, with the dApp definition address. A maintainer can submit a
+request on behalf of a team that asked elsewhere, for example in a chat; the request then names
+that source (§8.2).
+
+A pre-check runs on every new or edited request and comments the result of the technical checks
+(§2, §3). The name in the directory is always taken from the dApp definition on the ledger, never
+from the request; later changes on the ledger show in the weekly scan and are taken over by the
+maintainers.
+
+A request that passes becomes a pull request that proposes the change to `list.json` for the next
+release. The maintainers decide: they check the scope (§1) and merge or close the pull request.
+Merged changes show in the weekly scan's diff to the live release and go live with the next release
+(see README).
 
 ## 7. Exceptions
 
@@ -136,3 +145,12 @@ for or challenged.
    Where it rests on an assumption that cannot be measured, it says so.
 6. **Open to objections.** The list, the criteria and the decisions are presented to the community.
    Objections and additions get a written answer and can change a decision.
+
+## 9. Notices and disclaimer
+
+Being listed is not an endorsement and not a security audit. Every dApp is used at the user's own
+risk. Where a dApp has a known trust assumption, for example keys held by its operator that can
+move users' assets, or a known security audit, the maintainers record it as a notice in
+[`notices.json`](notices.json) with its source (§8.5). The dashboard shows notices on the entry. A
+notice is information for users, not a reason for removal; a trust assumption that the team hides
+or denies is a matter for §1 (anything that misleads users).

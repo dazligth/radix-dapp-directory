@@ -19,6 +19,8 @@ a{color:inherit}
 code{font-size:13px;overflow-wrap:anywhere}
 .mut{color:var(--mut)}
 .usage{font-size:15px;margin:10px 0 0}
+.notice{font-size:13px;border:1px solid var(--p);border-left:5px solid var(--p);border-radius:6px;padding:7px 9px}
+.notice b{text-transform:uppercase;font-size:11px;letter-spacing:.04em;margin-right:4px}
 .exc{font-size:12px;color:var(--mut)}
 .exc summary{cursor:pointer;width:max-content}
 .exc p{margin:4px 0 0}
@@ -72,6 +74,7 @@ footer a{margin-right:16px}
 <h1>Radix Wallet dApp directory</h1>
 <div class="facts" id="facts"></div>
 <p class="mut">The live release is what the wallet gets. Marked cards show what would change with the next release: changes already merged into <code>list.json</code>, entries that fail the inclusion criteria, on-ledger changes since the release, and open proposals from dApp requests, which the maintainers still have to decide on.</p>
+<p class="mut"><b>Being listed is not an endorsement and not a security audit. Use any dApp at your own risk.</b> Known trust assumptions and audits are shown as a notice on the entry (criteria §9).</p>
 <div class="tiles" id="tiles"></div>
 <p class="apply"><a class="cta" href="https://github.com/dazligth/radix-dapp-directory/issues/new?template=dapp-request.yml">Request a listing</a><span class="mut">For dApp teams: add, change or remove an entry. Requests are pre-checked against the <a href="https://github.com/dazligth/radix-dapp-directory/blob/main/CRITERIA.md">inclusion criteria</a>.</span></p>
 </div></header>
@@ -145,6 +148,7 @@ function card(c){
 ${c.description?`<p class="desc">${esc(c.description)}</p>`:""}
 <div class="tags">${c.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
 ${sites}<div class="addr"><code>${esc(c.address)}</code></div>
+${c.notice?`<div class="notice"><b>Notice</b> ${esc(c.notice.text)} <span class="mut">Source: ${esc(c.notice.source)}</span></div>`:""}
 ${c.highlight?`<details class="exc"><summary>highlighted (criteria §4)</summary><p>${esc(c.highlight)}</p></details>`:""}
 ${c.exceptions?`<details class="exc"><summary>exception (criteria §7)</summary>${c.exceptions.map(x=>`<p>${esc(x)}</p>`).join("")}</details>`:""}
 ${marks.map(mark).join("")}

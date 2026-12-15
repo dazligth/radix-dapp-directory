@@ -40,6 +40,7 @@ All are verified both ways (`radix.json` and `claimed_websites`).
 | `CRITERIA.md` | Inclusion criteria (adopted 14 Dec 2026) |
 | `exceptions.json` | Exceptions to single rules, with reason and date of the decision (CRITERIA.md §7) |
 | `highlights.json` | The reason and evidence for every highlighted entry (CRITERIA.md §4, §8) |
+| `notices.json` | Known trust assumptions and audits, shown on the dashboard (CRITERIA.md §9) |
 | `BACKLOG.md` | Open tasks for this project |
 | `data/list-2026-12-12.json` | Snapshot of the list served by the endpoint on 12 Dec 2026 |
 | `data/audit-2026-12-12.json` | Raw measurement results |
@@ -102,11 +103,14 @@ python tools/scan.py list.json scan.json scan-report.md
    proposals. A toggle shows the live release alone. `dashboard.yml` rebuilds it on every push to `main`,
    daily, after each request and when a pull request is closed.
 6. **Requests.** dApp teams use the [**dApp request** form](https://github.com/dazligth/radix-dapp-directory/issues/new?template=dapp-request.yml)
-   (also linked from the review page). `request.yml` pre-checks every new or edited request with the weekly scan's checks and
+   (also linked from the dashboard). `request.yml` pre-checks every new or edited request with the weekly scan's checks and
    comments the result. When it passes, it opens a pull request labelled `proposal` that changes
    `list.json`: the proposal for the next release. When it fails, the issue is labelled `needs-work` and an
    open proposal is closed. The maintainers decide by merging or closing; the weekly scan report lists
-   the open proposals.
+   the open proposals. The name for `list.json` always comes from the ledger. A maintainer can
+   submit on behalf of a team (with the source); the pre-check accepts that only from a maintainer
+   of this repository. A tool that fails only the activity rule needs an exception first: add it to
+   `exceptions.json` in a commit, then edit the issue to run the pre-check again.
 
 ### Served list format
 

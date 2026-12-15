@@ -23,14 +23,18 @@ import validate_list as V  # noqa: E402
 
 FIELDS = {
     "Request": "action",
-    "dApp name": "name",
     "dApp definition address": "address",
     "Website verified with radix.json": "website",
     "dAppCategory": "category",
     "Tags": "tags",
     "Anything else": "notes",
+    "Submitted by": "submitted_by",
+    "Source": "source",
     "Confirmation": "confirmation",
 }
+ON_BEHALF = "A maintainer on behalf of the team"
+MAINTAINERS = {"OWNER", "MEMBER", "COLLABORATOR"}  # GitHub author_association of the issue author
+MAX_SOURCE = 200
 ACTIONS = {"Add", "Change", "Remove"}
 CATEGORY_NAMES = {"defi": "DeFi", "utility": "Utility", "dao": "DAO", "nft": "NFT", "meme": "Meme"}
 MAX_NAME, MAX_TAGS, MAX_TAG = 60, 5, 24
@@ -81,9 +85,6 @@ def read_request(form):
     action = form.get("action", "")
     if action not in ACTIONS:
         problems.append("the request type must be Add, Change or Remove")
-    name = clean(form.get("name", ""))
-    if not name or len(name) > MAX_NAME or "�" in name:
-        problems.append(f"the dApp name must be 1 to {MAX_NAME} characters")
     address = clean(form.get("address", ""))
     if not (V.ADDRESS.match(address) and V.valid_bech32m(address)):
         problems.append("the dApp definition address is not a valid mainnet account address")
@@ -99,8 +100,22 @@ def read_request(form):
         problems.append("the website must be an https URL")
     if "- [X]" not in form.get("confirmation", "") and "- [x]" not in form.get("confirmation", ""):
         problems.append("the confirmation box is not ticked")
-    return {"action": action, "name": name, "address": address, "category": category,
-            "tags": tags, "website": website}, problems
+    on_behalf = clean(form.get("submitted_by", "")) == ON_BEHALF
+    source = clean(form.get("source", ""))
+    if on_behalf and not source:
+        problems.append("a maintainer submitting on behalf of the team must name the source (CRITERIA.md §8.2)")
+    if len(source) > MAX_SOURCE:
+        problems.append(f"the source can have at most {MAX_SOURCE} characters")
+    return {"action": action, "name": "", "address": address, "category": category,
+            "tags": tags, "website": website, "on_behalf": on_behalf, "source": source}, problems
+
+
+def ledger_name(md_name):
+    """The name for list.json comes from the dApp definition on the ledger, never from the request."""
+    name = clean(md_name or "")
+    if not name or len(name) > MAX_NAME or not SAFE_TEXT.match(name):
+        return None
+    return name
 
 
 def find(doc, address):
@@ -114,7 +129,7 @@ def find(doc, address):
 def check_ledger(req):
     """The weekly scan's checks (CRITERIA.md §2 and §3), with the maintainers' exceptions."""
     cutoff = (datetime.now(timezone.utc) - timedelta(days=SC.ACTIVE_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    r = SC.scan_entry({"name": req["name"], "address": req["address"], "category": "others"}, cutoff)
+    r = SC.scan_entry({"name": "request", "address": req["address"], "category": "others"}, cutoff)
     table, _ = SC.load_exceptions()
     SC.apply_exceptions(r, table)
     site = next((s for s in r.get("sites", []) if origin(s["origin"]) == req["website"]), None)
@@ -125,12 +140,20 @@ def check_ledger(req):
     return r
 
 
+def submitter(req):
+    if req["on_behalf"]:
+        return f"a maintainer on behalf of the team; source: {code(req['source'])}"
+    return "a member of the dApp's team"
+
+
 def main(event_path, outdir):
     with open(event_path, encoding="utf-8") as f:
         issue = json.load(f)["issue"]
     number = int(issue["number"])
     form = parse_form(issue.get("body"))
     req, problems = read_request(form)
+    if req["on_behalf"] and issue.get("author_association") not in MAINTAINERS:
+        problems.append("only a maintainer of this repository can submit on behalf of a team")
 
     with open("list.json", encoding="utf-8") as f:
         doc = json.load(f)
@@ -148,18 +171,24 @@ def main(event_path, outdir):
         lines += ["", "Please edit the issue; the check runs again on every edit."]
     elif req["action"] == "Remove":
         result = "pass"
+        req["name"] = doc[group][index]["name"]
         lines += [f"Removal of {code(doc[group][index]['name'])} (`{req['address']}`, {group}) is proposed for "
                   "the next release. The maintainers decide by merging the pull request."]
     else:
         scan = check_ledger(req)
-        result = "fail" if scan["failures"] else "pass"
         md_name = scan.get("md_name")
+        req["name"] = ledger_name(md_name) or ""
+        if md_name and not req["name"]:
+            scan["failures"].append(f"the on-ledger name {code(md_name)} cannot be used in the list: 1 to "
+                                    f"{MAX_NAME} characters, letters, digits and plain punctuation")
+        result = "fail" if scan["failures"] else "pass"
         lines += [f"| | |", "|---|---|",
                   f"| Request | {req['action']} |",
-                  f"| Name | {code(req['name'])} (on ledger: {code(md_name) if md_name else 'none'}) |",
+                  f"| Name (from the ledger) | {code(md_name) if md_name else 'none'} |",
                   f"| Address | `{req['address']}` |",
                   f"| dAppCategory | {req['category']} |",
-                  f"| Tags | {', '.join(code(t) for t in req['tags']) or 'none'} |", ""]
+                  f"| Tags | {', '.join(code(t) for t in req['tags']) or 'none'} |",
+                  f"| Submitted by | {submitter(req)} |", ""]
         lines += ["**Websites claimed by the dApp definition**", ""]
         for s in scan.get("sites", []):
             lines.append(f"- {code(s['origin'])}: {'verified both ways' if s['verified'] else 'not verified'} "
@@ -184,6 +213,8 @@ def main(event_path, outdir):
             lines += ["**All technical criteria are met.** The change is proposed for the next release as a pull "
                       "request. Whether a dApp fits the scope (CRITERIA.md §1: services and platforms) is "
                       "decided by the maintainers when they review it."]
+        if scan.get("excepted"):
+            lines.append("")
         for m in scan.get("excepted", []):
             lines.append(f"- covered by an exception: {m}")
 
@@ -211,7 +242,8 @@ def main(event_path, outdir):
             with open(os.path.join(outdir, "commit-msg.txt"), "w", encoding="utf-8") as f:
                 f.write(f"{title}\n\nFrom request #{number}, pre-check passed.\n")
             with open(os.path.join(outdir, "pr-body.md"), "w", encoding="utf-8") as f:
-                f.write(f"Proposed by request #{number}; the pre-check passed (see the issue).\n\n"
+                f.write(f"Proposed by request #{number}; the pre-check passed (see the issue).\n"
+                        f"Submitted by {submitter(req)}.\n\n"
                         "Merge to accept: the change then shows in the weekly scan's diff to the live release "
                         "and goes live with the next release. Close to decline.\n\n"
                         f"Closes #{number}\n")

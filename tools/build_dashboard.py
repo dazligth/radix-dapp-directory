@@ -70,6 +70,7 @@ def main(scan_path, proposals_path, outdir, public_base_url=""):
     results = {r["address"]: r for r in scan.get("results", [])}
     drift = (scan.get("since_pin") or {}).get("drift", {})
     highlights, _ = SC.check_highlights(current, os.path.join(ROOT, "highlights.json"))
+    notices, _ = SC.load_notices(os.path.join(ROOT, "notices.json"))
 
     entries, live_md = {}, {}
 
@@ -127,6 +128,8 @@ def main(scan_path, proposals_path, outdir, public_base_url=""):
         if r and r.get("failures") and addr in new:
             c["marks"].append({"kind": "fails", "text": "fails the inclusion criteria: removed with the next release "
                                "unless fixed (CRITERIA.md §5)", "findings": r["failures"]})
+        if addr in notices:
+            c["notice"] = {"text": notices[addr]["notice"], "source": notices[addr]["source"]}
         if addr in highlights and c["group"] == "highlighted":
             c["highlight"] = highlights[addr]
         if r and r.get("excepted"):

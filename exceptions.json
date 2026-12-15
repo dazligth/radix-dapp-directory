@@ -48,6 +48,13 @@
       "rule": "activity",
       "reason": "Wallet for AI agents that act within set rules, a use case that fits Radix's asset-oriented transaction manifests. Claims no components; judged by its verified website.",
       "decided": "2026-12-15"
+    },
+    {
+      "address": "account_rdx128f2r3d0q8csk4sdl4tz728583eksr40kyq4jgzx9say5ude4h635l",
+      "name": "Signetix",
+      "rule": "activity",
+      "reason": "Useful tool: multisig orchestration for people and AI agents on Radix's native multisig accounts, currently used by the Radix DAO's PRAC to manage its treasury. Claims no components; judged by its verified website.",
+      "decided": "2026-12-16"
     }
   ]
 }

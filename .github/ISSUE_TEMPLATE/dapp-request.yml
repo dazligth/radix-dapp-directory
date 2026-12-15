@@ -8,6 +8,7 @@ body:
       value: |
         Please read the [inclusion criteria](../blob/main/CRITERIA.md) first. Only services and
         platforms are listed; pure NFT collections and tokens are not. One request per dApp.
+        The name and description are always taken from the dApp definition on the ledger.
   - type: dropdown
     id: action
     attributes:
@@ -16,12 +17,6 @@ body:
         - Add
         - Change
         - Remove
-    validations:
-      required: true
-  - type: input
-    id: name
-    attributes:
-      label: dApp name
     validations:
       required: true
   - type: input
@@ -59,10 +54,25 @@ body:
     id: notes
     attributes:
       label: Anything else
+  - type: dropdown
+    id: submitted_by
+    attributes:
+      label: Submitted by
+      options:
+        - A member of the dApp's team
+        - A maintainer on behalf of the team
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Only for a maintainer submitting on behalf of the team. Where and when did the team ask?
+      placeholder: e.g. Telegram message from the team, 15 Dec 2026
   - type: checkboxes
     id: team
     attributes:
       label: Confirmation
       options:
-        - label: I am part of the team behind this dApp, or the request is a removal of a broken entry.
+        - label: I am part of the team behind this dApp, or a maintainer submitting on its behalf, or the request is a removal of a broken entry.
           required: true
