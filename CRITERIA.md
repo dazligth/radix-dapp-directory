@@ -39,18 +39,13 @@ Checked automatically every week (`tools/scan.py`) and before every release (`to
 
 ## 3. Signs of life
 
-- dApps with their own components: at least one component transaction in the last 12 months.
-- Tools without components (dashboards, explorers): the verified website is enough, as long as it
-  is maintained.
+The dApp definition claims at least one component with a user transaction in the last 12 months.
+A dApp that claims no components, or whose components saw no transaction in that time, does not
+meet this rule. Tools without on-ledger activity of their own can be listed only with an exception
+(§7).
 
-The scan cannot tell a tool from other dApps. It applies the activity check to every dApp definition
-that claims components. A tool whose claimed components are not meant to see regular transactions
-fails that check although it is maintained; such a case needs an exception (§7).
-
-Use of a read-only tool leaves no trace on the ledger, so there is no on-ledger measure of whether
-it is used. The dashboard shows a usage figure (user transactions on the claimed components in the
-last 30 days) for dApps with their own components. The figure is an indication of use, not a
-criterion.
+The dashboard shows a usage figure for every dApp with claimed components: user transactions on
+those components in the last 30 days. The figure is an indication of use, not a criterion.
 
 ## 4. Highlighted
 
@@ -75,16 +70,20 @@ live with the next release (see README).
 
 ## 7. Exceptions
 
-The checks in §2 and §3 run automatically and only see the ledger and the websites. Where a check
-gives the wrong answer for a dApp, the maintainers can grant an exception from that one rule.
+The checks in §2 and §3 run automatically and only see the ledger and the websites. Where a rule
+does not fit a dApp, the maintainers can grant an exception from that one rule.
 
 **When an exception is granted.** All of these must hold:
 
 1. The dApp is in scope (§1) and meets every other requirement.
-2. The finding comes from a limit of the automatic check, not from a problem the dApp's team can
-   fix. Example: a tool that claims components which are not meant to see regular transactions
-   fails the activity check (§3) although its website is verified and maintained.
+2. The rule does not fit the kind of dApp, and its team cannot meet it by fixing something.
 3. The maintainers agree on the reason and can write it down in one or two sentences.
+
+The typical case is a **tool**: a dashboard, explorer, portal or other mostly read-only service.
+Using it leaves no trace on the ledger, so it cannot show activity (§3): it claims no components,
+or the components it claims are not meant to see regular transactions. A tool gets an exception
+from the activity rule only explicitly, entry by entry, and is then judged by its verified and
+maintained website (§2.2).
 
 A finding the team can fix (missing metadata, an unverified website, a broken icon) gets the notice
 in §5, not an exception.

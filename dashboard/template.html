@@ -128,7 +128,8 @@ function mark(m){
   return h+"</div>";
 }
 function use(c){
-  if(!c.components||c.read_only)return "tool: judged by its website";
+  if(c.read_only)return "tool: judged by its website";
+  if(!c.components)return "claims no components";
   if(c.use_30d==null)return "usage not available";
   return `${c.use_30d}${c.use_capped?"+":""} transactions in 30 days`;
 }

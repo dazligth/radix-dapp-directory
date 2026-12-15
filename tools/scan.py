@@ -5,7 +5,8 @@ Checks the automatable parts of CRITERIA.md:
   §2.2 at least one claimed website verified both ways (radix.json + claimed_websites)
   §2.3 icon_url loads through the wallet's image service
   §2.4 list entry is valid (tools/validate_list.py)
-  §3   dApps with components: a component transaction in the last 12 months
+  §3   a claimed component with a user transaction in the last 12 months
+       (no claimed components: fails; tools need an exception, §7)
 It also counts the user transactions of the last 30 days that touch the dApp's claimed
 components (a usage figure for the dashboard; not a criterion).
 Scope (services and platforms, no pure collections or tokens) needs a human and is
@@ -116,6 +117,8 @@ def scan_entry(entry, cutoff, use_since=None):
 
     comps = [e for e in (md.get("claimed_entities") or []) if e.startswith("component_")]
     out["components"] = len(comps)
+    if not comps:
+        fail("claims no components, so it shows no on-ledger activity", "activity")
     if comps:
         last = None
         for c in comps[:MAX_COMPONENTS]:

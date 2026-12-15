@@ -4,8 +4,36 @@
       "address": "account_rdx16x5l69u3cpuy59g8n0g7xpv3u3dfmxcgvj8t7y2ukvkjn8pjz2v492",
       "name": "Shardspace",
       "rule": "activity",
-      "reason": "Dashboard and user tools; its claimed components are not expected to see regular transactions. Judged by its verified websites, like other tools.",
+      "reason": "Tool provider (dashboard and user tools). Its claimed components are not meant to see regular transactions. Judged by its verified websites.",
       "decided": "2026-12-14"
+    },
+    {
+      "address": "account_rdx1283533slsjtx5r5efdj8c9864vsrg3p3vrw9cr25qyq8f0adlvvuc7",
+      "name": "Genkipool Radix Community",
+      "rule": "activity",
+      "reason": "Tool without on-ledger activity of its own; claims no components. Judged by its verified website.",
+      "decided": "2026-12-15"
+    },
+    {
+      "address": "account_rdx1297h89vgxt5wjvj9hf2w99rfepty2vg4fny6h7t3pxe5kencyml39p",
+      "name": "RadixScan",
+      "rule": "activity",
+      "reason": "Tool without on-ledger activity of its own; claims no components. Judged by its verified website.",
+      "decided": "2026-12-15"
+    },
+    {
+      "address": "account_rdx168vngzkultc5p5vzhusss4csfc3rwmtkqh5v7fjapfg5xsak649g5x",
+      "name": "Notix",
+      "rule": "activity",
+      "reason": "Tool without on-ledger activity of its own; claims no components. Judged by its verified website.",
+      "decided": "2026-12-15"
+    },
+    {
+      "address": "account_rdx12840cvuphs90sfzapuuxsu45qx5nalv9p5m43u6nsu4nwwtlvk7r9t",
+      "name": "RadXplorer",
+      "rule": "activity",
+      "reason": "Tool without on-ledger activity of its own; claims no components. Judged by its verified website.",
+      "decided": "2026-12-15"
     }
   ]
 }

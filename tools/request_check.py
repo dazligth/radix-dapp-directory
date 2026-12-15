@@ -169,12 +169,16 @@ def main(event_path, outdir):
         lines += ["", f"**Icon:** {code(scan.get('icon', 'no icon_url'))}  ",
                   f"**Claimed components:** {scan.get('components', 0)}"
                   + (f", last transaction {code((scan.get('component_last_tx') or 'none')[:10])}"
-                     if scan.get("components") else " (tools without components need a verified website)"), ""]
+                     if scan.get("components") else ""), ""]
         if scan["failures"]:
             lines += ["**Not met yet** ([criteria](../blob/main/CRITERIA.md)):", ""]
             lines += [f"- {m}" for m in scan["failures"]]
             lines += ["", "Fix these in the dApp definition or on the website, then edit this issue to run "
                       "the check again."]
+            if "activity" in scan.get("rules", []):
+                lines += ["", "If your dApp is a tool without on-ledger activity of its own (a dashboard, "
+                          "explorer or other read-only service), say so in this issue: the maintainers can "
+                          "grant an exception from the activity rule (CRITERIA.md §7)."]
         else:
             lines += ["**All technical criteria are met.** The change is proposed for the next release as a pull "
                       "request. Whether a dApp fits the scope (CRITERIA.md §1: services and platforms) is "
