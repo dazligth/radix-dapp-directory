@@ -43,6 +43,10 @@ Checked automatically every week (`tools/scan.py`) and before every pin (`tools/
 - Tools without components (dashboards, explorers): the verified website is enough, as long as it
   is maintained.
 
+The scan cannot tell a tool from other dApps. It applies the activity check to every dApp definition
+that claims components. A tool whose claimed components are not meant to see regular transactions
+fails that check although it is maintained; such a case needs an exception (§7).
+
 ## 4. Highlighted
 
 "Highlighted" is reserved for a small number of maintained, widely used services that meet every
@@ -66,9 +70,33 @@ live with the next pin (see README).
 
 ## 7. Exceptions
 
-Where a rule does not fit a dApp, the maintainers can grant an exception. Every exception is recorded
-in [`exceptions.json`](exceptions.json) with the dApp, the rule it covers (`metadata`, `website`,
-`icon` or `activity`), the reason, the date of the decision and a review date at most one year
-later. The weekly scan lists applied exceptions in its report; once the review date has passed, the
-finding counts again. Exceptions never cover the scope rule (§1) or a list entry the wallets cannot
-decode (§2.4).
+The checks in §2 and §3 run automatically and only see the ledger and the websites. Where a check
+gives the wrong answer for a dApp, the maintainers can grant an exception from that one rule.
+
+**When an exception is granted.** All of these must hold:
+
+1. The dApp is in scope (§1) and meets every other requirement.
+2. The finding comes from a limit of the automatic check, not from a problem the dApp's team can
+   fix. Example: a tool that claims components which are not meant to see regular transactions
+   fails the activity check (§3) although its website is verified and maintained.
+3. The maintainers agree on the reason and can write it down in one or two sentences.
+
+A finding the team can fix (missing metadata, an unverified website, a broken icon) gets the notice
+in §5, not an exception.
+
+**What is never excepted.** The scope rule (§1) and a list entry the wallets cannot decode (§2.4).
+
+**How to ask for one.** The dApp's team explains the reason in its request (§6) or in a reply to a
+removal notice (§5). Maintainers can also grant one on their own when they see the case in the
+weekly scan.
+
+**How it is recorded.** Every exception is an entry in [`exceptions.json`](exceptions.json) with the
+dApp, the rule it covers (`metadata`, `website`, `icon` or `activity`), the reason, the date of the
+decision and a review date at most one year later. The entry is committed to this repository, so the
+decision and its date stay in the history. The weekly scan and the request pre-check name
+the exceptions they applied, with their reasons; the dashboard shows them in a collapsed note on the
+entry.
+
+**When it ends.** On the review date the finding counts again and the usual notice (§5) applies,
+unless the maintainers renew the exception with a new review date. An exception also ends when the
+dApp's situation changes so that the reason no longer holds.
