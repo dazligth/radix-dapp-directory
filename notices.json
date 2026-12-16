@@ -6,13 +6,6 @@
       "notice": "All RadLock components are owned by one admin badge, held by RadLock's dApp definition account, which a single key controls. The admin role can call administrative methods such as withdraw_auth on the vesting service. The developer has said publicly that the operator can take assets out of a lock. The source code is not published, so this cannot be checked against the code.",
       "source": "Ledger, checked 16 Dec 2026: role assignments of the RadLock components and holders of the RadLock Admin badge; docs.radlock.io (no source code or audit published); the developer's public statements.",
       "recorded": "2026-12-16"
-    },
-    {
-      "address": "account_rdx128f2r3d0q8csk4sdl4tz728583eksr40kyq4jgzx9say5ude4h635l",
-      "name": "Signetix",
-      "notice": "No security audit is known to the maintainers. Signers should check every proposed transaction in their wallet before they sign it.",
-      "source": "Maintainers, 16 Dec 2026.",
-      "recorded": "2026-12-16"
     }
   ]
 }

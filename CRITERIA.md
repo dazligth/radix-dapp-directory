@@ -146,11 +146,19 @@ for or challenged.
 6. **Open to objections.** The list, the criteria and the decisions are presented to the community.
    Objections and additions get a written answer and can change a decision.
 
-## 9. Notices and disclaimer
+## 9. Disclaimer and risk notices
 
 Being listed is not an endorsement and not a security audit. Every dApp is used at the user's own
-risk. Where a dApp has a known trust assumption, for example keys held by its operator that can
-move users' assets, or a known security audit, the maintainers record it as a notice in
-[`notices.json`](notices.json) with its source (§8.5). The dashboard shows notices on the entry. A
-notice is information for users, not a reason for removal; a trust assumption that the team hides
-or denies is a matter for §1 (anything that misleads users).
+risk: any smart contract can contain bugs, and assets can be lost when something goes wrong, in
+wallets and multisig tools too. The dashboard states this once for all entries.
+
+A risk notice on a single entry is the exception. The maintainers record one in
+[`notices.json`](notices.json) only for a special risk that goes beyond these general risks and
+that they have evidence for (§8.5), with its source: for example keys held by the operator that
+can move users' assets, as shown by the ledger, the code or the team's own statements. A general
+risk, a missing audit or a mere suspicion is not a reason for a notice.
+
+A notice stays as long as the risk exists; it has no expiry. It is withdrawn when the evidence
+shows that the risk is gone, for example when the operator key is moved to a multisig or the role
+is removed. A notice is information for users, not a reason for removal; a trust assumption that
+the team hides or denies is a matter for §1 (anything that misleads users).

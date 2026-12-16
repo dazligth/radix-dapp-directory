@@ -189,7 +189,7 @@ def check_highlights(doc, path="highlights.json"):
 
 
 def load_notices(path="notices.json"):
-    """Known trust assumptions and audits per dApp (CRITERIA.md §9). Returns ({address: notice}, errors)."""
+    """Risk notices per dApp: special risks with evidence (CRITERIA.md §9). Returns ({address: notice}, errors)."""
     if not os.path.exists(path):
         return {}, []
     with open(path, encoding="utf-8") as f:
