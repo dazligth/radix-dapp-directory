@@ -67,6 +67,8 @@ the entry. A highlighted entry without a recorded reason fails validation.
 - An entry that stops meeting the requirements gets a notice and **14 days** to fix it, for
   example by updating its on-ledger metadata or its `radix.json`.
 - If nothing changes, it is removed.
+- If the team announces that it shuts the dApp down, the entry is removed with the next release,
+  without the 14 days.
 - Removal is not permanent: a dApp can be added again as soon as it meets the criteria.
 
 ## 6. How to request a change

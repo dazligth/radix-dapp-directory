@@ -35,6 +35,9 @@
 
 ## Done
 
+- [x] 22 Dec 2026: Shardspace, Atomix and Bullring removed from `list.json` (live with the next
+  release). Their operator announced that it shuts them down because of running costs; Notix keeps
+  running and stays listed. They can be added again if they come back (CRITERIA.md §5).
 - [x] 12 Dec 2026: review of all 41 entries, decisions recorded on the review page.
 - [x] 12 Dec 2026: added Wallet Agent AI and Genkipool Radix Community.
 - [x] 14 Dec 2026: Hookah moved to its new dApp definition.

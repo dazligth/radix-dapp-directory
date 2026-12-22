@@ -1,13 +1,6 @@
 {
   "exceptions": [
     {
-      "address": "account_rdx16x5l69u3cpuy59g8n0g7xpv3u3dfmxcgvj8t7y2ukvkjn8pjz2v492",
-      "name": "Shardspace",
-      "rule": "activity",
-      "reason": "Tool provider: brings the Radix Wallet to the desktop with user tools that are useful for the community. Its claimed components were in use only from 30 May to 7 Jun 2025; judged by its verified websites like the other tool providers.",
-      "decided": "2026-12-14"
-    },
-    {
       "address": "account_rdx1283533slsjtx5r5efdj8c9864vsrg3p3vrw9cr25qyq8f0adlvvuc7",
       "name": "Genkipool Radix Community",
       "rule": "activity",

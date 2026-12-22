@@ -50,16 +50,6 @@
       "dAppCategory": "DeFi"
     },
     {
-      "name": "Shardspace",
-      "address": "account_rdx16x5l69u3cpuy59g8n0g7xpv3u3dfmxcgvj8t7y2ukvkjn8pjz2v492",
-      "tags": [
-        "Dashboard",
-        "Tools"
-      ],
-      "category": "highlighted",
-      "dAppCategory": "Utility"
-    },
-    {
       "name": "Genkipool Radix Community",
       "address": "account_rdx1283533slsjtx5r5efdj8c9864vsrg3p3vrw9cr25qyq8f0adlvvuc7",
       "tags": [
@@ -80,26 +70,6 @@
       ],
       "category": "others",
       "dAppCategory": "Utility"
-    },
-    {
-      "name": "Atomix",
-      "address": "account_rdx16yfhd6hf6ffcutzxmrxvqzh4ag9fs2j0x00skz5wtkpv6mkmt4f68n",
-      "tags": [
-        "DeFi",
-        "Trade"
-      ],
-      "category": "others",
-      "dAppCategory": "DeFi"
-    },
-    {
-      "name": "Bullring",
-      "address": "account_rdx16xd7w0akufpgac3ypaqt8cmera577ycvs0p25puzkm2vh5zjzf99af",
-      "tags": [
-        "DeFi",
-        "Trade"
-      ],
-      "category": "others",
-      "dAppCategory": "DeFi"
     },
     {
       "name": "WOWO",

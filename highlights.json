@@ -31,12 +31,6 @@
       "recorded": "2026-12-15"
     },
     {
-      "address": "account_rdx16x5l69u3cpuy59g8n0g7xpv3u3dfmxcgvj8t7y2ukvkjn8pjz2v492",
-      "name": "Shardspace",
-      "reason": "Brings the Radix Wallet to the desktop with user tools; useful for the community. Read-only tool: its use is not measurable on the ledger.",
-      "recorded": "2026-12-15"
-    },
-    {
       "address": "account_rdx1280jw5unz0w3ktmrfpenym6fjxfs7gqedf2rsyqnsgc888ue66ktwl",
       "name": "rlyfun",
       "reason": "Launchpad with many instances in the maintainers' ledger census of Oct 2026, covering the previous 12 months (about 2,400) but little ongoing use. Currently fails §2 (website, icon).",
