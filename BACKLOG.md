@@ -1,15 +1,5 @@
 # Backlog
 
-## Waiting on teams
-
-- [ ] **rlyfun:** update the on-ledger `claimed_websites` to rlyfun.com (its `radix.json` already
-  lists the dApp) and fix `icon_url` (still on rly.fun). Notice until **28 Dec 2026** (14 days after
-  the criteria were adopted); without the update the entry is removed and can be added again later.
-- [ ] **WOWO:** set a working website (wowoproject.com currently serves a self-signed certificate;
-  an x.com profile cannot be verified) and a working `icon_url`. Without a website it is, in its
-  current state, a token without its own application (CRITERIA.md §1). Notice until **28 Dec 2026**;
-  without a working application by then the entry is removed and can be added again later.
-
 ## Open
 
 - [ ] Wallet change, proposed to the wallet maintainers: for directory entries, show the icon from
@@ -35,6 +25,12 @@
 
 ## Done
 
+- [x] 23 Dec 2026: rlyfun and WOWO removed from `list.json` (live with the next release), on the
+  maintainers' decision after a check on 23 Dec 2026 showed no change since the notice of 14 Dec.
+  rlyfun: no claimed website verified both ways (stillearly.today answers 410, rly.fun and
+  stoked.rly.fun do not resolve; rlyfun.com is still not claimed on ledger) and the icon does not load.
+  WOWO: wowoproject.com still serves a self-signed certificate, the icon does not load, and it claims
+  no components. Both can request a listing again once they meet the criteria (CRITERIA.md §5).
 - [x] 22 Dec 2026: Shardspace, Atomix and Bullring removed from `list.json` (live with the next
   release). Their operator announced that it shuts them down because of running costs; Notix keeps
   running and stays listed. They can be added again if they come back (CRITERIA.md §5).

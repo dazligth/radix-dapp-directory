@@ -41,15 +41,6 @@
       "dAppCategory": "DeFi"
     },
     {
-      "name": "rlyfun",
-      "address": "account_rdx1280jw5unz0w3ktmrfpenym6fjxfs7gqedf2rsyqnsgc888ue66ktwl",
-      "tags": [
-        "Token"
-      ],
-      "category": "highlighted",
-      "dAppCategory": "DeFi"
-    },
-    {
       "name": "Genkipool Radix Community",
       "address": "account_rdx1283533slsjtx5r5efdj8c9864vsrg3p3vrw9cr25qyq8f0adlvvuc7",
       "tags": [
@@ -70,15 +61,6 @@
       ],
       "category": "others",
       "dAppCategory": "Utility"
-    },
-    {
-      "name": "WOWO",
-      "address": "account_rdx12xkthp8p9k4v3ew0hg8d7v3afr3w3a5wllx29u98nsgz3jwt08u2y6",
-      "tags": [
-        "Token"
-      ],
-      "category": "others",
-      "dAppCategory": "Meme"
     },
     {
       "name": "Hookah",
